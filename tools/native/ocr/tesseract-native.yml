@@ -1,0 +1,97 @@
+name: Tesseract 5.5.5 Windows x64 candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - name: Build pinned offline OCR engine
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pin = '0e76439d21ed46792307e94b5b1b4c9890f5dae0'
+          $root = Join-Path $env:RUNNER_TEMP 'bilge-ocr-native'
+          if (Test-Path $root) { throw 'Unexpected pre-existing build directory' }
+          New-Item -ItemType Directory $root | Out-Null
+          $vcpkg = Join-Path $root 'vcpkg'
+          $manifest = Join-Path $root 'manifest'
+          $installed = Join-Path $root 'installed'
+          $out = Join-Path $env:GITHUB_WORKSPACE 'native-ocr-artifact'
+          New-Item -ItemType Directory -Path $vcpkg,$manifest,$out | Out-Null
+          function Check-Native([string]$step) {
+            if ($LASTEXITCODE -ne 0) { throw "$step failed: $LASTEXITCODE" }
+          }
+          git -C $vcpkg init
+          Check-Native 'git init'
+          git -C $vcpkg fetch --depth=1 https://github.com/microsoft/vcpkg.git $pin
+          Check-Native 'git fetch'
+          git -C $vcpkg checkout --detach FETCH_HEAD
+          Check-Native 'git checkout'
+          if ((git -C $vcpkg rev-parse HEAD).Trim() -ne $pin) { throw 'VCPKG_BASELINE_MISMATCH' }
+          $port = Get-Content "$vcpkg\ports\tesseract\vcpkg.json" -Raw | ConvertFrom-Json
+          if ($port.version -ne '5.5.5') { throw 'PORT_VERSION_MISMATCH' }
+          $utf8 = [Text.UTF8Encoding]::new($false)
+          $m = @{ name='bilgescan-native-ocr-build'; 'version-string'='5.5.5'; 'builtin-baseline'=$pin; dependencies=@(@{name='tesseract';'default-features'=$false}); overrides=@(@{name='tesseract';version='5.5.5'}) }
+          [IO.File]::WriteAllText("$manifest\vcpkg.json", ($m|ConvertTo-Json -Depth 8),$utf8)
+          $env:VCPKG_ROOT = $vcpkg
+          $env:VCPKG_DISABLE_METRICS = '1'
+          $env:VCPKG_BINARY_SOURCES = 'clear'
+          & "$vcpkg\bootstrap-vcpkg.bat" -disableMetrics
+          Check-Native 'bootstrap'
+          Push-Location $manifest
+          try {
+            & "$vcpkg\vcpkg.exe" install "tesseract[core]:x64-windows-static" --classic "--x-install-root=$installed"
+            Check-Native 'vcpkg install'
+          } finally { Pop-Location }
+          $target = Join-Path $installed 'x64-windows-static'
+          $exe = Join-Path $target 'tools\tesseract\tesseract.exe'
+          if (!(Test-Path $exe)) { throw 'TESSERACT_EXE_MISSING' }
+          Copy-Item $exe "$out\tesseract.exe"
+          # Apply the same UTF-8 process manifest as the pinned NAPS2 build.
+          $upstream = 'https://raw.githubusercontent.com/cyanfish/naps2-tesseract/638c2e40b54eb2b30b00898e12a514448462da63/scripts/utf8.manifest'
+          $xml = Join-Path $root 'utf8.manifest'
+          Invoke-WebRequest -Uri $upstream -OutFile $xml
+          if ((Get-FileHash $xml).Hash -ne '004547644B0C96CDE140CED40357506186E8AD7E516C59BEAC29ADD0CB7F2862') { throw 'UTF8_MANIFEST_HASH' }
+          $mt = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\mt.exe" | Sort-Object { [version]$_.Directory.Parent.Name } | Select-Object -Last 1
+          if (!$mt) { throw 'WINDOWS_SDK_MT_MISSING' }
+          $dest = Join-Path $out 'tesseract.exe'
+          & $mt.FullName -nologo "-inputresource:$dest;#1" -manifest $xml "-outputresource:$dest;#1"
+          Check-Native 'UTF8 manifest'
+          $version = & $dest --version 2>&1
+          Check-Native 'tesseract version'
+          $version | Set-Content "$out\version.txt" -Encoding utf8
+          if (($version|Out-String) -notmatch '(?m)^tesseract 5\.5\.5(?:\s|$)') { throw 'OCR_VERSION_MISMATCH' }
+          if (($version|Out-String) -match '(?i)libcurl|libarchive') { throw 'UNEXPECTED_NETWORK_OR_ARCHIVE_SUPPORT' }
+          Copy-Item "$manifest\vcpkg.json" "$out\vcpkg.json"
+          Copy-Item "$installed\vcpkg\status" "$out\vcpkg-status.txt"
+          Copy-Item "$vcpkg\ports\tesseract\portfile.cmake" "$out\tesseract-portfile.cmake"
+          Copy-Item $xml "$out\utf8.manifest"
+          $licenseDir = Join-Path $out 'licenses'
+          New-Item -ItemType Directory $licenseDir | Out-Null
+          $copyrights = @(Get-ChildItem "$target\share" -Recurse -File -Filter copyright)
+          if (!$copyrights.Count) { throw 'LICENSES_MISSING' }
+          foreach ($f in $copyrights) {
+            Copy-Item $f.FullName (Join-Path $licenseDir ($f.Directory.Name + '-copyright.txt'))
+          }
+          $sourceHashes = @(Get-ChildItem "$vcpkg\downloads" -File | ForEach-Object { @{name=$_.Name;sha256=(Get-FileHash $_.FullName).Hash;bytes=$_.Length} })
+          $sourceHashes | ConvertTo-Json -Depth 4 | Set-Content "$out\download-hashes.json" -Encoding utf8
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          Check-Native 'vswhere'
+          $dump = Get-ChildItem "$vs\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" | Sort-Object { [version]$_.Directory.Parent.Parent.Parent.Name } | Select-Object -Last 1
+          if (!$dump) { throw 'DUMPBIN_MISSING' }
+          & $dump.FullName /DEPENDENTS $dest | Set-Content "$out\dependencies.txt" -Encoding utf8
+          Check-Native 'dumpbin'
+          $record = @{schema='bilgescan-native-ocr-evaluation/1';version='5.5.5';vcpkg_commit=$pin;triplet='x64-windows-static';sha256=(Get-FileHash $dest).Hash;bytes=(Get-Item $dest).Length;run_id=$env:GITHUB_RUN_ID;run_attempt=$env:GITHUB_RUN_ATTEMPT;workflow_commit=$env:GITHUB_SHA;runner_image=$env:ImageVersion;license_count=$copyrights.Count;utc=[DateTime]::UtcNow.ToString('o');release_approved=$false}
+          $record|ConvertTo-Json -Depth 5|Set-Content "$out\build-evidence.json" -Encoding utf8
+          Write-Host 'NATIVE_BUILD_CANDIDATE_READY - NOT RELEASE APPROVED'
+      - name: Upload candidate and evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tesseract-5.5.5-win-x64-candidate
+          path: native-ocr-artifact/
+          if-no-files-found: error
+          retention-days: 14

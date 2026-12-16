@@ -1,0 +1,28 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BilgeScan.App.App"
+             Name="Bilge Scan"
+             RequestedThemeVariant="Default">
+  <!-- "Default" tema değişkeni işletim sistemi temasını izler / follows the OS theme -->
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://BilgeScan/Themes/Tokens.axaml" />
+        <ResourceInclude Source="avares://BilgeScan/Themes/Icons.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme DensityStyle="Compact">
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#FF2563EB" />
+        <ColorPaletteResources x:Key="Dark" Accent="#FF4C8DF6" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <StyleInclude Source="avares://BilgeScan/Themes/Controls.axaml" />
+    <StyleInclude Source="avares://BilgeScan/Themes/Welcome.axaml" />
+    <StyleInclude Source="avares://BilgeScan/Themes/Workspace.axaml" />
+  </Application.Styles>
+</Application>

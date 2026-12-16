@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Birim, entegrasyon ve görünmez (headless) arayüz testleri / unit, integration and headless UI tests -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>BilgeScan.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- Test adları Türkçe/İngilizce olabilir; alt çizgili adlar için CA1707 kapalı -->
+    <NoWarn>$(NoWarn);CA1707;CA1515;CA2007</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\BilgeScan.App\BilgeScan.App.csproj" />
+    <ProjectReference Include="..\..\src\BilgeScan.Core\BilgeScan.Core.csproj" />
+    <ProjectReference Include="..\..\src\BilgeScan.Infrastructure\BilgeScan.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Avalonia.Headless.XUnit" />
+    <PackageReference Include="Avalonia.Skia" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

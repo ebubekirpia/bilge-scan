@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BilgeScan.App.ViewModels"
+             xmlns:c="using:BilgeScan.App.Controls"
+             xmlns:l="using:BilgeScan.App.Localization"
+             x:Class="BilgeScan.App.Views.SupportDialogView"
+             Foreground="{DynamicResource Bs.TextPrimary}"
+             x:DataType="vm:MainWindowViewModel">
+  <!--
+    Destek ekranı: yalnızca kullanıcı kalbe tıkladığında açılır. Hatırlatma, açılır pencere veya
+    rahatsız edici bildirim YOKTUR. P001'de ödeme bağlantısı yoktur.
+    Support screen: opens only when the user clicks the heart. No reminders or nags. No payment link in P001.
+    P010B: Stüdyo Çalışma Alanı'ndaki (P010A) sıcak kağıt/mürekkep/amber DNA'sı yalnızca açık temada burada tekrarlanır;
+    koyu tema anahtarları tanımlanmaz, D-041'e uygun biçimde global Tokens.axaml değerlerine düşer. Bu sözlük yalnızca
+    SupportDialogView kapsamındadır. P010B: the warm paper/ink/amber DNA is repeated here for the Light theme only;
+    no Dark entries, so dark falls through to global Tokens.axaml, matching D-041. Scoped to SupportDialogView only.
+  -->
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Bs.CardBackground" Color="#FFFDF8" />
+          <SolidColorBrush x:Key="Bs.Border" Color="#332A1F12" />
+          <SolidColorBrush x:Key="Bs.TextPrimary" Color="#2E2420" />
+          <SolidColorBrush x:Key="Bs.TextSecondary" Color="#6E5B4C" />
+          <SolidColorBrush x:Key="Bs.AccentText" Color="#9C5F22" />
+          <SolidColorBrush x:Key="Bs.Hover" Color="#142A1F12" />
+          <SolidColorBrush x:Key="Bs.InfoBackground" Color="#1F9C5F22" />
+          <SolidColorBrush x:Key="Bs.InfoBorder" Color="#4D9C5F22" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+  <Border x:Name="SupportRoot" Classes="dialog" Width="440">
+    <StackPanel>
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Classes="icon" VerticalAlignment="Top" Command="{Binding CloseDialogCommand}"
+                ToolTip.Tip="{l:Tr Dialog_Close}" AutomationProperties.Name="{l:Tr Dialog_Close}">
+          <c:StrokeIcon Data="{StaticResource Icon.Close}" />
+        </Button>
+        <Border Width="56" Height="56" CornerRadius="28" HorizontalAlignment="Left"
+                Background="{DynamicResource Bs.Hover}">
+          <c:StrokeIcon Data="{StaticResource Icon.Heart}" Width="26" Height="26"
+                        Foreground="{DynamicResource Bs.Heart}" Fill="{DynamicResource Bs.Heart}" />
+        </Border>
+      </DockPanel>
+
+      <TextBlock Classes="heading" Text="{l:Tr Support_Title}" Margin="0,14,0,8" />
+      <TextBlock Text="{l:Tr Support_Body}" TextWrapping="Wrap" LineHeight="20" />
+      <TextBlock Classes="secondary" Text="{l:Tr Support_NoFeatureLoss}" TextWrapping="Wrap"
+                 Margin="0,10,0,0" LineHeight="19" />
+
+      <Border Margin="0,16,0,0" Padding="12,10" CornerRadius="{DynamicResource Bs.Radius}"
+              Background="{DynamicResource Bs.InfoBackground}" BorderBrush="{DynamicResource Bs.InfoBorder}"
+              BorderThickness="1">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <c:StrokeIcon Data="{StaticResource Icon.Info}" Width="15" Height="15" VerticalAlignment="Top"
+                        Margin="0,2,0,0" Foreground="{DynamicResource Bs.AccentText}" />
+          <TextBlock Text="{l:Tr Support_ChannelsPending}" TextWrapping="Wrap" FontSize="12"
+                     Foreground="{DynamicResource Bs.AccentText}" MaxWidth="350" />
+        </StackPanel>
+      </Border>
+
+      <TextBlock Classes="hint" Text="{l:Tr Support_OtherWays}" Margin="0,12,0,0" LineHeight="17" />
+
+      <Button Content="{l:Tr Dialog_Close}" HorizontalAlignment="Right" Margin="0,18,0,0" MinWidth="96"
+              HorizontalContentAlignment="Center" Command="{Binding CloseDialogCommand}" />
+    </StackPanel>
+  </Border>
+</UserControl>

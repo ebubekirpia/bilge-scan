@@ -1,0 +1,41 @@
+# Build and native input notes
+
+## Development
+
+Use .NET 10 SDK and NuGet.org. Windows x64 is the supported release platform.
+Restore and build the solution in a clean checkout. The test projects use
+xUnit v3; direct runner invocation is useful if VSTest stalls. Do not enable
+tests requiring real owner documents, Outlook, physical scanners or network
+fixtures unless explicitly in a disposable test environment.
+
+    dotnet build BilgeScan.slnx -c Release
+    dotnet test BilgeScan.slnx -c Release --no-build
+
+These commands test the development build, not the hardened binary package.
+A source build may use different assembly version metadata; official releases
+supply their version separately.
+
+## RC2 native engines
+
+The source snapshot records the exact expected Windows x64 native inputs:
+Tesseract 5.5.5 and PDFium 161.0.8206.0. See
+tools/windows/native-win-x64.lock.json for archive/file SHA-256 and source
+references; tools/native/ocr/README.md for the archived recipe.
+
+After obtaining the original archives with matching hashes:
+
+    powershell -NoProfile -ExecutionPolicy RemoteSigned -File tools/windows/p036-native-cache.ps1 -TesseractZip <archive> -PdfiumTgz <archive>
+
+The isolated RC2 packaging procedure also needs verified OCR language models,
+native notice files, exact release version inputs and the final production
+trust audit. These release artifacts are not all included in this source
+candidate; the locally retained OCR build archive must be made available
+before claiming public release reproducibility. No signing private key is
+required to build the source. Never embed one or use the official updater
+identity to distribute an independent fork. The public verification key is
+intentionally present in the source; it is not a signing credential.
+
+Public build and binary redistribution readiness are separate from source
+build success. Native archive availability, license/notice completeness,
+physical TWAIN and fresh Windows compatibility, and Authenticode remain
+separate release gates.

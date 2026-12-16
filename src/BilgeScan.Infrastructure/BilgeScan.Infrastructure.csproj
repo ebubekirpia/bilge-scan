@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- İşletim sistemi, dosya sistemi ve NAPS2.Sdk ile konuşan katman. UI bağımlılığı yoktur. -->
+  <PropertyGroup>
+    <RootNamespace>BilgeScan.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BilgeScan.Core\BilgeScan.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="NAPS2.Sdk" />
+    <PackageReference Include="NAPS2.Images.Gdi" />
+    <PackageReference Include="NAPS2.Pdfium.Binaries" />
+    <PackageReference Include="NAPS2.Tesseract.Binaries" />
+    <PackageReference Include="ZXing.Net" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Hakkında ekranı için gerçek paket sürümü / real package version for the About screen -->
+    <AssemblyMetadata Include="Naps2SdkPackageVersion" Value="$(Naps2SdkVersion)" />
+    <InternalsVisibleTo Include="BilgeScan.Tests" />
+    <InternalsVisibleTo Include="BilgeScan.Export.Tests" />
+  </ItemGroup>
+</Project>

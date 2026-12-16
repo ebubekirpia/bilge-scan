@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.cs text eol=lf diff=csharp
+*.axaml text eol=lf
+*.csproj text eol=lf
+*.props text eol=lf
+*.slnx text eol=lf
+*.resx text eol=lf
+*.md text eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.ico binary
+
+# Lisans metinleri birebir korunur / licence texts are kept byte-for-byte
+licenses/** -text

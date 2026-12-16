@@ -1,0 +1,915 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BilgeScan.App.ViewModels"
+             xmlns:c="using:BilgeScan.App.Controls"
+             xmlns:l="using:BilgeScan.App.Localization"
+             xmlns:s="using:BilgeScan.App.Services"
+             xmlns:core="using:BilgeScan.Core.Scanning"
+             x:Class="BilgeScan.App.Views.WelcomeView"
+             x:DataType="vm:MainWindowViewModel">
+  <UserControl.Styles>
+    <!-- P009B-005: cihazın desteklemediği seçenekler devre dışı (WorkspaceView ile aynı mekanizma) /
+         options the device does not support are disabled, same mechanism as WorkspaceView. -->
+    <Style Selector="ListBox.wsSeg ListBoxItem" x:DataType="vm:OptionItem">
+      <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
+      <Setter Property="ToolTip.Tip" Value="{Binding ToolTip}" />
+      <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+    </Style>
+    <Style Selector="ComboBox.opt ComboBoxItem" x:DataType="vm:OptionItem">
+      <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
+      <Setter Property="ToolTip.Tip" Value="{Binding ToolTip}" />
+    </Style>
+  </UserControl.Styles>
+  <!--
+    Karşılama ekranı (Stüdyo). P009C-013: tasarım artık Golden Master içerik oranına (1672×905, en-boy
+    ~1.8475) hizalı mantıksal boyutta yapılır; kod arkası pencereye göre ölçekler:
+    s = min(genişlik/1672, yükseklik/905). Ayrıntılar: docs/design/P001R1_KARSILAMA_FINAL.md
+    Welcome screen (Studio). P009C-013: now laid out at the Golden Master content aspect (1672×905,
+    ~1.8475) logical size and scaled to the window by the code-behind.
+  -->
+  <UserControl.Resources>
+    <!-- P009B-003: karşılama ekranına özgü kağıt/kahve/amber paleti; yalnızca bu görünümü kapsar, global Bs.W.* ve
+         koyu tema dokunulmaz / welcome-only paper/coffee/amber palette override; scoped here, global & dark theme untouched. -->
+    <SolidColorBrush x:Key="Bs.W.Background" Color="#F5F1E8" />
+    <SolidColorBrush x:Key="Bs.W.Ink" Color="#4B3A30" />
+    <!-- P009C-007: koyulaştırıldı — önceki ton (#8A7866) gri izlenimi veriyordu; bu daha koyu, sıcak kahve
+         tonu etiket kontrastını iyileştirir (yalnızca bu görünüm, global Bs.W.Muted dokunulmaz) / darkened —
+         the previous tone read as grey; this warmer, darker brown improves label contrast (scoped to this
+         view only, the global Bs.W.Muted is untouched). -->
+    <SolidColorBrush x:Key="Bs.W.Muted" Color="#6B5848" />
+    <SolidColorBrush x:Key="Bs.W.AccentText" Color="#C28A39" />
+    <!-- P009C-007: kağıt kaynağı segmentinde seçili amber metin için daha koyu, okunur ton; yalnızca o
+         etiket için, Bs.W.AccentText'in diğer kullanımları (bağlantılar, vurgular) değişmez / a darker,
+         more readable amber for the selected paper-source segment label only; other uses of
+         Bs.W.AccentText (links, accents) are unaffected. -->
+    <SolidColorBrush x:Key="Bs.W.AccentTextOnPaper" Color="#9C5F22" />
+    <SolidColorBrush x:Key="Bs.W.Glass" Color="#B3FCF9F2" />
+    <SolidColorBrush x:Key="Bs.W.GlassBorder" Color="#332A1F12" />
+    <SolidColorBrush x:Key="Bs.W.GlassHover" Color="#D9FCF9F2" />
+    <SolidColorBrush x:Key="Bs.W.Chip" Color="#26C28A39" />
+    <SolidColorBrush x:Key="Bs.W.Dash" Color="#66C28A39" />
+    <SolidColorBrush x:Key="Bs.W.Hair" Color="#262A1F12" />
+    <SolidColorBrush x:Key="Bs.W.Mark" Color="#8C4B3A30" />
+    <SolidColorBrush x:Key="Bs.W.Kbd" Color="#402A1F12" />
+    <SolidColorBrush x:Key="Bs.W.Logo" Color="#4B3A30" />
+    <Color x:Key="Bs.W.GlowColor">#26DED0BC</Color>
+    <Color x:Key="Bs.W.Glow2Color">#1AC28A39</Color>
+    <!-- P009C-002: kenar koyulaşması (vignette) rengi; Bs.W.Hair/Bs.W.Mark ile aynı mürekkep tonu /
+         vignette tint, same ink hue family as Bs.W.Hair/Bs.W.Mark. -->
+    <Color x:Key="Bs.W.VignetteColor">#332A1F12</Color>
+    <BoxShadows x:Key="Bs.W.PrimaryShadow">0 10 22 0 #262A1F12</BoxShadows>
+    <!-- P009C-005: PDF araç karoları için hafif, sıcak temas gölgesi; mevcut Bs.W.Hair/Mark mürekkep tonuyla aynı
+         aile, yalnızca bu görünüme özgü / gentle warm contact shadow for the PDF tool tiles, same ink hue family
+         as Bs.W.Hair/Mark, scoped to this view only. -->
+    <BoxShadows x:Key="Bs.W.TileShadow">0 5 12 0 #332A1F12</BoxShadows>
+    <SolidColorBrush x:Key="Bs.W.StatusScanning" Color="#C28A39" />
+    <LinearGradientBrush x:Key="Bs.W.PrimaryGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+      <GradientStop Color="#C28A39" Offset="0" />
+      <GradientStop Color="#A66C2E" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Bs.W.BeamGradient" StartPoint="0%,50%" EndPoint="100%,50%">
+      <GradientStop Color="#00C28A39" Offset="0" />
+      <GradientStop Color="#C28A39" Offset="0.5" />
+      <GradientStop Color="#00C28A39" Offset="1" />
+    </LinearGradientBrush>
+  </UserControl.Resources>
+  <Panel x:Name="Surface" Background="{DynamicResource Bs.W.Background}" ClipToBounds="True">
+    <LayoutTransformControl x:Name="Scaler">
+
+      <Panel>
+        <!-- P009C-011 aşama 1 / P009C-013: golden-background.png (Golden Master Asset Kit RC1) tek görünür
+             kağıt arka planı; dokuyu, simetrik üst/alt kıvrım draperisini ve sıcak merkez ışığını zaten
+             içerir. P009C-013: tuval artık 1672x905 (en-boy ~1.8475) — kaynakla aynı oran — bu yüzden
+             Stretch="Fill" artık x/y eksenlerinde farklı ölçek uygulamaz; önceki aşamadaki ~%14 göreli yatay
+             sıkışma burada giderilmiştir / golden-background.png (Golden Master Asset Kit RC1) is the sole
+             visible paper background; it already bakes in the fibre texture, symmetric top/bottom fold
+             drapery and warm centre light. P009C-013: the canvas is now 1672x905 (aspect ~1.8475) — the same
+             aspect as the source — so Stretch="Fill" no longer applies a different x/y scale; the former
+             ~14% relative horizontal compression is resolved here. -->
+        <Image Source="avares://BilgeScan/Assets/PaperDevice/golden-background.png" Stretch="Fill"
+               IsHitTestVisible="False" RenderOptions.BitmapInterpolationMode="HighQuality" />
+
+        <!-- P009C-008R1: selamlamanın arkasında, merkeze göre simetrik hafif bir kağıt katmanı/ışık desteği;
+             kart/ikon değil, yalnızca yumuşak bir degrade — dikkat dağıtmaz, okunurluğu korur / a soft,
+             centre-symmetric paper-layer/light accent behind the greeting; not a card or icon, just a gentle
+             gradient — no distraction, readability preserved. -->
+        <Ellipse Width="860" Height="280" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,70,0,0"
+                 IsHitTestVisible="False">
+          <Ellipse.Fill>
+            <RadialGradientBrush Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+              <GradientStop Offset="0" Color="#26FFFBF0" />
+              <GradientStop Offset="1" Color="#00FFFBF0" />
+            </RadialGradientBrush>
+          </Ellipse.Fill>
+        </Ellipse>
+
+        <!-- P009C-008R1: ince, sıcak sayfa kenarı geri getirildi — ağır teknik kesim işaretleri değil, zarif
+             bir kağıt çerçevesi; isimli Frame öğesi ve ölçülen geometri korunur (tıklama almaz, süs) /
+             a fine, warm page edge restored — an elegant paper frame rather than heavy technical crop marks;
+             the named Frame element and its measured geometry are kept (never hit-tested, purely decorative). -->
+        <Border x:Name="Frame" Margin="24" BorderThickness="1" BorderBrush="{DynamicResource Bs.W.Hair}"
+                IsHitTestVisible="False" />
+        <Border Classes="cornerMark" HorizontalAlignment="Left" VerticalAlignment="Top" BorderThickness="1.3,1.3,0,0" />
+        <Border Classes="cornerMark" HorizontalAlignment="Right" VerticalAlignment="Top" BorderThickness="0,1.3,1.3,0" />
+        <Border Classes="cornerMark" HorizontalAlignment="Left" VerticalAlignment="Bottom" BorderThickness="1.3,0,0,1.3" />
+        <Border Classes="cornerMark" HorizontalAlignment="Right" VerticalAlignment="Bottom" BorderThickness="0,0,1.3,1.3" />
+
+        <!-- P009C-018 manager: final star row absorbs spare viewport height; compact footer stays above the frame. -->
+        <Grid Margin="44,20,44,12" RowDefinitions="136,450,Auto,*" RowSpacing="8">
+
+          <!-- Üst çubuk / header: iki sabit sütun (marka / ayarlar-destek); sütunlar hiçbir pencere boyutunda
+               üst üste binmez; marka ve eylemler büyüdüğünde orta boşluk daralır, taşma yok.
+               Header: two fixed columns (brand / settings-support); columns never overlap at any size — the
+               centre gap shrinks first if the brand or actions grow.
+               P009C-013 manager: fixed 136px shared header/greeting band.
+               P009C-018: the result banner used to live in this inner grid's centre column, so its own centre
+               shifted toward whichever side (brand vs settings/support) was narrower; it has moved out to a
+               full-width sibling cell below (see WelcomeScanMessage), centred on the same width as the
+               greeting/scanner instead. -->
+          <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="14" VerticalAlignment="Top">
+              <!-- P009C-013: 60 -> 114 (Golden Master referansında ölçülen ~110-118px görünür baykuş
+                   boyuna hizalandı); sanat değişmedi / 60 -> 114 (aligned to the ~110-118px visible owl
+                   height measured in the Golden Master reference); the artwork itself is untouched. -->
+              <Image x:Name="HeaderOwl" Source="avares://BilgeScan/Assets/PaperDevice/bilge-owl-3d-cutout.png" Height="114"
+                     RenderOptions.BitmapInterpolationMode="HighQuality"
+                     AutomationProperties.Name="Bilge" />
+              <!-- P009C-013: 29 -> 42 (Golden Master wordmark hedefi ~40-44px) / 29 -> 42 (Golden Master
+                   wordmark target ~40-44px). -->
+              <TextBlock Text="Bilge Scan" FontFamily="avares://BilgeScan/Assets/Fonts/Fraunces-Bold.ttf#Fraunces" FontSize="42"
+                         FontWeight="Bold" VerticalAlignment="Center" Foreground="{DynamicResource Bs.W.Ink}" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Top" Margin="0,24,0,0"
+                        HorizontalAlignment="Right">
+              <Button x:Name="SupportButton" Classes="welcomePill" Command="{Binding OpenSupportCommand}"
+                      AutomationProperties.Name="{l:Tr Toolbar_Support}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <c:StrokeIcon Data="{StaticResource Icon.Heart}" Width="14" Height="14"
+                                Foreground="{DynamicResource Bs.Heart}" Fill="{DynamicResource Bs.Heart}" />
+                  <TextBlock Text="{l:Tr Toolbar_Support}" FontSize="13" FontWeight="Medium" />
+                </StackPanel>
+              </Button>
+              <!-- P009D: rahatsız etmeyen güncelleme göstergesi; sahneyi kaydırmaz, Ayarlar düğmesinin yanında aynı köşede.
+                   Unobtrusive update indicator, same corner as Settings, no scene shift. -->
+              <Panel x:Name="WelcomeUpdateIndicatorPanel" IsVisible="{Binding ShowUpdateIndicator}">
+                <Button x:Name="WelcomeUpdateIndicatorButton" Classes="welcomeRound" Command="{Binding OpenUpdateSettingsCommand}"
+                        ToolTip.Tip="{Binding UpdateIndicatorText}" AutomationProperties.Name="{Binding UpdateIndicatorText}">
+                  <c:StrokeIcon Data="{StaticResource Icon.FileOutput}" Width="16" Height="16" />
+                </Button>
+                <Ellipse Width="8" Height="8" Fill="{DynamicResource Bs.Warning}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                         Margin="0,-1,-1,0" IsHitTestVisible="False" />
+              </Panel>
+              <Button x:Name="SettingsButton" Classes="welcomeRound" Command="{Binding OpenSettingsCommand}"
+                      ToolTip.Tip="{l:Tr Toolbar_Settings}" AutomationProperties.Name="{l:Tr Toolbar_Settings}">
+                <c:StrokeIcon Data="{StaticResource Icon.Settings}" Width="17" Height="17" />
+              </Button>
+            </StackPanel>
+          </Grid>
+
+          <!-- P009C-018: result banner, now a full-width sibling of the header/greeting in the same Row="0"
+               cell; centering here uses the same width the greeting and scanner already centre against, so
+               the banner's capsule lands on the same vertical axis as them instead of drifting toward
+               whichever of brand/settings is wider. Same fixed 40px slot, same bottom alignment, same
+               binding/command/accessibility as before — only its container changed. -->
+          <Border Grid.Row="0" x:Name="WelcomeScanMessage" MaxWidth="700" ClipToBounds="True" VerticalAlignment="Bottom" Classes="welcomeGlass" CornerRadius="19" Height="40"
+                  Padding="10,0,10,0" HorizontalAlignment="Center"
+                  IsVisible="{Binding HasWelcomeMessage}">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10">
+              <c:StrokeIcon Data="{StaticResource Icon.Info}" Width="15" Height="15" VerticalAlignment="Center"
+                            Foreground="{DynamicResource Bs.W.AccentText}" IsVisible="{Binding !IsScanMessageError}" />
+              <c:StrokeIcon Grid.Column="0" Data="{StaticResource Icon.FileWarning}" Width="15" Height="15"
+                            VerticalAlignment="Center" Foreground="{DynamicResource Bs.W.StatusBad}"
+                            IsVisible="{Binding IsScanMessageError}" />
+              <TextBlock Grid.Column="1" x:Name="WelcomeScanMessageTitle" Text="{Binding ScanMessageTitle}"
+                         FontWeight="Bold" VerticalAlignment="Center" Foreground="{DynamicResource Bs.W.Ink}"
+                         TextTrimming="CharacterEllipsis" />
+              <TextBlock Grid.Column="2" Classes="muted" Text="{Binding ScanMessageBody}" FontSize="12"
+                         VerticalAlignment="Center" MaxWidth="380" TextTrimming="CharacterEllipsis"
+                         ToolTip.Tip="{Binding ScanMessageBody}" />
+              <Button Grid.Column="3" Classes="welcomeLink" Padding="10,0" Command="{Binding DismissScanMessageCommand}"
+                      AutomationProperties.Name="{l:Tr Ws_Dismiss}">
+                <TextBlock Text="{l:Tr Ws_Dismiss}" FontSize="12.5" />
+              </Button>
+            </Grid>
+          </Border>
+
+          <!-- Selamlama: cihazın üstünde, ortalanmış, tek satırlık altyazı / greeting centered above the device -->
+          <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Top" Spacing="4" IsHitTestVisible="False">
+            <!-- Selamlama yalnızca burada serif: kurulu Georgia (yoksa güvenli geri dönüş); indirme yok, global yazı
+                 tipi (Bs.DisplayFont) başka hiçbir yerde değişmez; boyut 40 -> 54 (Golden Master hedefi ~52-56px) /
+                 greeting only, serif via installed Georgia with safe fallbacks, no download; the shared
+                 Bs.DisplayFont stays untouched elsewhere; size 40 -> 54 (Golden Master target ~52-56px). -->
+            <TextBlock x:Name="GreetingText" Text="{Binding Welcome.GreetingText}"
+                       FontFamily="avares://BilgeScan/Assets/Fonts/Fraunces-Bold.ttf#Fraunces" FontSize="54" FontWeight="Bold"
+                       HorizontalAlignment="Center" Foreground="{DynamicResource Bs.W.Ink}"
+                       TextTrimming="CharacterEllipsis" MaxWidth="820" />
+            <!-- P009C-013: Golden Master Asset Kit RC1'deki greeting-flourish.svg'nin yolları birebir Avalonia
+                 Path işaretlemesine taşındı (viewBox 264x24, tasarım tuvaliyle aynı ölçek, yeniden çizim yok);
+                 salt süs, tıklama almaz / greeting-flourish.svg's paths from the Golden Master Asset Kit RC1
+                 carried verbatim into Avalonia Path markup (viewBox 264x24, 1:1 with the design canvas, no
+                 redrawing); purely decorative, never hit-tested. -->
+            <Panel Width="264" Height="24" HorizontalAlignment="Center" IsHitTestVisible="False">
+              <Path Stroke="#BA741F" StrokeThickness="2.1" StrokeLineCap="Round"
+                    Data="M3 3 C16 22 53 2 77 9 S106 17 114 11 Q117 8 112 7" />
+              <Path Stroke="#BA741F" StrokeThickness="2.1" StrokeLineCap="Round"
+                    Data="M261 3 C248 22 211 2 187 9 S158 17 150 11 Q147 8 152 7" />
+              <Path Fill="#C7842F"
+                    Data="M132 1 Q134 9 143 12 Q134 15 132 23 Q130 15 121 12 Q130 9 132 1Z" />
+            </Panel>
+            <TextBlock Text="{l:Tr Welcome_Subtitle}" IsVisible="{Binding !HasWelcomeMessage}" MaxWidth="640" HorizontalAlignment="Center" FontSize="15"
+                       TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource Bs.W.Muted}" />
+
+          </StackPanel>
+
+          <!-- Orta bölüm / body -->
+          <!-- P009B-007: yan sütunlar eşit ki orta tarayıcı sütunu selamlamayla aynı merkezde kalsın; asimetrik
+               sütunlar gövdeyi selamlamanın soluna/sağına kaydırır. P009C-013: sütun genişlikleri Golden Master
+               layout-spec.json'daki normalize edilmiş panel/tarayıcı bölgelerine göre yeniden hesaplandı
+               (450/23/638/23/450, toplam 1584 + 44+44 dış kenar boşluğu = 1672 tasarım genişliği); tarayıcının
+               kendi 614x384 kutusu ve iç geometrisi değişmeden orta sütun içinde ortalanır. Equal side columns
+               keep the middle scanner column centred under the greeting; asymmetric columns would shift it
+               left/right. P009C-013: column widths recomputed from the Golden Master layout-spec.json's
+               normalized panel/scanner regions (450/23/638/23/450, totalling 1584 + 44+44 outer margin = the
+               1672 design width); the scanner's own 614x384 box and internal geometry are unchanged, just
+               centred within the wider middle column. -->
+          <Grid Grid.Row="1" HorizontalAlignment="Center" ColumnDefinitions="450,23,638,23,450">
+
+            <!-- Sol sütun: kağıt panel, cihaz ve tarama ayarları / left column: paper panel, device and scan settings -->
+            <Panel Grid.Column="0" ClipToBounds="True">
+              <!-- P009C-011 stage 1: golden-panel-left.png (Golden Master Asset Kit RC1) replaces the old
+                   left-panel-shell.png; same Stretch="Fill" usage, same silhouette role behind the real
+                   controls. P009C-013: panel width grew (358 -> 450) with the new 1672-wide design canvas;
+                   the content margin is recomputed from the same docs/layout-spec.json
+                   panel_content_insets_fraction (0.105 left/right, 0.095 top, 0.1 bottom) against the new
+                   panel dimensions, so every control stays inside the flat paper surface; no control,
+                   binding or name below changes. -->
+              <Image Source="avares://BilgeScan/Assets/PaperDevice/golden-panel-left.png" Stretch="Fill"
+                     IsHitTestVisible="False" RenderOptions.BitmapInterpolationMode="HighQuality" />
+              <!-- P009C-008R1: 14 -> 18, sağ paneldeki RowSpacing ile ortak bölüm aralığı / 14 -> 18, matches
+                   the right panel's RowSpacing for a common section rhythm. -->
+              <StackPanel VerticalAlignment="Top" Spacing="12" Margin="47,42,47,50">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <c:StrokeIcon Data="{StaticResource Icon.Sliders}" Width="19" Height="19"
+                              Foreground="{DynamicResource Bs.W.AccentText}" VerticalAlignment="Center" />
+                <StackPanel Spacing="8">
+                  <TextBlock Text="{l:Tr Welcome_ScanSettings}" FontFamily="avares://BilgeScan/Assets/Fonts/Fraunces-Bold.ttf#Fraunces"
+                             FontSize="27" FontWeight="Bold" Foreground="{DynamicResource Bs.W.Ink}" />
+                  <Border Height="1" Background="{DynamicResource Bs.W.Hair}" />
+                </StackPanel>
+              </StackPanel>
+
+              <!-- Tarayıcı durumu; birden çok cihaz varsa ada tıklayarak hızlı cihaz değiştirme (P007B); durum ve
+                   yenile ayrı satırlarda, panele taşmadan / status and refresh on separate rows, so neither clips. -->
+              <StackPanel Spacing="8" Margin="0,4,0,0">
+                <Button x:Name="DevicePill" Classes="devicePill" IsEnabled="{Binding HasMultipleDevices}"
+                        HorizontalAlignment="Stretch"
+                        ToolTip.Tip="{l:Tr Welcome_DeviceSwitch_Tip}" AutomationProperties.Name="{l:Tr Welcome_DeviceSwitch_Tip}">
+                  <Button.Flyout>
+                    <Flyout Placement="BottomEdgeAlignedLeft">
+                      <ListBox x:Name="DeviceList" ItemsSource="{Binding WelcomeDevices}"
+                               SelectedItem="{Binding ScanPanel.SelectedDevice, Mode=TwoWay}" MinWidth="260">
+                        <ListBox.ItemTemplate>
+                          <DataTemplate x:DataType="core:ScanDeviceInfo">
+                            <TextBlock Text="{Binding DisplayName}" FontSize="14" />
+                          </DataTemplate>
+                        </ListBox.ItemTemplate>
+                      </ListBox>
+                    </Flyout>
+                  </Button.Flyout>
+                  <Border x:Name="StatusPill" Classes="welcomeGlass" MinHeight="64" CornerRadius="16" Padding="12,8"
+                          HorizontalAlignment="Stretch">
+                    <!-- P009C-004: device name and real status on separate lines; no competition for width. -->
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" VerticalAlignment="Center">
+                      <Ellipse x:Name="StatusDot" Classes="statusDot" Width="9" Height="9" VerticalAlignment="Top" Margin="0,5,0,0"
+                               Classes.ready="{Binding Welcome.IsStatusReady}"
+                               Classes.busy="{Binding Welcome.IsStatusBusy}"
+                               Classes.notFound="{Binding Welcome.IsStatusNotFound}"
+                               Classes.scanning="{Binding Welcome.IsStatusScanning}" />
+                      <StackPanel Grid.Column="1" Spacing="3">
+                        <TextBlock x:Name="StatusTitle" Text="{Binding Welcome.StatusTitle}" FontSize="14"
+                                   FontWeight="SemiBold" Foreground="{DynamicResource Bs.W.Ink}"
+                                   TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"
+                                   ToolTip.Tip="{Binding Welcome.StatusTitle}" ToolTip.ShowOnDisabled="True" />
+                        <TextBlock Text="{Binding Welcome.StatusDetail}" IsVisible="{Binding Welcome.HasStatusDetail}"
+                                   FontSize="12" Foreground="{DynamicResource Bs.W.Ink}" />
+                      </StackPanel>
+                      <c:StrokeIcon Grid.Column="2" Data="{StaticResource Icon.ChevronDown}" Width="14" Height="14"
+                                    IsVisible="{Binding HasMultipleDevices}" Foreground="{DynamicResource Bs.W.Muted}" />
+                    </Grid>
+                  </Border>
+                </Button>
+                <Button x:Name="RefreshButton" Classes="welcomeLink" HorizontalAlignment="Left"
+                        Command="{Binding RefreshScannersCommand}"
+                        ToolTip.Tip="{Binding RefreshToolTip}" AutomationProperties.Name="{l:Tr Welcome_Refresh_Tip}">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <c:StrokeIcon Data="{StaticResource Icon.RefreshCw}" Width="15" Height="15" />
+                    <TextBlock Text="{l:Tr Welcome_Refresh}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <Border Classes="kbd">
+                      <TextBlock Text="{x:Static s:AppShortcuts.RefreshScannersText}" />
+                    </Border>
+                  </StackPanel>
+                </Button>
+              </StackPanel>
+
+              <!-- Kağıt kaynağı: gerçek tarama ayarı, cihazın desteklemediği seçenekler devre dışı /
+                   paper source: a real scan setting, unsupported options disabled by the device. -->
+              <StackPanel x:Name="PaperSourceQuick" Spacing="8">
+                <TextBlock Classes="muted" Text="{l:Tr Ws_Source}" FontSize="13" />
+                <!-- P009C-007: "Besleyici (ADF)" dar segmentte kırpılıyordu; yalnızca bu listede metin iki
+                     satıra sarar ve dolgu biraz daraltılır, üç eşit segment/seçim/araç ipucu değişmez /
+                     "Feeder (ADF)" was clipping in the narrow segment; only this list now wraps to two lines
+                     with slightly tighter padding, the three equal segments/selection/tooltips are unchanged. -->
+                <ListBox x:Name="PaperSourceList" Classes="wsSeg" ItemsSource="{Binding ScanPanel.PaperSources}"
+                         SelectedItem="{Binding ScanPanel.SelectedPaperSource, Mode=TwoWay}"
+                         AutomationProperties.Name="{l:Tr Ws_Source}">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:OptionItem">
+                      <TextBlock Text="{Binding Display}" FontSize="11.5" TextWrapping="Wrap" MaxLines="2"
+                                 TextAlignment="Center" />
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </StackPanel>
+
+              <!-- Çözünürlük: gerçek tarama ayarı, cihazın desteklemediği değerler devre dışı /
+                   resolution: a real scan setting, unsupported values disabled by the device. -->
+              <StackPanel x:Name="DpiQuick" Spacing="8">
+                <TextBlock Classes="muted" Text="{l:Tr Ws_Dpi}" FontSize="13" />
+                <ComboBox x:Name="DpiCombo" Classes="opt" HorizontalAlignment="Stretch"
+                          ItemsSource="{Binding ScanPanel.DpiOptions}"
+                          SelectedItem="{Binding ScanPanel.SelectedDpi, Mode=TwoWay}"
+                          AutomationProperties.Name="{l:Tr Ws_Dpi}">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:OptionItem">
+                      <TextBlock Text="{Binding Display}" FontSize="13" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+                <NumericUpDown Minimum="50" Maximum="2400" Increment="1" FormatString="0" Value="{Binding ScanPanel.CustomDpi}"
+                               IsVisible="{Binding ScanPanel.IsCustomDpi}" AutomationProperties.Name="{l:Tr Scan_CustomDpi}" />
+              </StackPanel>
+
+              <!-- Renk kipi: gerçek tarama ayarı / colour mode: a real scan setting -->
+              <StackPanel x:Name="ColorQuick" Spacing="8">
+                <TextBlock Classes="muted" Text="{l:Tr Welcome_ColorMode}" FontSize="13" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button x:Name="QuickColorButton" Classes="profileChip" Classes.selected="{Binding IsQuickColor}"
+                          IsEnabled="{Binding CanQuickColor}" Command="{Binding SetQuickColorCommand}"
+                          CommandParameter="{x:Static core:ColorModeKind.Color}"
+                          AutomationProperties.Name="{l:Tr Color_Color}">
+                    <TextBlock Text="{l:Tr Color_Color}" FontSize="13" />
+                  </Button>
+                  <Button x:Name="QuickGrayButton" Classes="profileChip" Classes.selected="{Binding IsQuickGray}"
+                          IsEnabled="{Binding CanQuickGray}" Command="{Binding SetQuickColorCommand}"
+                          CommandParameter="{x:Static core:ColorModeKind.Grayscale}"
+                          AutomationProperties.Name="{l:Tr Color_Grayscale}">
+                    <TextBlock Text="{l:Tr Color_Grayscale}" FontSize="13" />
+                  </Button>
+                  <Button x:Name="QuickBwButton" Classes="profileChip" Classes.selected="{Binding IsQuickBlackWhite}"
+                          IsEnabled="{Binding CanQuickBlackWhite}" Command="{Binding SetQuickColorCommand}"
+                          CommandParameter="{x:Static core:ColorModeKind.BlackAndWhite}"
+                          AutomationProperties.Name="{l:Tr Color_BlackAndWhite}">
+                    <TextBlock Text="{l:Tr Color_BlackAndWhite}" FontSize="13" />
+                  </Button>
+                </StackPanel>
+              </StackPanel>
+              </StackPanel>
+            </Panel>
+
+            <!-- Orta sahne: kağıt tarayıcı cihazı, ana tarama eylemi / center stage: paper scanner device, primary scan action -->
+            <StackPanel Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="6">
+              <!-- Gerçek en-boy oranı (722x451) korunur; kare kutu/letterbox yok / real aspect kept, no square letterboxing -->
+              <Panel Width="614" Height="384" HorizontalAlignment="Center">
+                <Image Source="avares://BilgeScan/Assets/PaperDevice/scanner-runtime-base.png" Stretch="Uniform"
+                       IsHitTestVisible="False" />
+                <Image Source="avares://BilgeScan/Assets/PaperDevice/button-glow-overlay.png" Stretch="Uniform"
+                       IsVisible="{Binding Welcome.IsScanAnimating}" IsHitTestVisible="False" />
+                <!-- P009B-008: gerçek tarama ışığı, yalnızca gerçek tarama sürerken camın içinde görünür; boşta,
+                     cihaz ararken (F4) veya cihaz yokken asla görünmez (D-039 ile aynı ilke: sahte durum yok).
+                     Cam kutusu tahmini/konservatif ölçüdedir (614x384 panelde ≈x58..555, y198..270); kesin piksel
+                     doğrulaması tasarım sahibine bırakılmıştır. Genuine scan light inside the glass, visible only
+                     during a real scan; the glass rectangle is a conservative estimate pending exact pixel
+                     verification by the design owner. -->
+                <Border x:Name="ScannerGlassClip" Width="430" Height="56" Margin="92,204,0,0"
+                        HorizontalAlignment="Left" VerticalAlignment="Top" ClipToBounds="True"
+                        IsHitTestVisible="False" IsVisible="{Binding Welcome.IsScanAnimating}">
+                  <Border x:Name="ScannerBeam" Classes="deviceBeam" Classes.scanning="{Binding Welcome.IsScanAnimating}"
+                          Width="410" HorizontalAlignment="Center" VerticalAlignment="Top">
+                    <Border.RenderTransform>
+                      <TranslateTransform Y="27" />
+                    </Border.RenderTransform>
+                  </Border>
+                </Border>
+                <!-- P009B-009: tarayıcı camı, gerçek dosya sürükle-bırak hedefi; vurgu yalnızca geçerli dosya
+                     sürüklenirken ve içe aktarma uygunsa görünür (statik, hareket yok). İçe aktarma burada
+                     yapılmaz: bırakma MainWindow.OnDrop / ImportPathsAsync akışına aynen bırakılır (pencere
+                     genelinde zaten dinleniyor). Scanner glass as a real file-drop target; highlight shows
+                     only while a valid file drag is permitted to import (static, no motion). Import itself
+                     is never duplicated here: the drop bubbles up to the existing MainWindow.OnDrop /
+                     ImportPathsAsync flow, already listening window-wide. -->
+                <Border x:Name="ScannerDropZone" Classes="glassDropZone" Width="430" Height="56" Margin="92,204,0,0"
+                        HorizontalAlignment="Left" VerticalAlignment="Top" CornerRadius="10" />
+                <!-- P009C-006: tarama düğmesi için sıcak amber arkadan aydınlatma süsü; tamamen dekoratif, tıklama
+                     almaz, düğmenin kendi vuruş alanını/odağını/ikonunu etkilemez. Yalnızca gerçek cihaz hazır
+                     (Welcome.IsScannerReady) veya gerçek tarama (Welcome.IsScanAnimating) durumunda görünür; cihaz
+                     yokken/hazır değilken sınıfsız kalır ve sönük basılı görünüm değişmez — yanlış "hazır" izlenimi
+                     yok. Amber backlit decoration for the scan button; purely decorative, never hit-tested, and
+                     never touches the button's own hit area/focus/icon. Visible only for a genuinely ready device
+                     (Welcome.IsScannerReady) or a real scan (Welcome.IsScanAnimating); with neither, it stays off
+                     and the flat printed look is unchanged — no false "ready" signal. -->
+                <Ellipse x:Name="ScanButtonHalo" Classes="scanHalo" Classes.ready="{Binding Welcome.IsScannerReady}"
+                         Classes.scanning="{Binding Welcome.IsScanAnimating}" Width="96" Height="96"
+                         Margin="259,276,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"
+                         IsHitTestVisible="False" />
+                <Ellipse x:Name="ScanButtonRim" Classes="scanRim" Classes.ready="{Binding Welcome.IsScannerReady}"
+                         Classes.scanning="{Binding Welcome.IsScanAnimating}" Width="64" Height="64"
+                         Margin="275,292,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"
+                         IsHitTestVisible="False" />
+                <Ellipse x:Name="ScanButtonHighlight" Classes="scanHighlight" Classes.ready="{Binding Welcome.IsScannerReady}"
+                         Classes.scanning="{Binding Welcome.IsScanAnimating}" Width="50" Height="50"
+                         Margin="282,299,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"
+                         IsHitTestVisible="False" />
+                <!-- Düğme konumu: bit eşlem merkezi (361,381), normalize (0.5, 0.845); çap ≈ %9.5 genişlik -->
+                <Button x:Name="NewScanCard" Classes="scanButton" Classes.ready="{Binding Welcome.IsScannerReady}" Classes.scanning="{Binding Welcome.IsScanAnimating}" Width="58" Height="58"
+                        HorizontalAlignment="Left" VerticalAlignment="Top" Margin="278,295,0,0"
+                        Command="{Binding DeviceScanCommand}" AutomationProperties.Name="{Binding DeviceScanLabel}"
+                        ToolTip.Tip="{Binding DeviceScanToolTip}">
+                  <Panel>
+                    <c:StrokeIcon Data="{StaticResource Icon.Scan}" Width="24" Height="24" IsVisible="{Binding !IsScanInProgress}" />
+                    <c:StrokeIcon Data="{StaticResource Icon.Close}" Width="24" Height="24" IsVisible="{Binding IsScanInProgress}" />
+                  </Panel>
+                </Button>
+              </Panel>
+              <!-- P009C-014: Golden Master Asset Kit RC1'deki scan-arrow-up.svg'nin yol verisi (16 birimlik
+                   ızgara) 24 birimlik StrokeIcon tasarım ızgarasına 1.5x ölçeklenerek birebir taşındı (yeniden
+                   çizim yok); önceki sade ok (Icon.ChevronUp) yerine referanstaki gövdeli ok kullanılır, aynı
+                   bağlar/komut/odak korunur. The scan-arrow-up.svg path data (16-unit grid) from the Golden
+                   Master Asset Kit RC1, scaled 1.5x to the 24-unit StrokeIcon design grid (no redrawing); the
+                   plain chevron (Icon.ChevronUp) is replaced by the reference's shafted arrow, same
+                   bindings/command/focus are unaffected. -->
+              <c:StrokeIcon Classes="scanConnector" Classes.ready="{Binding Welcome.IsScannerReady}"
+                            Classes.scanning="{Binding Welcome.IsScanAnimating}"
+                            Data="M12 19.5V4.5M6 10.5 l6-6 6 6" Width="20" Height="20" StrokeWidth="2.4"
+                            Foreground="{DynamicResource Bs.W.AccentText}" HorizontalAlignment="Center" />
+              <!-- P009C-014: F2 çağrısı artık PDF başlığıyla aynı sıcak ince çizgi dilini paylaşır (iki yanında
+                   Bs.W.Dash çizgisi), daha güçlü bir mürekkep vurgusu için büyütülmüş/aralıklı; tek tarama eylemi
+                   aynı kalır (DeviceScanCommand yukarıdaki düğmede), ikinci bir eylem eklenmedi. The F2 callout
+                   now shares the PDF heading's warm thin-rule language (Bs.W.Dash rules on both sides), enlarged
+                   and letter-spaced for a stronger ink accent; the single scan action stays on the device button
+                   above, no second action was added. -->
+              <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center">
+                <Border Width="44" Height="1" VerticalAlignment="Center" Background="{DynamicResource Bs.W.Dash}" />
+                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                  <TextBlock x:Name="DeviceScanLabelText" Text="{Binding DeviceScanLabel}"
+                             FontFamily="avares://BilgeScan/Assets/Fonts/Fraunces-Bold.ttf#Fraunces" FontSize="21" FontWeight="Bold"
+                             LetterSpacing="0.3" Foreground="{DynamicResource Bs.W.Ink}" VerticalAlignment="Center" />
+                  <Border Classes="kbd" Classes.ready="{Binding Welcome.IsScannerReady}"
+                          Classes.scanning="{Binding Welcome.IsScanAnimating}" Height="25" MinWidth="30" Padding="8,0">
+                    <Panel>
+                      <TextBlock Text="{x:Static s:AppShortcuts.NewScanText}" FontSize="13"
+                                 IsVisible="{Binding !IsScanInProgress}" />
+                      <TextBlock Text="Esc" FontSize="13" IsVisible="{Binding IsScanInProgress}" />
+                    </Panel>
+                  </Border>
+                </StackPanel>
+                <Border Width="44" Height="1" VerticalAlignment="Center" Background="{DynamicResource Bs.W.Dash}" />
+              </StackPanel>
+              <!-- RC2'nin ana referansında bu alt yazı yok ve PDF Araçları başlığıyla çakışıyordu; bağlama
+                   ViewModel'de kalır (testlerle sabit), görünür düzenden kaldırılır / absent in RC2's reference and
+                   overlapped the PDF Tools heading below; the binding stays on the view model (covered by tests),
+                   just removed from the visible layout. -->
+              <TextBlock Text="{Binding Welcome.NewScanSubtitle}" FontSize="13" Opacity="0.9" MaxWidth="320"
+                         TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource Bs.W.Muted}"
+                         IsVisible="False" />
+            </StackPanel>
+
+            <!-- Sağ sahne: dosya aktarımı ve profiller (P009B-003) / right stage: file import and profiles -->
+            <Panel Grid.Column="4" ClipToBounds="True">
+            <!-- Kağıt kabuğu, sol panelle aynı düzende tüm kartın arkasında tam boyutlu; içerik kabuğun gerçek iç
+                 sınırlarına göre içeri çekilir (P009B-010 — önceki sürümde kabuk, dolgulu içerik Grid'inin İÇİNE
+                 yerleştirilmişti, bu da kabuğu küçültüp başlığı kendi sol kenarının üzerine taşırıyordu).
+                 The shell sits full-size behind the whole card, same as the left panel; content is inset to the
+                 shell's real interior (P009B-010 — the shell used to be nested INSIDE the padded content Grid,
+                 shrinking it and pushing the heading across its own left edge). -->
+            <!-- P009C-011 stage 1: golden-panel-right.png (Golden Master Asset Kit RC1) replaces the old
+                 right-panel-shell.png; mirror of the left panel's shell swap. P009C-013: same widened insets
+                 as the left panel, recomputed for the new 450-wide panel (see the left panel's comment for
+                 the rationale and the layout-spec.json source values). -->
+            <Image Source="avares://BilgeScan/Assets/PaperDevice/golden-panel-right.png" Stretch="Fill"
+                   IsHitTestVisible="False" RenderOptions.BitmapInterpolationMode="HighQuality" />
+            <!-- P009C-008R1: 16 -> 18, sol paneldeki bölüm aralığıyla eşleşir / 16 -> 18, matches the left
+                 panel's section spacing. -->
+            <Grid x:Name="Stage" Margin="47,48,47,50" VerticalAlignment="Stretch"
+                  RowDefinitions="Auto,Auto,*,Auto" RowSpacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                  <c:StrokeIcon Data="{StaticResource Icon.Import}" Width="19" Height="19"
+                                Foreground="{DynamicResource Bs.W.AccentText}" VerticalAlignment="Center" />
+                  <StackPanel Spacing="8">
+                    <TextBlock Text="{l:Tr Welcome_DocStudio}" FontFamily="avares://BilgeScan/Assets/Fonts/Fraunces-Bold.ttf#Fraunces"
+                               FontSize="27" FontWeight="Bold" Foreground="{DynamicResource Bs.W.Ink}" />
+                    <Border Height="1" Background="{DynamicResource Bs.W.Hair}" />
+                  </StackPanel>
+                </StackPanel>
+
+                <!-- Tek dosya alma alanı: tıkla veya sürükle-bırak (pencere düzeyinde bırakma işlenir); RC2'nin ana
+                     referansındaki gibi küçük, tek satırlık eylem — büyük kesikli kart değil / compact single-row
+                     action like RC2's reference, not a large dashed card. -->
+                <Button x:Name="ImportCard" Grid.Row="1" Classes="importZone" Height="58" Command="{Binding ImportFilesCommand}"
+                        ToolTip.Tip="{Binding ImportToolTip}" AutomationProperties.Name="{l:Tr Welcome_Import}">
+                  <Panel>
+                    <Border x:Name="DropTint" Classes="dropTint" IsHitTestVisible="False" />
+                    <Rectangle x:Name="DropOutline" Classes="dropOutline" RadiusX="18" RadiusY="18" StrokeDashArray="6,5"
+                               IsHitTestVisible="False" />
+                    <!-- R3-2 belge süsü (StudioArt): P009B-003 gerçek görünümde gizli (RC2 ana referansta yok); isimli
+                         öğeler StudioMotion tarafından aranır, boş bırakılamaz, bu yüzden silinmez / RC2's approved look
+                         has no illustration here, so it stays hidden; StudioMotion still looks up these named elements,
+                         so they are kept (hidden), not deleted. -->
+                    <Viewbox x:Name="StudioArtBox" Width="206" Height="218" IsHitTestVisible="False" HorizontalAlignment="Center"
+                             IsVisible="False">
+                        <Panel x:Name="StudioArt" Width="360" Height="380">
+                          <Ellipse x:Name="StudioGlow" Width="350" Height="350" Classes="studioGlow" RenderTransformOrigin="50%,50%" />
+                          <Ellipse Classes="contactShadow" Width="250" Height="34" VerticalAlignment="Bottom" Margin="0,0,0,22" />
+
+                          <!-- arka: fotoğraf baskısı / back: photo print -->
+                          <Panel x:Name="SheetBack" Width="196" Height="252" RenderTransformOrigin="50%,50%">
+                            <Border Classes="sheet back" Width="196" Height="252" />
+                            <StackPanel Margin="12" Spacing="12">
+                              <Border Classes="photo" Height="170">
+                                <Panel>
+                                  <Ellipse Classes="sun" Width="34" Height="34" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,18,22,0" />
+                                  <Path Classes="hills" Data="M 0,170 L 0,118 C 30,92 52,88 78,110 C 98,84 128,70 172,112 L 172,170 Z" />
+                                </Panel>
+                              </Border>
+                              <Border Classes="line soft" Width="120" />
+                              <Border Classes="line soft" Width="84" />
+                            </StackPanel>
+                          </Panel>
+
+                          <!-- orta: PDF sayfası / middle: PDF page -->
+                          <Panel x:Name="SheetMid" Width="196" Height="252" RenderTransformOrigin="50%,50%">
+                            <Border Classes="sheet mid" Width="196" Height="252" />
+                            <StackPanel Margin="22,26" Spacing="11">
+                              <Border Classes="block blue" Width="64" Height="12" HorizontalAlignment="Left" />
+                              <Border Classes="line soft" Width="150" Margin="0,6,0,0" />
+                              <Border Classes="line soft" Width="138" />
+                              <Border Classes="line soft" Width="150" />
+                              <Border Classes="line soft" Width="96" />
+                            </StackPanel>
+                          </Panel>
+
+                          <!-- ön: ana belge / front: main document -->
+                          <Panel x:Name="SheetFront" Width="214" Height="286" RenderTransformOrigin="50%,50%">
+                            <Border Classes="sheet front" Width="214" Height="286" />
+                            <Border Classes="sheetClip" Width="214" Height="286">
+                              <Panel>
+                                <Border Classes="accentStrip" VerticalAlignment="Top" />
+                                <StackPanel Margin="26,32,26,0" Spacing="12">
+                                  <StackPanel Orientation="Horizontal" Spacing="13">
+                                    <Border Classes="badge">
+                                      <Path Classes="badgeGlyph" Data="M 0,0 L 10,0 L 16,6 L 16,20 L 0,20 Z M 10,0 L 10,6 L 16,6" />
+                                    </Border>
+                                    <StackPanel Spacing="8" VerticalAlignment="Center">
+                                      <Border Classes="line title" Width="86" />
+                                      <Border Classes="line" Width="56" />
+                                    </StackPanel>
+                                  </StackPanel>
+                                  <Border Classes="figure" Width="162" Height="70" Margin="0,6,0,0">
+                                    <Panel>
+                                      <Ellipse Classes="figureSun" Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,18,0" />
+                                      <Path Classes="figureArt" Data="M 14,62 L 52,28 L 76,48 L 100,32 L 148,62 Z" />
+                                    </Panel>
+                                  </Border>
+                                  <Border Classes="line" Width="162" Margin="0,4,0,0" />
+                                  <Border Classes="line" Width="146" />
+                                  <Border Classes="line" Width="112" />
+                                </StackPanel>
+                                <Path Classes="signature" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,26,24"
+                                      Data="M 0,14 C 8,-2 16,22 26,8 C 32,0 38,2 42,10 C 46,18 56,16 62,6 C 66,0 72,2 80,8" />
+                                <Path Classes="foldCut" HorizontalAlignment="Right" VerticalAlignment="Top" Data="M 0,0 L 30,0 L 30,30 Z" />
+                                <Path Classes="fold" HorizontalAlignment="Right" VerticalAlignment="Top" Data="M 0,0 L 0,30 L 30,30 Z" />
+                                <Border x:Name="Sheen" Classes="sheen" RenderTransformOrigin="50%,50%" />
+                              </Panel>
+                            </Border>
+                          </Panel>
+
+                          <Border x:Name="ChipPdf" Classes="chipPdf" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                  Margin="0,30,28,0" RenderTransformOrigin="50%,50%">
+                            <TextBlock Text="PDF" />
+                          </Border>
+                          <Border x:Name="ChipCheck" Classes="chipCheck" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                                  Margin="44,0,0,54" RenderTransformOrigin="50%,50%">
+                            <Path Data="M 0,7 L 6,13 L 17,1" />
+                          </Border>
+                          <Path x:Name="SparkA" Classes="spark a" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="52,52,0,0"
+                                RenderTransformOrigin="50%,50%" Data="M 8,0 C 9,6 10,7 16,8 C 10,9 9,10 8,16 C 7,10 6,9 0,8 C 6,7 7,6 8,0 Z" />
+                          <Ellipse x:Name="SparkB" Classes="spark b" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                   Margin="0,0,40,110" RenderTransformOrigin="50%,50%" />
+                          <Path x:Name="SparkC" Classes="spark c" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,104,18,0"
+                                RenderTransformOrigin="50%,50%" Data="M 8,0 C 9,6 10,7 16,8 C 10,9 9,10 8,16 C 7,10 6,9 0,8 C 6,7 7,6 8,0 Z" />
+                          <Border x:Name="ScanBeam" Classes="beam" Classes.scanning="{Binding Welcome.IsScanAnimating}"
+                                  Margin="-40,0" VerticalAlignment="Top">
+                            <Border.RenderTransform>
+                              <TranslateTransform Y="150" />
+                            </Border.RenderTransform>
+                          </Border>
+                        </Panel>
+                    </Viewbox>
+
+                    <!-- Kompakt dosya seçme eylemi: RC2'nin ana referansındaki tek satırlık görünüm / compact
+                         file-picker action, matching RC2's single-row look. -->
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="20,0" VerticalAlignment="Center">
+                      <c:StrokeIcon x:Name="DropArrow" Data="{StaticResource Icon.Import}" Width="20" Height="20"
+                                    VerticalAlignment="Center" Foreground="{DynamicResource Bs.W.AccentText}" />
+                      <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center" Margin="12,0">
+                        <TextBlock Text="{l:Tr Welcome_Drop_Title}" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Bs.W.Ink}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock x:Name="DropPendingText" Classes="muted" Text="{l:Tr Welcome_Drop_Pending}" FontSize="12"
+                                   TextTrimming="CharacterEllipsis" ToolTip.Tip="{l:Tr Welcome_Drop_PendingDetail}" />
+                      </StackPanel>
+                      <Border Grid.Column="2" Classes="kbd" VerticalAlignment="Center">
+                        <TextBlock Text="{x:Static s:AppShortcuts.ImportFilesText}" />
+                      </Border>
+                    </Grid>
+                  </Panel>
+                </Button>
+
+                <!-- Hızlı profiller: sağ panel = içe aktarım + profiller / right panel = import + profiles -->
+                <ScrollViewer x:Name="WelcomeProfileScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="10">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="muted" Text="{l:Tr Welcome_QuickProfile}" FontSize="13" />
+                  <ItemsControl x:Name="ProfileList" ItemsSource="{Binding Welcome.Profiles}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="6" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:QuickProfileItemViewModel">
+                        <Button Classes="profileChip" Classes.selected="{Binding IsSelected}"
+                                Command="{Binding SelectCommand}" ToolTip.Tip="{Binding ToolTip}"
+                                AutomationProperties.Name="{Binding Label}">
+                          <StackPanel Orientation="Horizontal" Spacing="6">
+                            <c:StrokeIcon Data="{StaticResource Icon.Check}" Width="14" Height="14"
+                                          IsVisible="{Binding IsSelected}" />
+                            <TextBlock Text="{Binding Label}" FontSize="13" VerticalAlignment="Center" />
+                          </StackPanel>
+                        </Button>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+
+                <StackPanel Spacing="6">
+                  <StackPanel x:Name="SavedProfiles" Spacing="8" IsVisible="{Binding HasProfileRows}">
+                    <TextBlock Classes="muted" Text="{l:Tr Welcome_SavedProfiles}" FontSize="13" />
+                    <ItemsControl x:Name="SavedProfileList" ItemsSource="{Binding ProfileRows}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="6" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ProfileRowViewModel">
+                          <Button Classes="profileChip" Classes.selected="{Binding IsSelected}" Click="OnSavedProfileChip"
+                                  AutomationProperties.Name="{Binding Name}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                              <TextBlock Text="★" FontSize="12" IsVisible="{Binding IsFavorite}" />
+                              <TextBlock Text="{Binding Name}" FontSize="13" MaxWidth="150" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                          </Button>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                  <TextBlock Classes="muted" Text="{l:Tr Welcome_QuickNotSaved}" FontSize="12"
+                             IsVisible="{Binding HasSelectedProfileModifiedNote}" />
+                  <TextBlock Classes="muted" Text="{Binding Welcome.ProfileNote}" FontSize="12" TextWrapping="Wrap" />
+                </StackPanel>
+                </StackPanel>
+                </ScrollViewer>
+
+              <!-- Açık belge varsa: Belgeye devam et (OI-19) / continue the open document -->
+              <Border x:Name="ContinueRow" Grid.Row="3" IsVisible="{Binding HasContinueStrip}" HorizontalAlignment="Stretch"
+                      CornerRadius="16" BorderThickness="1" BorderBrush="{DynamicResource Bs.W.AccentText}"
+                      Background="{DynamicResource Bs.W.Chip}" Padding="14,8,10,8">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                  <c:StrokeIcon Data="{StaticResource Icon.FileClock}" Width="20" Height="20"
+                                Foreground="{DynamicResource Bs.W.AccentText}" VerticalAlignment="Center" />
+                  <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                    <TextBlock Text="{l:Tr Welcome_Continue}" FontSize="14" FontWeight="Bold" />
+                    <TextBlock x:Name="ContinueText" Text="{Binding ContinueDocumentText}" FontSize="13"
+                               Foreground="{DynamicResource Bs.W.Muted}" TextTrimming="CharacterEllipsis" />
+                  </StackPanel>
+                  <Button x:Name="ContinueButton" Grid.Column="2" Classes="welcomeContinue"
+                          Command="{Binding ContinueDocumentCommand}"
+                          AutomationProperties.Name="{l:Tr Welcome_Continue}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <TextBlock Text="{l:Tr Welcome_ContinueBtn}" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" />
+                      <c:StrokeIcon Data="{StaticResource Icon.ArrowRight}" Width="14" Height="14" />
+                    </StackPanel>
+                  </Button>
+                </Grid>
+              </Border>
+
+              </Grid>
+            </Panel>
+          </Grid>
+
+          <!-- PDF araçları: tam genişlik, ortalanmış, sağ panelin dışında / PDF tools: full width, centred, outside the right panel -->
+          <StackPanel Grid.Row="2" Spacing="8" HorizontalAlignment="Center">
+            <!-- P009C-005: başlık, panel başlıklarıyla aynı Palatino ailesi ve koyu mürekkep renginde; ince sıcak
+                 çizgiler yalnızca süs, metnin okunurluğunu güçlendirir / heading now shares the panel titles'
+                 Palatino family and dark ink colour; the thin rules are pure ornament reinforcing legibility. -->
+            <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center">
+              <Border Width="56" Height="1" VerticalAlignment="Center" Background="{DynamicResource Bs.W.Dash}" />
+              <!-- P009C-014: 20 -> 24, Golden Master referansındaki daha güçlü/belirgin başlığa yaklaşır ama
+                   P009C-013'teki kasıtlı sınırı korur (panel başlıklarının 27'sinin altında kalır) / 20 -> 24,
+                   closer to the Golden Master reference's stronger heading weight, while keeping P009C-013's
+                   deliberate ceiling (stays below the panel titles' 27). -->
+              <TextBlock x:Name="PdfToolsHeading" Text="{l:Tr Tool_PdfToolsHeading}"
+                         FontFamily="avares://BilgeScan/Assets/Fonts/Fraunces-Bold.ttf#Fraunces" FontSize="24" FontWeight="Bold" LetterSpacing="0.6"
+                         HorizontalAlignment="Center" Foreground="{DynamicResource Bs.W.Ink}" />
+              <Border Width="56" Height="1" VerticalAlignment="Center" Background="{DynamicResource Bs.W.Dash}" />
+            </StackPanel>
+            <!-- P009C-013: 900 -> 1012, Golden Master layout-spec.json'daki pdf_tiles normalize bölgesine
+                 göre (x 0.1972-0.8022 * 1672 genişlik) / 900 -> 1012, per the Golden Master
+                 layout-spec.json's pdf_tiles normalized region (x 0.1972-0.8022 * the 1672 width). -->
+            <UniformGrid x:Name="ToolGrid" Columns="6" Rows="1" Width="1012" Height="124">
+              <Button x:Name="MergeToolButton" Classes="studioTool" Command="{Binding MergePdfsCommand}"
+                      ToolTip.Tip="{l:Tr Tool_Merge_Tip}" AutomationProperties.Name="{l:Tr Tool_Merge}">
+                <Panel>
+                  <Border CornerRadius="20" Margin="3" Background="#F1DFC7" BoxShadow="{DynamicResource Bs.W.TileShadow}" IsHitTestVisible="False" />
+                  <Image Source="avares://BilgeScan/Assets/PaperDevice/pdf-tool-tile-shell.png" Stretch="Fill"
+                         IsHitTestVisible="False" />
+                  <StackPanel Spacing="6" Margin="6,10" VerticalAlignment="Center">
+                    <!-- P009C-014: Golden Master Asset Kit RC1 assets/pdf-icons/merge.svg'nin iki yuvarlak
+                         köşeli dikdörtgeni, 24 birimlik StrokeIcon ızgarasına yol (path) olarak birebir taşındı
+                         (rect/rx -> eşdeğer A komutları, yeniden çizim yok) / the two rounded rectangles from the
+                         Golden Master Asset Kit RC1's assets/pdf-icons/merge.svg carried verbatim into the
+                         24-unit StrokeIcon grid as path data (rect/rx -> equivalent A commands, no redrawing). -->
+                    <c:StrokeIcon Data="M4.5,3 H12.5 A1.5,1.5 0 0 1 14,4.5 V16.5 A1.5,1.5 0 0 1 12.5,18 H4.5 A1.5,1.5 0 0 1 3,16.5 V4.5 A1.5,1.5 0 0 1 4.5,3 Z M11.5,9 H19.5 A1.5,1.5 0 0 1 21,10.5 V22.5 A1.5,1.5 0 0 1 19.5,24 H11.5 A1.5,1.5 0 0 1 10,22.5 V10.5 A1.5,1.5 0 0 1 11.5,9 Z"
+                                  Width="26" Height="26" HorizontalAlignment="Center" />
+                    <TextBlock Text="{l:Tr Tool_Merge}" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"
+                               TextAlignment="Center" TextWrapping="Wrap" MaxLines="2" />
+                  </StackPanel>
+                </Panel>
+              </Button>
+              <Button x:Name="SplitToolButton" Classes="studioTool" Command="{Binding SplitPdfFileCommand}"
+                      ToolTip.Tip="{l:Tr Tool_Split_Tip}" AutomationProperties.Name="{l:Tr Tool_Split}">
+                <Panel>
+                  <Border CornerRadius="20" Margin="3" Background="#F1DFC7" BoxShadow="{DynamicResource Bs.W.TileShadow}" IsHitTestVisible="False" />
+                  <Image Source="avares://BilgeScan/Assets/PaperDevice/pdf-tool-tile-shell.png" Stretch="Fill"
+                         IsHitTestVisible="False" />
+                  <StackPanel Spacing="6" Margin="6,10" VerticalAlignment="Center">
+                    <!-- P009C-014: Golden Master Asset Kit RC1 assets/pdf-icons/split.svg, zaten saf yol (path)
+                         sözdizimi olduğundan değiştirilmeden taşındı / the Golden Master Asset Kit RC1's
+                         assets/pdf-icons/split.svg, already pure path syntax, carried over unchanged. -->
+                    <c:StrokeIcon Data="M4 3h15v7M4 15v8h15v-8M1 12h22M7 8l3-3 3 3M7 17l3 3 3-3"
+                                  Width="26" Height="26" HorizontalAlignment="Center" />
+                    <TextBlock Text="{l:Tr Tool_Split}" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"
+                               TextAlignment="Center" TextWrapping="Wrap" MaxLines="2" />
+                  </StackPanel>
+                </Panel>
+              </Button>
+              <Button x:Name="CompressToolButton" Classes="studioTool" Command="{Binding CompressPdfCommand}"
+                      ToolTip.Tip="{l:Tr Tool_Compress_Tip}" AutomationProperties.Name="{l:Tr Tool_Compress}">
+                <Panel>
+                  <Border CornerRadius="20" Margin="3" Background="#F1DFC7" BoxShadow="{DynamicResource Bs.W.TileShadow}" IsHitTestVisible="False" />
+                  <Image Source="avares://BilgeScan/Assets/PaperDevice/pdf-tool-tile-shell.png" Stretch="Fill"
+                         IsHitTestVisible="False" />
+                  <StackPanel Spacing="6" Margin="6,10" VerticalAlignment="Center">
+                    <!-- P009C-014: Golden Master Asset Kit RC1 assets/pdf-icons/compress.svg, zaten saf yol
+                         (path) sözdizimi olduğundan değiştirilmeden taşındı / the Golden Master Asset Kit RC1's
+                         assets/pdf-icons/compress.svg, already pure path syntax, carried over unchanged. -->
+                    <c:StrokeIcon Data="M5 3v6m-3-3 3 3 3-3M19 21v-6m-3 3 3-3 3 3M9 3h6v18H9z"
+                                  Width="26" Height="26" HorizontalAlignment="Center" />
+                    <TextBlock Text="{l:Tr Tool_Compress}" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"
+                               TextAlignment="Center" TextWrapping="Wrap" MaxLines="2" />
+                  </StackPanel>
+                </Panel>
+              </Button>
+              <Button x:Name="PagesToolButton" Classes="studioTool" Command="{Binding OpenPagesToolCommand}"
+                      ToolTip.Tip="{l:Tr Tool_Pages_Tip}" AutomationProperties.Name="{l:Tr Tool_Pages}">
+                <Panel>
+                  <Border CornerRadius="20" Margin="3" Background="#F1DFC7" BoxShadow="{DynamicResource Bs.W.TileShadow}" IsHitTestVisible="False" />
+                  <Image Source="avares://BilgeScan/Assets/PaperDevice/pdf-tool-tile-shell.png" Stretch="Fill"
+                         IsHitTestVisible="False" />
+                  <StackPanel Spacing="6" Margin="6,10" VerticalAlignment="Center">
+                    <!-- P009C-014: Golden Master Asset Kit RC1 assets/pdf-icons/pages.svg'nin dört eşit
+                         yuvarlak köşeli karesi, 24 birimlik StrokeIcon ızgarasına yol (path) olarak birebir
+                         taşındı (rect/rx -> eşdeğer A komutları, yeniden çizim yok) / the four equal rounded
+                         squares from the Golden Master Asset Kit RC1's assets/pdf-icons/pages.svg carried
+                         verbatim into the 24-unit StrokeIcon grid as path data (rect/rx -> equivalent A
+                         commands, no redrawing). -->
+                    <c:StrokeIcon Data="M4,3 H9 A1,1 0 0 1 10,4 V9 A1,1 0 0 1 9,10 H4 A1,1 0 0 1 3,9 V4 A1,1 0 0 1 4,3 Z M15,3 H20 A1,1 0 0 1 21,4 V9 A1,1 0 0 1 20,10 H15 A1,1 0 0 1 14,9 V4 A1,1 0 0 1 15,3 Z M4,14 H9 A1,1 0 0 1 10,15 V20 A1,1 0 0 1 9,21 H4 A1,1 0 0 1 3,20 V15 A1,1 0 0 1 4,14 Z M15,14 H20 A1,1 0 0 1 21,15 V20 A1,1 0 0 1 20,21 H15 A1,1 0 0 1 14,20 V15 A1,1 0 0 1 15,14 Z"
+                                  Width="26" Height="26" HorizontalAlignment="Center" />
+                    <TextBlock Text="{l:Tr Tool_Pages}" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"
+                               TextAlignment="Center" TextWrapping="Wrap" MaxLines="2" />
+                  </StackPanel>
+                </Panel>
+              </Button>
+              <Button x:Name="ImagesToolButton" Classes="studioTool" Command="{Binding ImagesToPdfCommand}"
+                      ToolTip.Tip="{l:Tr Tool_Images_Tip}" AutomationProperties.Name="{l:Tr Tool_Images}">
+                <Panel>
+                  <Border CornerRadius="20" Margin="3" Background="#F1DFC7" BoxShadow="{DynamicResource Bs.W.TileShadow}" IsHitTestVisible="False" />
+                  <Image Source="avares://BilgeScan/Assets/PaperDevice/pdf-tool-tile-shell.png" Stretch="Fill"
+                         IsHitTestVisible="False" />
+                  <StackPanel Spacing="6" Margin="6,10" VerticalAlignment="Center">
+                    <!-- P009C-014: Golden Master Asset Kit RC1 assets/pdf-icons/images-pdf.svg (çerçeve +
+                         manzara çizgisi + güneş noktası), 24 birimlik StrokeIcon ızgarasına yol (path) olarak
+                         birebir taşındı (rect/circle -> eşdeğer A komutları, yeniden çizim yok) / the Golden
+                         Master Asset Kit RC1's assets/pdf-icons/images-pdf.svg (frame + landscape line + sun
+                         dot) carried verbatim into the 24-unit StrokeIcon grid as path data (rect/circle ->
+                         equivalent A commands, no redrawing). -->
+                    <c:StrokeIcon Data="M4.5,3 H16.5 A1.5,1.5 0 0 1 18,4.5 V16.5 A1.5,1.5 0 0 1 16.5,18 H4.5 A1.5,1.5 0 0 1 3,16.5 V4.5 A1.5,1.5 0 0 1 4.5,3 Z M6 14l4-4 3 3 2-2 3 4M8 21h13V8 M12 7 A1 1 0 1 0 14 7 A1 1 0 1 0 12 7 Z"
+                                  Width="26" Height="26" HorizontalAlignment="Center" />
+                    <TextBlock Text="{l:Tr Tool_Images}" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"
+                               TextAlignment="Center" TextWrapping="Wrap" MaxLines="2" />
+                  </StackPanel>
+                </Panel>
+              </Button>
+              <Button x:Name="OcrToolButton" Classes="studioTool" Command="{Binding OpenOcrToolCommand}"
+                      ToolTip.Tip="{l:Tr Tool_Ocr_Tip}" AutomationProperties.Name="{l:Tr Tool_Ocr}">
+                <Panel>
+                  <Border CornerRadius="20" Margin="3" Background="#F1DFC7" BoxShadow="{DynamicResource Bs.W.TileShadow}" IsHitTestVisible="False" />
+                  <Image Source="avares://BilgeScan/Assets/PaperDevice/pdf-tool-tile-shell.png" Stretch="Fill"
+                         IsHitTestVisible="False" />
+                  <StackPanel Spacing="6" Margin="6,10" VerticalAlignment="Center">
+                    <!-- P009C-014: Golden Master Asset Kit RC1 assets/pdf-icons/ocr.svg, zaten saf yol (path)
+                         sözdizimi olduğundan değiştirilmeden taşındı / the Golden Master Asset Kit RC1's
+                         assets/pdf-icons/ocr.svg, already pure path syntax, carried over unchanged. -->
+                    <c:StrokeIcon Data="M7 4H4v4m13-4h3v4M4 16v4h3m10 0h3v-4M8 16l4-9 4 9m-6-3h4"
+                                  Width="26" Height="26" HorizontalAlignment="Center" />
+                    <TextBlock Text="{l:Tr Tool_Ocr}" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"
+                               TextAlignment="Center" TextWrapping="Wrap" MaxLines="2" />
+                  </StackPanel>
+                </Panel>
+              </Button>
+            </UniformGrid>
+          </StackPanel>
+
+          <!-- P009C-008R1: PİA logosu artık altta ortalanmış tek bir öğe; sürüm/lisans metni küçültülmüş olarak
+             doğrudan altında, yine ortalanmış — ikinci bir logo yok, bağlar/komut/erişilebilirlik aynı /
+             the PİA logo is now a single bottom-centred element; the version/licence text sits smaller,
+             directly underneath it, also centred — no second logo, bindings/command/accessibility unchanged. -->
+          <!-- Bottom aligned within the star row, with 16px inset plus the parent margin; compact internal spacing. -->
+          <StackPanel Grid.Row="3" Margin="0,0,0,16" HorizontalAlignment="Center" VerticalAlignment="Bottom" Spacing="1">
+            <Button x:Name="PiaLogoButton" Classes="logoLink" HorizontalAlignment="Center" Padding="4,1"
+                    Command="{Binding OpenPiaWebsiteCommand}"
+                    ToolTip.Tip="{l:Tr Welcome_Footer_PiaTip}" AutomationProperties.Name="PİA Teknoloji">
+              <!-- R3-1: proje sahibinin orijinal SVG logosu (branding/pia-teknoloji-logo.svg) doğrudan vektör çizilir;
+                   yollar SVG'den aynen alınmıştır (yeniden çizim yok), viewBox 739.05×261.49 oranı korunur, renk temaya göre. R3-2: 84 → 102 px (+%21, alt satır okunurluğu).
+                   P009C-014: 102 -> 160 (Golden Master layout-spec.json pia_logo hedefi, içerik tuvaline göre
+                   ~158-162px); oran/yollar değişmedi. The owner's original SVG paths drawn as vectors; viewBox
+                   aspect kept; theme-tinted. P009C-014: 102 -> 160 (the Golden Master layout-spec.json's
+                   pia_logo target, ~158-162px against the content canvas); aspect/paths unchanged. -->
+              <Viewbox x:Name="PiaLogo" Width="160" Stretch="Uniform">
+                <Panel Width="739.05" Height="261.49">
+                  <Path Fill="{DynamicResource Bs.W.Logo}"
+                        Data="F0 M19.580 48.094A31.700 31.700 0 0 1 51.280 16.394L231.080 16.394A63.100 63.100 0 0 1 294.180 79.494A63.100 63.100 0 0 1 231.080 142.594L79.100 142.594A31.400 31.400 0 0 0 47.700 173.994L47.700 243.744A1.300 1.300 0 0 1 46.400 245.044L17.300 245.044A1.300 1.300 0 0 1 16.000 243.744L16.000 173.994A63.100 63.100 0 0 1 79.100 110.894L231.080 110.894A31.400 31.400 0 0 0 262.480 79.494A31.400 31.400 0 0 0 231.080 48.094L19.580 48.094Z M356.820 19.794A3.400 3.400 0 0 1 360.220 16.394L387.220 16.394A3.400 3.400 0 0 1 390.620 19.794L390.620 41.394A3.400 3.400 0 0 1 387.220 44.794L360.220 44.794A3.400 3.400 0 0 1 356.820 41.394ZM356.820 64.294A3.400 3.400 0 0 1 360.220 60.894L387.220 60.894A3.400 3.400 0 0 1 390.620 64.294L390.620 177.894A3.400 3.400 0 0 1 387.220 181.294L360.220 181.294A3.400 3.400 0 0 1 356.820 177.894Z M568.742 28.609A29.600 29.600 0 0 1 617.218 28.609L722.816 179.248A1.300 1.300 0 0 1 721.751 181.294L686.436 181.294A1.300 1.300 0 0 1 685.372 180.740L596.910 54.547A4.800 4.800 0 0 0 589.050 54.547L500.588 180.740A1.300 1.300 0 0 1 499.524 181.294L464.209 181.294A1.300 1.300 0 0 1 463.144 179.248Z M96.830 216.344A1.300 1.300 0 0 1 98.130 215.044L123.080 215.044A1.300 1.300 0 0 1 124.380 216.344L124.380 218.544A1.300 1.300 0 0 1 123.080 219.844L113.505 219.844L113.505 243.744A1.300 1.300 0 0 1 112.205 245.044L109.005 245.044A1.300 1.300 0 0 1 107.705 243.744L107.705 219.844L98.130 219.844A1.300 1.300 0 0 1 96.830 218.544Z M172.580 216.344A1.300 1.300 0 0 1 173.880 215.044L195.580 215.044A1.300 1.300 0 0 1 196.880 216.344L196.880 218.544A1.300 1.300 0 0 1 195.580 219.844L178.380 219.844L178.380 227.394L193.180 227.394A1.300 1.300 0 0 1 194.480 228.694L194.480 230.894A1.300 1.300 0 0 1 193.180 232.194L178.380 232.194L178.380 240.244L195.580 240.244A1.300 1.300 0 0 1 196.880 241.544L196.880 243.744A1.300 1.300 0 0 1 195.580 245.044L173.880 245.044A1.300 1.300 0 0 1 172.580 243.744Z M246.680 216.344A1.300 1.300 0 0 1 247.980 215.044L250.980 215.044A1.300 1.300 0 0 1 252.280 216.344L252.280 228.186A1.000 1.000 0 0 0 253.986 228.895L267.627 215.306A0.900 0.900 0 0 1 268.262 215.044L272.683 215.044A0.900 0.900 0 0 1 273.310 216.589L261.953 227.630A0.500 0.500 0 0 0 261.910 228.298L273.988 243.586A0.900 0.900 0 0 1 273.282 245.044L268.846 245.044A0.900 0.900 0 0 1 268.150 244.715L257.947 232.283A0.800 0.800 0 0 0 256.766 232.222L252.576 236.371A1.000 1.000 0 0 0 252.280 237.081L252.280 243.744A1.300 1.300 0 0 1 250.980 245.044L247.980 245.044A1.300 1.300 0 0 1 246.680 243.744Z M322.830 216.344A1.300 1.300 0 0 1 324.130 215.044L327.880 215.044A1.300 1.300 0 0 1 328.880 215.514L346.320 236.526L346.320 216.344A1.300 1.300 0 0 1 347.620 215.044L350.820 215.044A1.300 1.300 0 0 1 352.120 216.344L352.120 243.744A1.300 1.300 0 0 1 350.820 245.044L347.070 245.044A1.300 1.300 0 0 1 346.070 244.574L328.630 223.562L328.630 243.744A1.300 1.300 0 0 1 327.330 245.044L324.130 245.044A1.300 1.300 0 0 1 322.830 243.744Z M400.330 230.044A16.450 15.300 0 1 0 433.230 230.044A16.450 15.300 0 1 0 400.330 230.044ZM406.480 230.044A10.300 10.250 0 1 0 427.080 230.044A10.300 10.250 0 1 0 406.480 230.044Z M481.830 216.344A1.300 1.300 0 0 1 483.130 215.044L486.330 215.044A1.300 1.300 0 0 1 487.630 216.344L487.630 240.244L504.590 240.244A1.300 1.300 0 0 1 505.890 241.544L505.890 243.744A1.300 1.300 0 0 1 504.590 245.044L483.130 245.044A1.300 1.300 0 0 1 481.830 243.744Z M550.830 230.044A16.450 15.300 0 1 0 583.730 230.044A16.450 15.300 0 1 0 550.830 230.044ZM556.980 230.044A10.300 10.250 0 1 0 577.580 230.044A10.300 10.250 0 1 0 556.980 230.044Z M643.280 216.344A1.300 1.300 0 0 1 644.580 215.044L653.587 215.044A1.300 1.300 0 0 1 654.887 216.337L654.980 234.394A11.700 11.100 0 0 1 631.580 234.394L637.730 234.394A5.550 6.300 0 0 0 648.830 234.394L648.830 219.844L644.580 219.844A1.300 1.300 0 0 1 643.280 218.544Z M705.830 216.344A1.300 1.300 0 0 1 707.130 215.044L720.490 215.044A1.300 1.300 0 0 1 721.790 216.344L721.790 218.544A1.300 1.300 0 0 1 720.490 219.844L716.710 219.844L716.710 240.244L720.490 240.244A1.300 1.300 0 0 1 721.790 241.544L721.790 243.744A1.300 1.300 0 0 1 720.490 245.044L707.130 245.044A1.300 1.300 0 0 1 705.830 243.744L705.830 241.544A1.300 1.300 0 0 1 707.130 240.244L710.910 240.244L710.910 219.844L707.130 219.844A1.300 1.300 0 0 1 705.830 218.544ZM710.910 208.294A1.400 1.400 0 0 1 712.310 206.894L715.410 206.894A1.400 1.400 0 0 1 716.810 208.294L716.810 210.344A1.400 1.400 0 0 1 715.410 211.744L712.310 211.744A1.400 1.400 0 0 1 710.910 210.344Z M694.651 30.594A14.200 14.200 0 1 0 723.051 30.594A14.200 14.200 0 1 0 694.651 30.594ZM696.951 30.594A11.900 11.900 0 1 0 720.751 30.594A11.900 11.900 0 1 0 696.951 30.594ZM704.151 23.994L708.651 23.994A3.900 3.900 0 0 1 712.551 27.894A3.900 3.900 0 0 1 708.651 31.794L710.203 31.794L713.362 36.889A0.200 0.200 0 0 1 713.192 37.194L710.662 37.194A0.200 0.200 0 0 1 710.492 37.099L707.203 31.794L706.501 31.794L706.501 37.194L704.151 37.194ZM706.501 26.344L708.651 26.344A1.550 1.550 0 0 1 710.201 27.894A1.550 1.550 0 0 1 708.651 29.444L706.501 29.444Z" />
+                </Panel>
+              </Viewbox>
+            </Button>
+            <!-- P009C-014: Golden Master Asset Kit RC1'deki footer-rule.svg'ye sadık, ince sıcak bir çizgi
+                 (viewBox 510x2, #B58A56); logo ile sürüm/lisans satırı arasında ortalanmış, tıklama almaz /
+                 a thin warm rule faithful to the Golden Master Asset Kit RC1's footer-rule.svg (viewBox 510x2,
+                 #B58A56); centered between the logo and the version/licence line, never hit-tested. -->
+            <Border x:Name="FooterRule" Width="508" Height="1" Margin="0,2,0,2" Background="#B58A56" IsHitTestVisible="False" />
+            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <TextBlock x:Name="FooterVersion" Classes="muted" Text="{Binding FooterVersionText}" FontSize="11.5"
+                         VerticalAlignment="Center" />
+              <Border Width="1" Height="13" Background="{DynamicResource Bs.W.Hair}" />
+              <TextBlock Classes="muted" Text="{l:Tr Welcome_Footer_FreeOpenSource}" FontSize="11.5" VerticalAlignment="Center" />
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </Panel>
+    </LayoutTransformControl>
+
+    <!-- İlk açılış: "Tanışalım mı?" / first run card -->
+    <Panel x:Name="Onboarding" IsVisible="{Binding IsOnboardingVisible}">
+      <Border Background="{DynamicResource Bs.W.OnboardingScrim}" />
+      <Border x:Name="OnboardingCard" Classes="welcomeGlass onboarding" Width="460" Padding="36,32"
+              CornerRadius="28" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="14">
+          <TextBlock Text="{l:Tr Onboarding_Title}" FontFamily="{StaticResource Bs.DisplayFont}" FontSize="30"
+                     FontWeight="SemiBold" Foreground="{DynamicResource Bs.W.Ink}" />
+          <TextBlock Text="{l:Tr Onboarding_Question}" FontSize="15" Foreground="{DynamicResource Bs.W.Muted}"
+                     TextWrapping="Wrap" />
+          <TextBox x:Name="OnboardingNameBox" Text="{Binding OnboardingName}" PlaceholderText="{l:Tr Onboarding_NamePlaceholder}"
+                   MaxLength="40" FontSize="15" MinHeight="40" Padding="12,9" Margin="0,4,0,0" AutomationProperties.Name="{l:Tr Onboarding_NamePlaceholder}" />
+          <TextBlock Classes="muted" Text="{l:Tr Onboarding_Privacy}" FontSize="12" TextWrapping="Wrap" LineHeight="17" />
+          <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" Margin="0,8,0,0">
+            <Button x:Name="OnboardingSkip" Classes="welcomeLink" Command="{Binding SkipOnboardingCommand}"
+                    Content="{l:Tr Onboarding_Skip}" />
+            <Button x:Name="OnboardingStart" Classes="welcomeAction" IsDefault="True"
+                    Command="{Binding CompleteOnboardingCommand}" Content="{l:Tr Onboarding_Start}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Panel>
+  </Panel>
+</UserControl>

@@ -1,0 +1,186 @@
+Package: vcpkg-cmake
+Version: 2026-11-09
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 146293f97c2cb43a5c48c189509bda65fc67114f1320221ec19645d3e5b964f2
+Status: install ok installed
+
+Package: giflib
+Version: 6.1.3
+Depends: vcpkg-cmake:x64-windows
+Architecture: x64-windows-static
+Multi-Arch: same
+Abi: 4215699f75cc8178ddc7a46cf54a4864c7ca016429aa6f2229a70c0e410aa6c7
+Description: A library for reading and writing gif images.
+Status: install ok installed
+
+Package: vcpkg-cmake-config
+Version: 2026-07-21
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 6247459ba5350bc0161bb2f7171d9ebfc64d2202871f47df77332283191e29f1
+Status: install ok installed
+
+Package: libjpeg-turbo
+Version: 3.2.1
+Port-Version: 1
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static
+Multi-Arch: same
+Abi: c221e4593c1cf828d6ce71222082ed1a5638cb998ff64bba2c831077c7e233f9
+Description: libjpeg-turbo is a JPEG image codec that uses SIMD instructions (MMX, SSE2, NEON, AltiVec) to accelerate baseline JPEG compression and decompression on x86, x86-64, ARM, and PowerPC systems.
+Status: install ok installed
+
+Package: zlib
+Version: 1.4
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static
+Multi-Arch: same
+Abi: 93877bb0968a3cc05b788b06f2d58ae063a8f127afabfd22dad4816dbb992711
+Description: A compression library
+Status: install ok installed
+
+Package: libpng
+Version: 1.6.59
+Port-Version: 1
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows, zlib
+Architecture: x64-windows-static
+Multi-Arch: same
+Abi: 1b13e42242f177fe4430226ca34b6efee0b8481c266d8611e1d2681c3f157f89
+Description: libpng is a library implementing an interface for reading and writing PNG (Portable Network Graphics) format files
+Status: install ok installed
+
+Package: libwebp
+Version: 1.6.0
+Port-Version: 3
+Depends: libwebp, vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static
+Multi-Arch: same
+Abi: 6d5d8109b951c258dd24e753993f542b5fd11a9225c45086d668a9b021878f20
+Description: WebP codec: library to encode and decode images in WebP format
+Default-Features: libwebpmux, nearlossless, simd
+Status: install ok installed
+
+Package: libwebp
+Feature: libwebpmux
+Architecture: x64-windows-static
+Multi-Arch: same
+Description: Build the libwebpmux library
+Status: install ok installed
+
+Package: libwebp
+Feature: nearlossless
+Architecture: x64-windows-static
+Multi-Arch: same
+Description: Enable near-lossless encoding
+Status: install ok installed
+
+Package: libwebp
+Feature: simd
+Architecture: x64-windows-static
+Multi-Arch: same
+Description: Enable any SIMD optimization.
+Status: install ok installed
+
+Package: libwebp
+Feature: unicode
+Architecture: x64-windows-static
+Multi-Arch: same
+Description: Build Unicode executables. (Adds definition UNICODE and _UNICODE)
+Status: install ok installed
+
+Package: openjpeg
+Version: 2.5.4
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static
+Multi-Arch: same
+Abi: 0e6386152e5877007a11bb4d475a427d3d906602c82d78ffda6488bb72d8179a
+Description: OpenJPEG is an open-source JPEG 2000 codec written in C language. It has been developed in order to promote the use of JPEG 2000, a still-image compression standard from the Joint Photographic Experts Group (JPEG). Since April 2015, it is officially recognized by ISO/IEC and ITU-T as a JPEG 2000 Reference Software.
+Status: install ok installed
+
+Package: liblzma
+Version: 5.8.5
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static
+Multi-Arch: same
+Abi: 7e7654f03e80ba7e5a0472fa4d72bb9c048fed37ac3c3eccb4e2e883b6451a32
+Description: Compression library with an API similar to that of zlib.
+Status: install ok installed
+
+Package: tiff
+Version: 4.7.2
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static
+Multi-Arch: same
+Abi: 66ceada9345c549635f4e6ed875532d6e8abf2293ad28d4dd716577cb2ec9497
+Description: A library that supports the manipulation of TIFF image files
+Default-Features: jpeg, lzma, zip
+Status: install ok installed
+
+Package: tiff
+Feature: jpeg
+Depends: libjpeg-turbo
+Architecture: x64-windows-static
+Multi-Arch: same
+Description: Support JPEG compression in TIFF image files
+Status: install ok installed
+
+Package: tiff
+Feature: lzma
+Depends: liblzma
+Architecture: x64-windows-static
+Multi-Arch: same
+Description: Support LZMA compression in TIFF image files
+Status: install ok installed
+
+Package: tiff
+Feature: zip
+Depends: zlib
+Architecture: x64-windows-static
+Multi-Arch: same
+Description: Support ZIP/deflate compression in TIFF image files
+Status: install ok installed
+
+Package: leptonica
+Version: 1.87.0
+Port-Version: 1
+Depends: libjpeg-turbo, libpng, tiff, vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows, zlib
+Architecture: x64-windows-static
+Multi-Arch: same
+Abi: b2b9466b8d88b2c2b820a0dc650db05c86f111cd475aaba616b8df0d64012292
+Description: An open source library containing software that is broadly useful for image processing and image analysis applications
+Default-Features: gif, openjpeg, webp
+Status: install ok installed
+
+Package: leptonica
+Feature: gif
+Depends: giflib
+Architecture: x64-windows-static
+Multi-Arch: same
+Description: Enable GIF support
+Status: install ok installed
+
+Package: leptonica
+Feature: openjpeg
+Depends: openjpeg
+Architecture: x64-windows-static
+Multi-Arch: same
+Description: Enable JPEG 2000 support
+Status: install ok installed
+
+Package: leptonica
+Feature: webp
+Depends: libwebp
+Architecture: x64-windows-static
+Multi-Arch: same
+Description: Enable WebP support
+Status: install ok installed
+
+Package: tesseract
+Version: 5.5.5
+Depends: leptonica, vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static
+Multi-Arch: same
+Abi: c7c541ff0a5da8e62e210368fb7c85ca80bcca4805e448e258582f91f2bb4cfb
+Description: An OCR Engine that was developed at HP Labs between 1985 and 1995... and now at Google.
+Status: install ok installed

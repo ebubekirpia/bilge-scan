@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Geliştirici tanılama aracı (dağıtılmaz): gerçek tarayıcıları algılar, yeteneklerini ve görüntü motorunu
+    (OI-01) çalışma zamanında doğrular, isteğe bağlı olarak tek bir gerçek tarama yapar ve ölçer.
+    Developer diagnostics tool (not shipped): detects real scanners, checks capabilities and the image engine
+    at runtime, optionally performs and measures one real scan.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>BilgeScan.ScanProbe</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\BilgeScan.Infrastructure\BilgeScan.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="NAPS2.Sdk.Worker.Win32" />
+  </ItemGroup>
+</Project>

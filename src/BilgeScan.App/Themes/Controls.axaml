@@ -1,0 +1,361 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:BilgeScan.App.Controls">
+  <!--
+    Bilge Scan kontrol stilleri. Renkler yalnızca Tokens.axaml anahtarlarından gelir.
+    Control styles. Colours only come from Tokens.axaml keys.
+  -->
+
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource Bs.WindowBackground}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.TextPrimary}" />
+    <Setter Property="FontSize" Value="{DynamicResource Bs.FontSizeBody}" />
+  </Style>
+
+  <!-- Genel metin sınıfları / text classes -->
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontSize" Value="{DynamicResource Bs.FontSizeTitle}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.heading">
+    <Setter Property="FontSize" Value="{DynamicResource Bs.FontSizeHeading}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.panelTitle">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.TextSecondary}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.fieldLabel">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.TextSecondary}" />
+    <Setter Property="Margin" Value="0,0,0,4" />
+  </Style>
+  <Style Selector="TextBlock.hint">
+    <Setter Property="FontSize" Value="{DynamicResource Bs.FontSizeSmall}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.TextTertiary}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Margin" Value="0,4,0,0" />
+  </Style>
+  <Style Selector="TextBlock.secondary">
+    <Setter Property="Foreground" Value="{DynamicResource Bs.TextSecondary}" />
+  </Style>
+  <Style Selector="TextBlock.status">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.TextSecondary}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <!-- Araç çubuğu düğmesi: ikon üstte, etiket altta / toolbar button: icon above label -->
+  <Style Selector="Button.toolbar">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Bs.Radius}" />
+    <Setter Property="Padding" Value="4,6,4,5" />
+    <Setter Property="MinWidth" Value="{DynamicResource Bs.ToolbarButtonMinWidth}" />
+    <Setter Property="MaxWidth" Value="{DynamicResource Bs.ToolbarButtonMaxWidth}" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.TextPrimary}" />
+    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+    <Setter Property="ToolTip.Placement" Value="Bottom" />
+  </Style>
+  <Style Selector="Button.toolbar:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.Hover}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.TextPrimary}" />
+  </Style>
+  <Style Selector="Button.toolbar:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.Pressed}" />
+  </Style>
+  <Style Selector="Button.toolbar:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.TextTertiary}" />
+    <Setter Property="Opacity" Value="0.75" />
+  </Style>
+  <Style Selector="Button.toolbar TextBlock.toolbarLabel">
+    <Setter Property="FontSize" Value="11.5" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="MaxLines" Value="2" />
+    <Setter Property="MaxWidth" Value="92" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    <Setter Property="LineHeight" Value="14" />
+    <Setter Property="Margin" Value="0,4,0,0" />
+  </Style>
+  <!-- Birincil (Tara) düğmesinde ikon vurgu renginde / primary button: accent icon -->
+  <Style Selector="Button.toolbar.primary c|StrokeIcon">
+    <Setter Property="Foreground" Value="{DynamicResource Bs.Accent}" />
+  </Style>
+  <Style Selector="Button.toolbar.primary TextBlock.toolbarLabel">
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.toolbar.primary:disabled c|StrokeIcon">
+    <Setter Property="Opacity" Value="0.55" />
+  </Style>
+
+  <!-- Küçük ikon düğmesi / small icon button -->
+  <Style Selector="Button.icon">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Bs.Radius}" />
+    <Setter Property="Padding" Value="6" />
+    <Setter Property="MinWidth" Value="30" />
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.TextSecondary}" />
+    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+  </Style>
+  <Style Selector="Button.icon:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.Hover}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.TextPrimary}" />
+  </Style>
+  <Style Selector="Button.icon:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.Pressed}" />
+  </Style>
+  <Style Selector="Button.icon:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Opacity" Value="0.45" />
+  </Style>
+  <Style Selector="Button.icon c|StrokeIcon">
+    <Setter Property="Width" Value="{DynamicResource Bs.IconSizeSmall}" />
+    <Setter Property="Height" Value="{DynamicResource Bs.IconSizeSmall}" />
+  </Style>
+  <!-- P017A: ikon düğmelerinde görünür klavye odağı / visible keyboard focus on icon buttons -->
+  <Style Selector="Button.icon:focus-visible">
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.AccentText}" />
+  </Style>
+
+  <!-- Destek Ol (kalp) düğmesi / support (heart) button -->
+  <Style Selector="Button.support">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.Border}" />
+    <Setter Property="CornerRadius" Value="15" />
+    <Setter Property="Padding" Value="10,4,12,4" />
+    <Setter Property="Height" Value="30" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.TextPrimary}" />
+  </Style>
+  <Style Selector="Button.support:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.Hover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.BorderStrong}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.TextPrimary}" />
+  </Style>
+  <Style Selector="Button.support c|StrokeIcon">
+    <Setter Property="Foreground" Value="{DynamicResource Bs.Heart}" />
+    <Setter Property="Fill" Value="{DynamicResource Bs.Heart}" />
+    <Setter Property="Width" Value="15" />
+    <Setter Property="Height" Value="15" />
+  </Style>
+
+  <!-- Segment kontrolü (ListBox tabanlı) / segmented control built on ListBox -->
+  <Style Selector="ListBox.segmented">
+    <Setter Property="Background" Value="{DynamicResource Bs.Hover}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Bs.Radius}" />
+    <Setter Property="Padding" Value="2" />
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <UniformGrid Rows="1" />
+      </ItemsPanelTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ListBox.segmented ListBoxItem">
+    <Setter Property="Padding" Value="4,5" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Bs.RadiusSmall}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.TextSecondary}" />
+  </Style>
+  <Style Selector="ListBox.segmented ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.Pressed}" />
+  </Style>
+  <Style Selector="ListBox.segmented ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.CardBackground}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.AccentText}" />
+    <Setter Property="BoxShadow" Value="0 1 2 0 #1F000000" />
+  </Style>
+  <Style Selector="ListBox.segmented ListBoxItem:selected">
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <!-- P017A: Ayarlar kategori gezinmesi (dikey) / settings category navigation (vertical) -->
+  <Style Selector="ListBox.categoryNav">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+  </Style>
+  <Style Selector="ListBox.categoryNav ListBoxItem">
+    <Setter Property="Padding" Value="10,8" />
+    <Setter Property="Margin" Value="0,0,0,2" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Bs.Radius}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.TextSecondary}" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <Style Selector="ListBox.categoryNav ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.Hover}" />
+  </Style>
+  <Style Selector="ListBox.categoryNav ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.AccentSubtle}" />
+  </Style>
+  <Style Selector="ListBox.categoryNav ListBoxItem:selected">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.AccentText}" />
+  </Style>
+  <Style Selector="ListBox.categoryNav ListBoxItem:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.AccentText}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+
+  <!-- Küçük resim listesi / thumbnail list -->
+  <Style Selector="ListBox.thumbnails">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="8,4,8,12" />
+  </Style>
+  <Style Selector="ListBox.thumbnails ListBoxItem">
+    <Setter Property="Padding" Value="6" />
+    <Setter Property="Margin" Value="0,0,0,6" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Bs.Radius}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="ListBox.thumbnails ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.Hover}" />
+  </Style>
+  <Style Selector="ListBox.thumbnails ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.AccentSubtle}" />
+  </Style>
+  <Style Selector="ListBox.thumbnails ListBoxItem:selected Border.thumbFrame">
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.Accent}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="ListBox.thumbnails ListBoxItem:selected TextBlock.thumbLabel">
+    <Setter Property="Foreground" Value="{DynamicResource Bs.AccentText}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <!-- Yan paneller / side panels -->
+  <Style Selector="Border.sidePanel">
+    <Setter Property="Background" Value="{DynamicResource Bs.PanelBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.Border}" />
+  </Style>
+  <Style Selector="GridSplitter.panelSplitter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="ResizeDirection" Value="Columns" />
+    <Setter Property="MinWidth" Value="5" />
+    <Setter Property="Width" Value="5" />
+  </Style>
+  <Style Selector="GridSplitter.panelSplitter:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Bs.AccentSubtle}" />
+  </Style>
+
+  <!-- Form alanları sağ panelde tam genişlik / full-width fields -->
+  <Style Selector="ComboBox.field">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+  </Style>
+
+  <!-- İletişim kutusu kartı / dialog card -->
+  <Style Selector="Border.dialog">
+    <Setter Property="Background" Value="{DynamicResource Bs.CardBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Bs.RadiusLarge}" />
+    <Setter Property="BoxShadow" Value="{DynamicResource Bs.DialogShadow}" />
+    <Setter Property="Padding" Value="24,20,24,20" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.section">
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.Border}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="Padding" Value="0,14,0,0" />
+    <Setter Property="Margin" Value="0,14,0,0" />
+  </Style>
+
+  <!-- Bilgi şeridi / info bar -->
+  <Style Selector="Border.infoBar">
+    <Setter Property="Background" Value="{DynamicResource Bs.InfoBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.InfoBorder}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="12,6,6,6" />
+  </Style>
+
+  <!-- Önizleme altındaki yüzen yakınlaştırma çubuğu / floating zoom bar -->
+  <Style Selector="Border.floating">
+    <Setter Property="Background" Value="{DynamicResource Bs.FloatingBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Bs.RadiusLarge}" />
+    <Setter Property="BoxShadow" Value="{DynamicResource Bs.FloatingShadow}" />
+    <Setter Property="Padding" Value="4" />
+  </Style>
+  <!-- Document workspace menus: warm paper surface in light, quiet contrast in dark. -->
+  <Style Selector="ContextMenu.bilgeMenu, MenuFlyoutPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.MenuSurface}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.MenuInk}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.MenuBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="5" />
+  </Style>
+  <Style Selector="ContextMenu.bilgeMenu MenuItem, MenuFlyoutPresenter MenuItem">
+    <Setter Property="Foreground" Value="{DynamicResource Bs.MenuInk}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="10,5" />
+  </Style>
+  <Style Selector="ContextMenu.bilgeMenu MenuItem:pointerover, MenuFlyoutPresenter MenuItem:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Bs.MenuHover}" />
+  </Style>
+  <Style Selector="ContextMenu.bilgeMenu Separator, MenuFlyoutPresenter Separator">
+    <Setter Property="Background" Value="{DynamicResource Bs.MenuBorder}" />
+    <Setter Property="Margin" Value="8,3" />
+  </Style>
+
+  <!-- P029B: compact, paper-toned independent Quick Actions panel. -->
+  <Style Selector="Button.quickAction">
+    <Setter Property="Background" Value="{DynamicResource Bs.MenuSurface}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.MenuInk}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.MenuBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="FontSize" Value="12.5" />
+  </Style>
+  <Style Selector="Button.quickAction:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.MenuHover}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.MenuInk}" />
+  </Style>
+  <Style Selector="Button.quickAction:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.MenuSurface}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.MenuInk}" />
+    <Setter Property="Opacity" Value="0.44" />
+  </Style>
+  <Style Selector="Button.quickAction.quickPrimary">
+    <Setter Property="Background" Value="{DynamicResource Bs.MenuInk}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.MenuSurface}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="ListBox.quickFiles">
+    <Setter Property="Background" Value="{DynamicResource Bs.MenuHover}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.MenuInk}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.MenuBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="7" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector="Separator.quickRule">
+    <Setter Property="Background" Value="{DynamicResource Bs.MenuBorder}" />
+    <Setter Property="Margin" Value="0,2" />
+  </Style>
+</Styles>

@@ -1,0 +1,845 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:BilgeScan.App.Controls"
+        xmlns:v="using:BilgeScan.App.Views">
+  <!--
+    Karşılama ekranı (Stüdyo) stilleri. Renkler Tokens.axaml içindeki Bs.W.* anahtarlarından gelir.
+    Welcome screen (Studio) styles. Colours come from the Bs.W.* keys in Tokens.axaml.
+  -->
+
+  <Style Selector="v|WelcomeView">
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+
+  <Style Selector="v|WelcomeView TextBlock.muted">
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Muted}" />
+  </Style>
+
+  <Style Selector="v|WelcomeView TextBlock.slogan">
+    <Setter Property="FontFamily" Value="{StaticResource Bs.DisplayFont}" />
+    <Setter Property="FontSize" Value="60" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="LetterSpacing" Value="-2" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+  </Style>
+
+  <!-- P009C-008R1: ince, sıcak köşe kılavuzları — ağır teknik kesim işaretleri yerine zarif kağıt kenarı;
+       isimli öğeler ve ölçülen geometri mevcut düzen testleri için korunur / fine, warm corner guides —
+       an elegant paper edge rather than heavy technical crop marks; named elements and measured geometry
+       are kept for existing layout tests. -->
+  <Style Selector="v|WelcomeView Border.cornerMark">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="16" />
+    <Setter Property="Margin" Value="20" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.Hair}" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+
+  <!-- Cam yüzey / glass surface -->
+  <Style Selector="v|WelcomeView Border.welcomeGlass">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Glass}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.GlassBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.onboarding">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Background}" />
+    <Setter Property="BoxShadow" Value="{DynamicResource Bs.DialogShadow}" />
+  </Style>
+
+  <!-- Klavye kısayolu rozeti / keyboard shortcut badge -->
+  <Style Selector="v|WelcomeView Border.kbd">
+    <Setter Property="Height" Value="22" />
+    <Setter Property="MinWidth" Value="26" />
+    <Setter Property="Padding" Value="6,0" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.Kbd}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.kbd > TextBlock">
+    <Setter Property="FontSize" Value="11.5" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Muted}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.kbd.onAccent">
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="#2EFFFFFF" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.kbd.onAccent > TextBlock">
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+
+  <!-- P009C-008R1: F2 rozeti ve ok bağlacı, gerçek cihaz durumuna göre düğmenin sıcak aydınlatmasıyla aynı
+       amber tona hafifçe geçer; yalnızca süs, komut/erişilebilirlik değişmez / the F2 badge and the arrow
+       connector pick up a soft amber tint matching the button's real backlight state; purely decorative,
+       the command/accessibility are untouched. -->
+  <Style Selector="v|WelcomeView Border.kbd.ready, v|WelcomeView Border.kbd.scanning">
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.AccentText}" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.kbd.ready TextBlock, v|WelcomeView Border.kbd.scanning TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.AccentText}" />
+  </Style>
+  <Style Selector="v|WelcomeView c|StrokeIcon.scanConnector">
+    <Setter Property="Opacity" Value="0.6" />
+  </Style>
+  <Style Selector="v|WelcomeView c|StrokeIcon.scanConnector.ready, v|WelcomeView c|StrokeIcon.scanConnector.scanning">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+
+  <!-- Destek ol hapı ve yuvarlak ayarlar düğmesi / support pill and round settings button -->
+  <Style Selector="v|WelcomeView Button.welcomePill, v|WelcomeView Button.welcomeRound">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Glass}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.GlassBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.welcomePill">
+    <Setter Property="Height" Value="36" />
+    <Setter Property="CornerRadius" Value="18" />
+    <Setter Property="Padding" Value="14,0" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.welcomeRound">
+    <Setter Property="Width" Value="38" />
+    <Setter Property="Height" Value="38" />
+    <Setter Property="CornerRadius" Value="19" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.welcomePill:pointerover /template/ ContentPresenter#PART_ContentPresenter, v|WelcomeView Button.welcomeRound:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.GlassHover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.Kbd}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+  </Style>
+
+  <!-- Metin bağlantısı düğmesi (Yenile, Şimdilik atla) / text link button -->
+  <Style Selector="v|WelcomeView Button.welcomeLink">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Height" Value="38" />
+    <Setter Property="CornerRadius" Value="19" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.AccentText}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.welcomeLink:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.AccentText}" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.welcomeLink:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Muted}" />
+  </Style>
+  <!-- P009C-008R1: 0.7 aşırı soluktu / 0.7 read too faint. -->
+  <Style Selector="v|WelcomeView Button.welcomeLink:disabled">
+    <Setter Property="Opacity" Value="0.8" />
+  </Style>
+
+  <!-- Birincil eylem (Başlayalım) / primary action -->
+  <Style Selector="v|WelcomeView Button.welcomeAction">
+    <Setter Property="Background" Value="{StaticResource Bs.W.PrimaryGradient}" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Height" Value="40" />
+    <Setter Property="CornerRadius" Value="20" />
+    <Setter Property="Padding" Value="22,0" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.welcomeAction:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource Bs.W.PrimaryGradient}" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="Opacity" Value="0.94" />
+  </Style>
+
+  <!-- "Devam et" düğmesi (açık belge satırı) / continue button on the open-document row -->
+  <Style Selector="v|WelcomeView Button.welcomeContinue">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.AccentText}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Background}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Height" Value="34" />
+    <Setter Property="CornerRadius" Value="17" />
+    <Setter Property="Padding" Value="14,0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.welcomeContinue:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.AccentText}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Background}" />
+    <Setter Property="Opacity" Value="0.9" />
+  </Style>
+
+  <!-- Eylem kartları / action cards -->
+  <Style Selector="v|WelcomeView Button.welcomeCard">
+    <Setter Property="Height" Value="92" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Padding" Value="22,0" />
+    <Setter Property="CornerRadius" Value="22" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Glass}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.GlassBorder}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.welcomeCard:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.GlassHover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.Kbd}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.welcomeCard:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Glass}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.GlassBorder}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.welcomeCard:disabled">
+    <Setter Property="Opacity" Value="0.62" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.welcomeCard.primary">
+    <Setter Property="Background" Value="{StaticResource Bs.W.PrimaryGradient}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.welcomeCard.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource Bs.W.PrimaryGradient}" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="Opacity" Value="0.95" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.welcomeCard.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource Bs.W.PrimaryGradient}" />
+    <Setter Property="Opacity" Value="0.88" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.welcomeCard.primary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource Bs.W.PrimaryGradient}" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.cardIcon">
+    <Setter Property="Width" Value="50" />
+    <Setter Property="Height" Value="50" />
+    <Setter Property="CornerRadius" Value="15" />
+    <Setter Property="Background" Value="#2EFFFFFF" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.cardIcon.subtle">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.cardIcon.subtle c|StrokeIcon">
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.AccentText}" />
+  </Style>
+
+  <!-- Hızlı profil düğmeleri / quick profile chips -->
+  <Style Selector="v|WelcomeView Button.profileChip">
+    <Setter Property="Height" Value="32" />
+    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.GlassBorder}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.profileChip:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.Kbd}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.profileChip.selected">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.AccentText}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.AccentText}" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.profileChip.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.AccentText}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.AccentText}" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.profileChip:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.Kbd}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Muted}" />
+  </Style>
+  <!-- P009C-008R1: 0.7 aşırı soluktu / 0.7 read too faint. -->
+  <Style Selector="v|WelcomeView Button.profileChip:disabled">
+    <Setter Property="Opacity" Value="0.78" />
+  </Style>
+
+  <!-- P009B-005: kağıt kaynağı segmentli listesi ve çözünürlük açılır kutusu; aynı cam/amber paleti, WorkspaceView
+       ile aynı mekanizma (IsEnabled/ToolTip bağlı, gerçek cihaz yeteneğine göre devre dışı) / paper source
+       segmented list and the resolution combo box: same glass/amber palette, same real-capability mechanism as
+       WorkspaceView. -->
+  <Style Selector="v|WelcomeView ListBox.wsSeg">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="2" />
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <UniformGrid Rows="1" />
+      </ItemsPanelTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="v|WelcomeView ListBox.wsSeg ListBoxItem">
+    <Setter Property="Padding" Value="2,6" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Muted}" />
+  </Style>
+  <Style Selector="v|WelcomeView ListBox.wsSeg ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.GlassHover}" />
+  </Style>
+  <!-- P009C-007: seçili segment metni, kağıt üzerinde daha okunur koyu amber kullanır (Bs.W.AccentTextOnPaper,
+       yalnızca WelcomeView.axaml içinde tanımlı); Bs.W.AccentText'in diğer kullanımları değişmez / selected
+       segment text uses a darker, more readable amber on paper (Bs.W.AccentTextOnPaper, defined only in
+       WelcomeView.axaml); other uses of Bs.W.AccentText are unaffected. -->
+  <Style Selector="v|WelcomeView ListBox.wsSeg ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Glass}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.AccentTextOnPaper}" />
+  </Style>
+  <Style Selector="v|WelcomeView ListBox.wsSeg ListBoxItem:selected">
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <!-- P009C-007: devre dışı segment, salt soluklaşmanın ötesinde Muted'ten de belirgin biçimde ayrışır /
+       disabled segment reads distinctly dimmer than the enabled Muted tone, beyond plain opacity fade.
+       P009C-008R1: 0.55 aşırı soluktu, etiket okunurluğu zayıftı; 0.68 devre dışı ayrımı korur ve okunur /
+       0.55 read as nearly invisible; 0.68 keeps the disabled distinction while staying legible. -->
+  <Style Selector="v|WelcomeView ListBox.wsSeg ListBoxItem:disabled">
+    <Setter Property="Opacity" Value="0.68" />
+  </Style>
+  <Style Selector="v|WelcomeView ComboBox.opt">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Glass}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.GlassBorder}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+  </Style>
+
+  <!-- Durum noktası / status dot -->
+  <Style Selector="v|WelcomeView Ellipse.statusDot">
+    <Setter Property="Fill" Value="{DynamicResource Bs.W.StatusIdle}" />
+  </Style>
+  <Style Selector="v|WelcomeView Ellipse.statusDot.ready">
+    <Setter Property="Fill" Value="{DynamicResource Bs.W.StatusOk}" />
+  </Style>
+  <Style Selector="v|WelcomeView Ellipse.statusDot.busy">
+    <Setter Property="Fill" Value="{DynamicResource Bs.W.StatusWarn}" />
+  </Style>
+  <Style Selector="v|WelcomeView Ellipse.statusDot.notFound">
+    <Setter Property="Fill" Value="{DynamicResource Bs.W.StatusBad}" />
+  </Style>
+  <Style Selector="v|WelcomeView Ellipse.statusDot.scanning">
+    <Setter Property="Fill" Value="{DynamicResource Bs.W.StatusScanning}" />
+  </Style>
+
+  <!-- Belge yığını (R3-2): fotoğraf baskısı + PDF sayfası + ana belge; yumuşak gölge, zemin gölgesi, ışık. -->
+  <Style Selector="v|WelcomeView Ellipse.studioGlow">
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Fill">
+      <RadialGradientBrush Center="50%,50%" GradientOrigin="50%,45%" RadiusX="50%" RadiusY="50%">
+        <GradientStop Color="#66A99BFF" Offset="0" />
+        <GradientStop Color="#338FB2FF" Offset="0.5" />
+        <GradientStop Color="#008FB2FF" Offset="1" />
+      </RadialGradientBrush>
+    </Setter>
+  </Style>
+  <Style Selector="v|WelcomeView Ellipse.contactShadow">
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Fill">
+      <RadialGradientBrush Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+        <GradientStop Color="#2E1E1A55" Offset="0" />
+        <GradientStop Color="#001E1A55" Offset="1" />
+      </RadialGradientBrush>
+    </Setter>
+  </Style>
+  <Style Selector="v|WelcomeView Border.sheet">
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="#E6E8F7" />
+    <Setter Property="Background" Value="#FFFFFF" />
+    <Setter Property="BoxShadow" Value="0 12 26 0 #220A0A28" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.sheet.back">
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#FFFFFF" Offset="0" />
+        <GradientStop Color="#F1EDFF" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+  </Style>
+  <Style Selector="v|WelcomeView Border.sheet.mid">
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#F4F8FF" Offset="0" />
+        <GradientStop Color="#D6E4FF" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+    <Setter Property="BorderBrush" Value="#D3E0FA" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.sheet.front">
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Color="#FFFFFF" Offset="0" />
+        <GradientStop Color="#F7F8FF" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+    <Setter Property="BorderBrush" Value="#E3E6F7" />
+    <Setter Property="BoxShadow" Value="0 18 36 0 #2E1E1A55, 0 2 6 0 #140A0A28" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.sheetClip">
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.accentStrip">
+    <Setter Property="Height" Value="7" />
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Color="#8B7BFA" Offset="0" />
+        <GradientStop Color="#4F7BFF" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+  </Style>
+  <Style Selector="v|WelcomeView Border.photo">
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Color="#CFC4FF" Offset="0" />
+        <GradientStop Color="#EAF0FF" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+  </Style>
+  <Style Selector="v|WelcomeView Ellipse.sun">
+    <Setter Property="Fill" Value="#F2FFFFFF" />
+  </Style>
+  <Style Selector="v|WelcomeView Path.hills">
+    <Setter Property="Fill">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#8E7CF7" Offset="0" />
+        <GradientStop Color="#5F8BFF" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+  </Style>
+  <Style Selector="v|WelcomeView Border.line">
+    <Setter Property="Height" Value="7" />
+    <Setter Property="CornerRadius" Value="3.5" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Background" Value="#DFE3F2" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.line.soft">
+    <Setter Property="Background" Value="#C9D6F2" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.line.title">
+    <Setter Property="Height" Value="11" />
+    <Setter Property="CornerRadius" Value="5" />
+    <Setter Property="Background" Value="#20253F" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.block.blue">
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Color="#7FA2FF" Offset="0" />
+        <GradientStop Color="#4F7BFF" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+  </Style>
+  <Style Selector="v|WelcomeView Border.badge">
+    <Setter Property="Width" Value="44" />
+    <Setter Property="Height" Value="44" />
+    <Setter Property="CornerRadius" Value="13" />
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#8B7BFA" Offset="0" />
+        <GradientStop Color="#4F7BFF" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+    <Setter Property="BoxShadow" Value="0 6 14 0 #557C6CF7" />
+  </Style>
+  <Style Selector="v|WelcomeView Path.badgeGlyph">
+    <Setter Property="Stroke" Value="#FFFFFF" />
+    <Setter Property="StrokeThickness" Value="2.2" />
+    <Setter Property="StrokeJoin" Value="Round" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.figure">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#EEEAFF" Offset="0" />
+        <GradientStop Color="#D6E4FF" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+  </Style>
+  <Style Selector="v|WelcomeView Ellipse.figureSun">
+    <Setter Property="Fill" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="v|WelcomeView Path.figureArt">
+    <Setter Property="Fill">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#A99BFF" Offset="0" />
+        <GradientStop Color="#6F96FF" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+  </Style>
+  <Style Selector="v|WelcomeView Path.signature">
+    <Setter Property="Stroke" Value="#5B4BE0" />
+    <Setter Property="StrokeThickness" Value="2.4" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="Opacity" Value="0.8" />
+  </Style>
+  <Style Selector="v|WelcomeView Path.foldCut">
+    <Setter Property="Fill" Value="#EEF0FB" />
+  </Style>
+  <Style Selector="v|WelcomeView Path.fold">
+    <Setter Property="Fill">
+      <LinearGradientBrush StartPoint="0%,100%" EndPoint="100%,0%">
+        <GradientStop Color="#E4E0FF" Offset="0" />
+        <GradientStop Color="#FFFFFF" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+  </Style>
+  <!-- ışık süzmesi: vurgu sırasında ön belgenin üzerinden geçer / sheen sweeping the front sheet during an accent -->
+  <Style Selector="v|WelcomeView Border.sheen">
+    <Setter Property="Width" Value="90" />
+    <Setter Property="Height" Value="340" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Color="#00A99BFF" Offset="0" />
+        <GradientStop Color="#40A99BFF" Offset="0.38" />
+        <GradientStop Color="#99FFFFFF" Offset="0.5" />
+        <GradientStop Color="#408FB2FF" Offset="0.62" />
+        <GradientStop Color="#008FB2FF" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+  </Style>
+  <Style Selector="v|WelcomeView Border.chipPdf">
+    <Setter Property="Padding" Value="15,8" />
+    <Setter Property="CornerRadius" Value="15" />
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#8B7BFA" Offset="0" />
+        <GradientStop Color="#4F7BFF" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+    <Setter Property="BoxShadow" Value="0 8 18 0 #4D6A6CF7" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.chipPdf > TextBlock">
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="FontSize" Value="18" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.chipCheck">
+    <Setter Property="Width" Value="52" />
+    <Setter Property="Height" Value="52" />
+    <Setter Property="CornerRadius" Value="26" />
+    <Setter Property="Background" Value="#FFFFFF" />
+    <Setter Property="BoxShadow" Value="0 8 18 0 #330A0A28" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.chipCheck > Path">
+    <Setter Property="Stroke" Value="#4F7BFF" />
+    <Setter Property="StrokeThickness" Value="4" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="StrokeJoin" Value="Round" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WelcomeView :is(Shape).spark">
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+  <Style Selector="v|WelcomeView Path.spark.a">
+    <Setter Property="Fill" Value="#9C8CFF" />
+  </Style>
+  <Style Selector="v|WelcomeView Ellipse.spark.b">
+    <Setter Property="Width" Value="10" />
+    <Setter Property="Height" Value="10" />
+    <Setter Property="Fill" Value="#8FB2FF" />
+  </Style>
+  <Style Selector="v|WelcomeView Path.spark.c">
+    <Setter Property="Fill" Value="#B7C9FF" />
+  </Style>
+
+  <!-- Bırakma alanı: sürüklerken belirgin vurgu / drop zone highlight while dragging (sınıf kodda: dropActive)
+       P009C-008R1: boşta da hafif bir cam zemin eklendi ki içe aktarım yüzeyi diğer paneldeki cam öğelerle
+       aynı ağırlıkta hissettirsin / a faint idle glass fill was added so the import surface reads with the
+       same visual weight as the glass elements on the opposite panel. -->
+  <Style Selector="v|WelcomeView Rectangle.dropOutline">
+    <Setter Property="Stroke" Value="{DynamicResource Bs.W.Dash}" />
+    <Setter Property="StrokeThickness" Value="1.8" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.dropTint">
+    <Setter Property="CornerRadius" Value="26" />
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Glass}" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.importZone.dropActive Rectangle.dropOutline">
+    <Setter Property="Stroke" Value="{DynamicResource Bs.W.AccentText}" />
+    <Setter Property="StrokeThickness" Value="2.5" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.importZone.dropActive Border.dropTint">
+    <Setter Property="Background">
+      <RadialGradientBrush Center="50%,40%" GradientOrigin="50%,40%" RadiusX="70%" RadiusY="70%">
+        <GradientStop Color="#225B4BE0" Offset="0" />
+        <GradientStop Color="#085B4BE0" Offset="1" />
+      </RadialGradientBrush>
+    </Setter>
+  </Style>
+
+  <!-- P009B-009: tarayıcı camı bırakma vurgusu; statik (hareket yok), yalnızca geçerli dosya sürüklenirken /
+       scanner glass drop highlight; static (no motion), shown only while a valid file drag is permitted. -->
+  <Style Selector="v|WelcomeView Border.glassDropZone">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.glassDropZone.active">
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.AccentText}" />
+    <Setter Property="Background">
+      <RadialGradientBrush Center="50%,50%" GradientOrigin="50%,50%" RadiusX="70%" RadiusY="70%">
+        <GradientStop Color="#44C28A39" Offset="0" />
+        <GradientStop Color="#12C28A39" Offset="1" />
+      </RadialGradientBrush>
+    </Setter>
+  </Style>
+
+
+  <!--
+    Tarama ışığı: normalde SABİT. Yalnızca gerçek tarama sürerken (.scanning) hareket eder; tarama
+    bitince veya iptal edilince sınıf kalkar ve ışık durur.
+    Scan beam: static by default; moves only while a real scan runs (.scanning) and stops when it ends.
+  -->
+  <Style Selector="v|WelcomeView Border.beam">
+    <Setter Property="Height" Value="3" />
+    <Setter Property="CornerRadius" Value="2" />
+    <Setter Property="Background" Value="{StaticResource Bs.W.BeamGradient}" />
+    <Setter Property="BoxShadow" Value="0 0 24 6 #8C7C6CF7" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.beam.scanning">
+    <Style.Animations>
+      <Animation Duration="0:0:2.4" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="TranslateTransform.Y" Value="16" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="TranslateTransform.Y" Value="356" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!--
+    P009B-008: merkezi tarayıcı cihazının camındaki ışık; ayrı sınıf, çünkü klip yüksekliği (72) Belge
+    Stüdyosu süsündeki ışıktan (380) farklıdır — aynı sınıfı paylaşmak yanlış aralıkta hareket ettirirdi.
+    Scan light inside the central scanner's glass; a separate class because the clip height (72) differs
+    from the Document Studio ornament's (380) — sharing one class would animate the wrong range.
+  -->
+  <Style Selector="v|WelcomeView Border.deviceBeam">
+    <Setter Property="Height" Value="3" />
+    <Setter Property="CornerRadius" Value="2" />
+    <Setter Property="Background" Value="#FFFFE0A1" />
+    <Setter Property="BoxShadow" Value="0 0 12 3 #B3C28A39" />
+  </Style>
+  <Style Selector="v|WelcomeView Border.deviceBeam.scanning.deviceMotion">
+    <Style.Animations>
+      <Animation Duration="0:0:2.2" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="TranslateTransform.Y" Value="4" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="TranslateTransform.Y" Value="48" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- PİA logosu bağlantısı / PİA logo link -->
+  <Style Selector="v|WelcomeView Button.logoLink">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="4,3" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.logoLink:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.logoLink:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+  </Style>
+
+  <!-- P009B-003: tarama düğmesi; cam zeminin üstünde, kendi arka planı/gölgesi olmayan, tarayıcı camını kapatmayan
+       şeffaf düğme / scan button: transparent, no own background/shadow, never covers the scanner glass. -->
+  <Style Selector="v|WelcomeView Button.scanButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="29" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.scanButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+  </Style>
+
+  <!--
+    P009C-006: tarama düğmesi için sıcak amber arkadan aydınlatma; tamamen süs, tıklama almaz. Yalnızca gerçek
+    durum bağlarına (Welcome.IsScannerReady / Welcome.IsScanAnimating) göre görünür — cihaz hazır değilken veya
+    bulunamadığında sınıf uygulanmaz, halka sınıfsız/kapalı kalır, hiçbir zaman yanlış "hazır" izlenimi vermez.
+    Amber backlit rim for the scan button; purely decorative, never hit-tested. Visibility is driven solely by the
+    real status bindings (Welcome.IsScannerReady / Welcome.IsScanAnimating) — with neither class applied (no
+    device / not ready) the rings stay off, so the button never falsely signals readiness.
+  -->
+  <Style Selector="v|WelcomeView Ellipse.scanHalo">
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="Fill">
+      <RadialGradientBrush Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+        <GradientStop Color="#00FFAA20" Offset="0" />
+        <GradientStop Color="#00FFAA20" Offset="0.38" />
+        <GradientStop Color="#40FFB62E" Offset="0.48" />
+        <GradientStop Color="#BFFFBD45" Offset="0.59" />
+        <GradientStop Color="#54FFB62E" Offset="0.69" />
+        <GradientStop Color="#00FFAA20" Offset="1" />
+      </RadialGradientBrush>
+    </Setter>
+  </Style>
+  <Style Selector="v|WelcomeView Ellipse.scanHalo.ready">
+    <Setter Property="Opacity" Value="0.7" />
+  </Style>
+  <Style Selector="v|WelcomeView Ellipse.scanHalo.scanning">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="v|WelcomeView Ellipse.scanRim">
+    <Setter Property="StrokeThickness" Value="3" />
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="Stroke">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#FFFFDA85" Offset="0" />
+        <GradientStop Color="#FFFFB42D" Offset="0.55" />
+        <GradientStop Color="#FFFFD17A" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+  </Style>
+  <Style Selector="v|WelcomeView Ellipse.scanRim.ready">
+    <Setter Property="Opacity" Value="0.95" />
+  </Style>
+  <Style Selector="v|WelcomeView Ellipse.scanRim.scanning">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="StrokeThickness" Value="3.5" />
+  </Style>
+  <Style Selector="v|WelcomeView Ellipse.scanHighlight">
+    <Setter Property="StrokeThickness" Value="1.6" />
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="Stroke">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#FFFFF7DB" Offset="0" />
+        <GradientStop Color="#FFFFDF91" Offset="0.6" />
+        <GradientStop Color="#FFFFC55B" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+  </Style>
+  <Style Selector="v|WelcomeView Ellipse.scanHighlight.ready">
+    <Setter Property="Opacity" Value="0.93" />
+  </Style>
+  <Style Selector="v|WelcomeView Ellipse.scanHighlight.scanning">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="StrokeThickness" Value="2.2" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.scanButton.ready c|StrokeIcon">
+    <Setter Property="Foreground" Value="#FFFFE6AB" />
+    <Setter Property="StrokeWidth" Value="2.2" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.scanButton.scanning c|StrokeIcon">
+    <Setter Property="Foreground" Value="#FFFFF5D5" />
+    <Setter Property="StrokeWidth" Value="2.4" />
+  </Style>
+
+  <!-- P007B: cihaz hapı, dosya alma alanı, PDF araç düğmeleri -->
+  <Style Selector="v|WelcomeView Button.devicePill">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="19" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.devicePill:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.devicePill:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.importZone">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="CornerRadius" Value="26" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.importZone:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.studioTool">
+    <!-- P009B-012: boşta kenarlık yok; kağıt görseli zaten kendi kenarını çiziyor, ikinci bir Button
+         kenarlığı çift çerçeve görünümü veriyordu. Idle: no border — the paper artwork already draws
+         its own edge, a second Button border doubled the outline. -->
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="Margin" Value="3" />
+    <Setter Property="Padding" Value="6,10" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+  </Style>
+  <!-- P009C-005: altı PDF araç ikonu saf siyah ve daha kalın çizgili; devre dışı durum Button.studioTool:disabled
+       opaklığıyla (0.6) hâlâ ayırt edilir kalır / the six PDF tool icons are pure black with a thicker stroke;
+       the disabled state stays unmistakable via Button.studioTool:disabled's existing opacity dimming. -->
+  <Style Selector="v|WelcomeView Button.studioTool c|StrokeIcon">
+    <Setter Property="Foreground" Value="#000000" />
+    <Setter Property="StrokeWidth" Value="2.4" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.studioTool:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.AccentText}" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.studioTool:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.AccentText}" />
+    <Setter Property="Opacity" Value="0.88" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.studioTool:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.AccentText}" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.studioTool:disabled">
+    <Setter Property="Opacity" Value="0.6" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.importZone:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <!-- R3-1: devre dışı soluklaştırma grup katmanı olarak (OpacityMask %65); Opacity katman başına uygulandığından
+       üst üste binen belge katmanları birbirinin içinden görünüyordu. Görünür yoğunluk aynı. -->
+  <Style Selector="v|WelcomeView Button.importZone:disabled">
+    <Setter Property="OpacityMask" Value="#A6000000" />
+  </Style>
+  <Style Selector="v|WelcomeView Button.studioTool:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Muted}" />
+  </Style>
+</Styles>

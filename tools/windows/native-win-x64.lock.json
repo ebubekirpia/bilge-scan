@@ -1,0 +1,173 @@
+{
+    "schema":  "bilgescan-native-win-x64/1",
+    "architecture":  "win-x64",
+    "tesseract":  {
+                      "build_recipe_commit":  "68ba5333d6fc31f26fdbab776b7639bcfd40a96a",
+                      "archive_sha256":  "EE9AB5C12F9E2E2627E0C56E608BD9A297AF161BCB65E2DD5348A145DE79A650",
+                      "version":  "5.5.5",
+                      "source":  "https://github.com/tesseract-ocr/tesseract/tree/5.5.5",
+                      "vcpkg_commit":  "0e76439d21ed46792307e94b5b1b4c9890f5dae0"
+                  },
+    "pdfium":  {
+                   "source":  "https://github.com/bblanchon/pdfium-binaries/releases/tag/chromium%2F8206",
+                   "archive_sha256":  "6B24B1D1247E2471EF90042546EC8500BFFC3D6948B03C367BC148E87DD45489",
+                   "version":  "161.0.8206.0"
+               },
+    "files":  [
+                  {
+                      "path":  "_win64/tesseract.exe",
+                      "sha256":  "A888A0AA0B1E711E826AE86186EF9B126DD016C545E25F43925815B0D913AF70",
+                      "bytes":  5719040
+                  },
+                  {
+                      "path":  "_win64/pdfium.dll",
+                      "sha256":  "6CF559F7CFC9B780802A2416494B3B3043F67BE8E09B08037A3B35E6A7002F8B",
+                      "bytes":  8073216
+                  },
+                  {
+                      "path":  "licenses/native-tesseract-5.5.5/giflib-copyright.txt",
+                      "sha256":  "ED5D90CB4A041BDDAD679470A071302AB05AE5D0EC2CF8F9C97AD7B2708751E6",
+                      "bytes":  1039
+                  },
+                  {
+                      "path":  "licenses/native-tesseract-5.5.5/leptonica-copyright.txt",
+                      "sha256":  "87829ABB5BBB00B55A107365DA89E9A33F86C4250169E5A1E5588505BE7D5806",
+                      "bytes":  1521
+                  },
+                  {
+                      "path":  "licenses/native-tesseract-5.5.5/libjpeg-turbo-copyright.txt",
+                      "sha256":  "BA6BCEEBCBA0FDD35488477C2CCA8C4632CE82C74DBFBC87D886CE6FC4433579",
+                      "bytes":  6077
+                  },
+                  {
+                      "path":  "licenses/native-tesseract-5.5.5/liblzma-copyright.txt",
+                      "sha256":  "616A3AD264CE29B8F1CB97E53037B139D406899CA8D1F799651E17BFA09830B8",
+                      "bytes":  3119
+                  },
+                  {
+                      "path":  "licenses/native-tesseract-5.5.5/libpng-copyright.txt",
+                      "sha256":  "BDB0A645EA18C60507D0368379B1AC5474B92255FCC2D115E07486A7672BA526",
+                      "bytes":  5345
+                  },
+                  {
+                      "path":  "licenses/native-tesseract-5.5.5/libwebp-copyright.txt",
+                      "sha256":  "050B5BA2C8EB0BD3B996E12EF79312A1C62237F2DE1B3C609843F00BB74744F3",
+                      "bytes":  3017
+                  },
+                  {
+                      "path":  "licenses/native-tesseract-5.5.5/openjpeg-copyright.txt",
+                      "sha256":  "A6AF136F3E15038A666B61F376612A07D9A4E48CB7C01ADBF3E33B3F14AB49B6",
+                      "bytes":  2112
+                  },
+                  {
+                      "path":  "licenses/native-tesseract-5.5.5/tesseract-copyright.txt",
+                      "sha256":  "CFC7749B96F63BD31C3C42B5C471BF756814053E847C10F3EB003417BC523D30",
+                      "bytes":  11358
+                  },
+                  {
+                      "path":  "licenses/native-tesseract-5.5.5/tiff-copyright.txt",
+                      "sha256":  "0E27C2382D7B8147972BBB746E04059A1152C8D0FDA9D03EF1399D1A433C4ADE",
+                      "bytes":  2416
+                  },
+                  {
+                      "path":  "licenses/native-tesseract-5.5.5/zlib-copyright.txt",
+                      "sha256":  "E32FF4E00D9D94930537635291DA39E7E612703334BF6FDE8C7F1686FE8A45A2",
+                      "bytes":  1002
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/abseil.txt",
+                      "sha256":  "F54FFF0B905DF5B3464527C652A30E903B172D6DCAB4D89B5E6F105D5E4A4603",
+                      "bytes":  11564
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/agg23.txt",
+                      "sha256":  "C110D3EA2AD77467CE0DCFF7D3337E6C8BE8049A5103F4B9BD5FD911A77972E5",
+                      "bytes":  725
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/dragonbox-Apache2-LLVM.txt",
+                      "sha256":  "4964A7AAF2801A42D2342D2F5BBCCD2126BE7A5D8D46150E1338A43EA70DA5DE",
+                      "bytes":  12480
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/dragonbox-Boost.txt",
+                      "sha256":  "BEB8E42E9D6B4284E03304D05A81A0755200A965FC8D0A5E0AEA1E84CF805D6E",
+                      "bytes":  1361
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/fast_float.txt",
+                      "sha256":  "BF1B57355FECA8FCE77EE95F48002F8D4789FB71B30EC7599C06CDA4901FBB2B",
+                      "bytes":  1106
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/freetype.txt",
+                      "sha256":  "F4B133E25DF1F86AD3FFEA453AA0E613F0474F34778DBBB3E437E7B2724937D8",
+                      "bytes":  6741
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/harfbuzz.txt",
+                      "sha256":  "BD836C0DDCA8EA0BAB54A03CD32B6FF7256CBB3840FCA2EDC1249A4ED92C5B02",
+                      "bytes":  2013
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/highway.txt",
+                      "sha256":  "C71D239DF91726FC519C6EB72D318EC65820627232B2F796219E87DCF35D0AB4",
+                      "bytes":  11357
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/icu.txt",
+                      "sha256":  "93679F4389D53B6835D89843F251844FB9BC455B35BAB036D3C8E7ABE497A47A",
+                      "bytes":  28286
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/lcms.txt",
+                      "sha256":  "7312B68C5B25E9BF2B828706FB4E29588F22705112F411FD42E1F7D84C3D139A",
+                      "bytes":  1353
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/libjpeg_turbo.ijg",
+                      "sha256":  "DB16A04128171879C60708D171B88D97345A2DD20F9BFC173680A4497C73F704",
+                      "bytes":  13059
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/libjpeg_turbo.md",
+                      "sha256":  "BE2B2B5AB168BCE87BC3E31F2A5C5ADBA4B7F6E9E51D618E958D1D46972EBD95",
+                      "bytes":  5755
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/libopenjpeg.txt",
+                      "sha256":  "C5AB0890A737C2DFA7BA675036554F6D17741D98629B0C2A145354D00617E6B2",
+                      "bytes":  1794
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/libpng.txt",
+                      "sha256":  "452390433BA0F88AA3E2B122C647741B72A0C117CD6ED7A329B49785AECB5511",
+                      "bytes":  5479
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/llvm-libc.txt",
+                      "sha256":  "3B6226C32E168C83B891D8D6F0D3C29C2116DC3EF93DC93C307B54F279ECF383",
+                      "bytes":  15418
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/pdfium.txt",
+                      "sha256":  "961EACD9633FFF6D051DB7208B755E9210E30EFAC7ADEC3E6A6D52798F0CCF0E",
+                      "bytes":  12818
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/simdutf.txt",
+                      "sha256":  "C172A0BA936FF31230FEBB5DAD869E25CB7C1A07480C7A381BE8CF011BB52719",
+                      "bytes":  1077
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/zlib.txt",
+                      "sha256":  "2935CA50D86084237A0A7910914C0B1609B2D102DD3DD21EF006B6C3D0326FB2",
+                      "bytes":  1327
+                  },
+                  {
+                      "path":  "licenses/native-pdfium-161.0.8206.0/upstream-LICENSE.txt",
+                      "sha256":  "8854F4388F1CA13B3AD9BAA42E95F5546B4C0B17109C159256D3ECA7BE39B09B",
+                      "bytes":  1184
+                  }
+              ]
+}

@@ -1,0 +1,702 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BilgeScan.App.ViewModels"
+             xmlns:c="using:BilgeScan.App.Controls"
+             xmlns:l="using:BilgeScan.App.Localization"
+             xmlns:doc="using:BilgeScan.Core.Documents"
+             x:Class="BilgeScan.App.Views.ConfirmDialogView"
+             x:DataType="vm:MainWindowViewModel">
+  <!--
+    Kaydedilmemiş belge koruması (OI-19). Kaydetmeden kapatmak İKİ ayrı onay ister; Esc, Vazgeç ve arka plan
+    tıklaması her zaman belgeyi korur. Unsaved-document protection: discarding needs two separate confirmations.
+    P010B: Stüdyo Çalışma Alanı'ndaki (P010A) sıcak kağıt/mürekkep/amber DNA'sı yalnızca açık temada burada tekrarlanır;
+    koyu tema anahtarları tanımlanmaz, D-041'e uygun biçimde global Tokens.axaml değerlerine düşer. Bu sözlük yalnızca
+    ConfirmDialogView kapsamındadır. Bs.W.AccentSoft burada ilk kez tanımlanır (önceden hiçbir yerde tanımlı değildi).
+    P010B: the WorkspaceView (P010A) warm paper/ink/amber DNA is repeated here for the Light theme only; no Dark
+    entries, so dark falls through to global Tokens.axaml, matching D-041. Scoped to ConfirmDialogView only.
+    Bs.W.AccentSoft is defined here for the first time (previously undefined anywhere).
+  -->
+  <UserControl.Resources>
+      <ResourceDictionary>
+        <ResourceDictionary.ThemeDictionaries>
+          <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="Bs.W.Ink" Color="#2E2420" />
+            <SolidColorBrush x:Key="Bs.W.Muted" Color="#6E5B4C" />
+            <SolidColorBrush x:Key="Bs.W.AccentText" Color="#9C5F22" />
+            <SolidColorBrush x:Key="Bs.W.AccentSoft" Color="#1F9C5F22" />
+            <SolidColorBrush x:Key="Bs.W.GlassBorder" Color="#332A1F12" />
+            <SolidColorBrush x:Key="Bs.W.Chip" Color="#26C28A39" />
+            <SolidColorBrush x:Key="Bs.W.Kbd" Color="#402A1F12" />
+            <SolidColorBrush x:Key="Bs.W.Field" Color="#D9FFFBF2" />
+            <SolidColorBrush x:Key="Bs.W.Solid" Color="#FFFDF8" />
+            <SolidColorBrush x:Key="Bs.W.InkButton" Color="#2E2420" />
+          </ResourceDictionary>
+        </ResourceDictionary.ThemeDictionaries>
+      </ResourceDictionary>
+    </UserControl.Resources>
+  <Panel>
+    <!-- 1. adım: ne yapmak istersiniz? / step 1 -->
+    <Border x:Name="NewDocumentCard" Classes="pop" Width="500" Padding="26" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsNewDocumentConfirmOpen}">
+      <StackPanel Spacing="14">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource Bs.W.WarnBackground}">
+            <c:StrokeIcon Data="{StaticResource Icon.FileWarning}" Width="20" Height="20"
+                          Foreground="{DynamicResource Bs.W.WarnText}" />
+          </Border>
+          <TextBlock Classes="h" Text="{l:Tr Confirm_Title}" FontSize="20" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Classes="muted" Text="{Binding ConfirmBodyText}" FontSize="14" LineHeight="21" TextWrapping="Wrap" />
+        <StackPanel Spacing="8" Margin="0,4,0,0">
+          <Button x:Name="SaveThenNewButton" Classes="ws" Height="44" CornerRadius="14" HorizontalAlignment="Stretch"
+                  Background="{DynamicResource Bs.W.InkButton}" Foreground="{DynamicResource Bs.W.InkButtonText}"
+                  BorderThickness="0" Command="{Binding SaveThenNewCommand}"
+                  ToolTip.Tip="{Binding SaveThenNewToolTip}" AutomationProperties.Name="{l:Tr Confirm_SaveThenNew}"
+                  AutomationProperties.HelpText="{Binding SaveThenNewToolTip}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <c:StrokeIcon Data="{StaticResource Icon.SavePdf}" Width="17" Height="17" />
+              <TextBlock Text="{l:Tr Confirm_SaveThenNew}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button x:Name="ConfirmContinueButton" Classes="ws" Height="44" CornerRadius="14" HorizontalAlignment="Stretch"
+                  Command="{Binding ContinueDocumentCommand}" AutomationProperties.Name="{l:Tr Confirm_Continue}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <c:StrokeIcon Data="{StaticResource Icon.FileClock}" Width="17" Height="17" />
+              <TextBlock Text="{l:Tr Confirm_Continue}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Button x:Name="ConfirmCancelButton" Classes="ws ghost" Height="40" CornerRadius="12"
+                    HorizontalAlignment="Stretch" BorderThickness="1"
+                    Command="{Binding CancelNewDocumentCommand}" AutomationProperties.Name="{l:Tr Confirm_Cancel}">
+              <TextBlock Text="{l:Tr Confirm_Cancel}" FontSize="14" />
+            </Button>
+            <Button x:Name="DiscardButton" Grid.Column="1" Classes="ws ghost" Height="40" CornerRadius="12"
+                    HorizontalAlignment="Stretch" BorderThickness="1" BorderBrush="{DynamicResource Bs.W.StatusBad}"
+                    Foreground="{DynamicResource Bs.W.StatusBad}"
+                    Command="{Binding RequestDiscardCommand}" AutomationProperties.Name="{l:Tr Confirm_Discard}">
+              <TextBlock Text="{l:Tr Confirm_Discard}" FontSize="14" />
+            </Button>
+          </Grid>
+        </StackPanel>
+        <TextBlock Classes="note" Text="{l:Tr Confirm_Note}" FontSize="12" TextWrapping="Wrap" />
+      </StackPanel>
+    </Border>
+
+    <!-- 2. adım: kesin onay / step 2: explicit confirmation -->
+    <Border x:Name="DiscardCard" Classes="pop" Width="460" Padding="26" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsDiscardConfirmOpen}">
+      <StackPanel Spacing="14">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource Bs.W.WarnBackground}">
+            <c:StrokeIcon Data="{StaticResource Icon.Delete}" Width="20" Height="20"
+                          Foreground="{DynamicResource Bs.W.StatusBad}" />
+          </Border>
+          <TextBlock Classes="h" Text="{l:Tr Discard_Title}" FontSize="20" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Classes="muted" Text="{Binding DiscardBodyText}" FontSize="14" LineHeight="21" TextWrapping="Wrap" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,4,0,0">
+          <Button x:Name="DiscardBackButton" Classes="ws" Height="42" CornerRadius="12" HorizontalAlignment="Stretch"
+                  Command="{Binding CancelDiscardCommand}" AutomationProperties.Name="{l:Tr Discard_Back}">
+            <TextBlock Text="{l:Tr Discard_Back}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="DiscardConfirmButton" Grid.Column="1" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" BorderThickness="0" Background="{DynamicResource Bs.W.StatusBad}"
+                  Foreground="#FFFFFF" Command="{Binding ConfirmDiscardCommand}"
+                  AutomationProperties.Name="{l:Tr Discard_Confirm}">
+            <TextBlock Text="{l:Tr Discard_Confirm}" FontSize="14" FontWeight="Bold" />
+          </Button>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <!-- Çıkış onayı: kaydedilmemiş gerçek sayfalar sessizce silinmez / exit confirmation -->
+    <Border x:Name="ExitCard" Classes="pop" Width="480" Padding="26" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsExitConfirmOpen}">
+      <StackPanel Spacing="14">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource Bs.W.WarnBackground}">
+            <c:StrokeIcon Data="{StaticResource Icon.FileWarning}" Width="20" Height="20"
+                          Foreground="{DynamicResource Bs.W.WarnText}" />
+          </Border>
+          <TextBlock Classes="h" Text="{l:Tr Exit_Title}" FontSize="20" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Classes="muted" Text="{Binding ExitBodyText}" FontSize="14" LineHeight="21" TextWrapping="Wrap" />
+        <Button x:Name="ExitSaveButton" Classes="ws" Height="44" CornerRadius="14" HorizontalAlignment="Stretch"
+                Background="{DynamicResource Bs.W.InkButton}" Foreground="{DynamicResource Bs.W.InkButtonText}"
+                BorderThickness="0" Command="{Binding SaveAndExitCommand}" AutomationProperties.Name="{l:Tr Exit_SaveAndExit}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <c:StrokeIcon Data="{StaticResource Icon.SavePdf}" Width="17" Height="17" />
+            <TextBlock Text="{l:Tr Exit_SaveAndExit}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,4,0,0">
+          <Button x:Name="ExitBackButton" Classes="ws" Height="42" CornerRadius="12" HorizontalAlignment="Stretch"
+                  Command="{Binding CancelExitCommand}" AutomationProperties.Name="{l:Tr Exit_Back}">
+            <TextBlock Text="{l:Tr Exit_Back}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="ExitConfirmButton" Grid.Column="1" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" BorderThickness="0" Background="{DynamicResource Bs.W.StatusBad}"
+                  Foreground="#FFFFFF" Command="{Binding ConfirmExitCommand}"
+                  AutomationProperties.Name="{l:Tr Exit_Confirm}">
+            <TextBlock Text="{l:Tr Exit_Confirm}" FontSize="14" FontWeight="Bold" />
+          </Button>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <!-- P004: çok dosyalı çıktıda aynı adlı dosyalar için tek onay / overwrite confirmation for generated names -->
+    <Border x:Name="OverwriteCard" Classes="pop" Width="480" Padding="26" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsOverwriteConfirmOpen}">
+      <StackPanel Spacing="14">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource Bs.W.WarnBackground}">
+            <c:StrokeIcon Data="{StaticResource Icon.FileWarning}" Width="20" Height="20"
+                          Foreground="{DynamicResource Bs.W.WarnText}" />
+          </Border>
+          <TextBlock Classes="h" Text="{l:Tr Overwrite_Title}" FontSize="20" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock x:Name="OverwriteBody" Classes="muted" Text="{Binding OverwriteBodyText}" FontSize="14" LineHeight="21"
+                   TextWrapping="Wrap" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,4,0,0">
+          <Button x:Name="OverwriteCancelButton" Classes="ws" Height="42" CornerRadius="12" HorizontalAlignment="Stretch"
+                  Command="{Binding CancelOverwriteCommand}" AutomationProperties.Name="{l:Tr Overwrite_Cancel}">
+            <TextBlock Text="{l:Tr Overwrite_Cancel}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="OverwriteConfirmButton" Grid.Column="1" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" BorderThickness="0" Background="{DynamicResource Bs.W.StatusBad}"
+                  Foreground="#FFFFFF" Command="{Binding ConfirmOverwriteCommand}"
+                  AutomationProperties.Name="{l:Tr Overwrite_Confirm}">
+            <TextBlock Text="{l:Tr Overwrite_Confirm}" FontSize="14" FontWeight="Bold" />
+          </Button>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <!-- P006: önceki oturumdan kurtarılabilir belge; hiçbir şey onaysız silinmez / session recovery -->
+    <Border x:Name="RecoveryCard" Classes="pop" Width="480" Padding="26" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsRecoveryOpen}">
+      <StackPanel Spacing="14">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource Bs.W.WarnBackground}">
+            <c:StrokeIcon Data="{StaticResource Icon.FileWarning}" Width="20" Height="20"
+                          Foreground="{DynamicResource Bs.W.WarnText}" />
+          </Border>
+          <TextBlock Classes="h" Text="{l:Tr Recovery_Title}" FontSize="20" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock x:Name="RecoveryBody" Classes="muted" Text="{Binding RecoveryBodyText}" FontSize="14" LineHeight="21"
+                   TextWrapping="Wrap" />
+        <Button x:Name="RecoveryRestoreButton" Classes="ws" Height="44" CornerRadius="14" HorizontalAlignment="Stretch"
+                Background="{DynamicResource Bs.W.InkButton}" Foreground="{DynamicResource Bs.W.InkButtonText}"
+                BorderThickness="0" Command="{Binding RecoverDocumentCommand}"
+                IsVisible="{Binding !IsRecoveryDeleteArmed}" AutomationProperties.Name="{l:Tr Recovery_Restore}">
+          <TextBlock Text="{l:Tr Recovery_Restore}" FontWeight="Bold" FontSize="14" />
+        </Button>
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,4,0,0">
+          <Button x:Name="RecoveryLaterButton" Classes="ws" Height="42" CornerRadius="12" HorizontalAlignment="Stretch"
+                  Command="{Binding LaterRecoveryCommand}" AutomationProperties.Name="{l:Tr Recovery_Later}">
+            <TextBlock Text="{l:Tr Recovery_Later}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="RecoveryDeleteButton" Grid.Column="1" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" BorderThickness="0" Background="{DynamicResource Bs.W.StatusBad}"
+                  Foreground="#FFFFFF" Command="{Binding DeleteRecoveryCommand}"
+                  AutomationProperties.Name="{Binding RecoveryDeleteText}">
+            <TextBlock Text="{Binding RecoveryDeleteText}" FontSize="14" FontWeight="Bold" />
+          </Button>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <!-- P004: yazdırma onayı (yazıcı seçimi, kapsam); onaysız çıktı gönderilmez / print confirmation -->
+    <Border x:Name="PrintCard" Classes="pop" Width="480" Padding="26" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsPrintDialogOpen}">
+      <StackPanel Spacing="14">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border x:Name="PrintAccentBadge" Width="40" Height="40" CornerRadius="12" Background="{DynamicResource Bs.W.AccentSoft}">
+            <c:StrokeIcon Data="{StaticResource Icon.Print}" Width="20" Height="20"
+                          Foreground="{DynamicResource Bs.W.AccentText}" />
+          </Border>
+          <TextBlock Classes="h" Text="{l:Tr Print_Title}" FontSize="20" VerticalAlignment="Center" />
+        </StackPanel>
+        <StackPanel Spacing="6">
+          <TextBlock Classes="muted" Text="{l:Tr Print_Printer}" FontSize="12.5" />
+          <ComboBox x:Name="PrinterBox" HorizontalAlignment="Stretch" ItemsSource="{Binding Printers}"
+                    SelectedItem="{Binding SelectedPrinter}" AutomationProperties.Name="{l:Tr Print_Printer}" />
+          <TextBlock Classes="note" Text="{l:Tr Print_NoPrinter}" FontSize="12" IsVisible="{Binding !Printers.Count}" />
+        </StackPanel>
+        <TextBlock x:Name="PrintScope" Text="{Binding PrintScopeText}" FontSize="14" FontWeight="SemiBold" />
+        <TextBlock Classes="note" Text="{l:Tr Print_Note}" FontSize="12" TextWrapping="Wrap" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,4,0,0">
+          <Button x:Name="PrintCancelButton" Classes="ws" Height="42" CornerRadius="12" HorizontalAlignment="Stretch"
+                  Command="{Binding CancelPrintCommand}" AutomationProperties.Name="{l:Tr Print_Cancel}">
+            <TextBlock Text="{l:Tr Print_Cancel}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="PrintConfirmButton" Grid.Column="1" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" BorderThickness="0" Background="{DynamicResource Bs.W.InkButton}"
+                  Foreground="{DynamicResource Bs.W.InkButtonText}" Command="{Binding ConfirmPrintCommand}"
+                  AutomationProperties.Name="{l:Tr Print_Confirm}">
+            <TextBlock Text="{l:Tr Print_Confirm}" FontSize="14" FontWeight="Bold" />
+          </Button>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <!-- P020B: parola korumalı PDF; yalnızca bu dosya için yerel maskelenmiş parola, yanlış/iptalde sayfa eklenmez -->
+    <Border x:Name="PasswordPromptCard" Classes="pop" Width="440" Padding="26" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsPasswordPromptOpen}">
+      <StackPanel Spacing="14">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource Bs.W.AccentSoft}">
+            <c:StrokeIcon Data="{StaticResource Icon.FileWarning}" Width="20" Height="20"
+                          Foreground="{DynamicResource Bs.W.AccentText}" />
+          </Border>
+          <TextBlock Classes="h" Text="{l:Tr PasswordPrompt_Title}" FontSize="20" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Classes="muted" Text="{Binding PasswordPromptFileName}" FontSize="14" TextWrapping="Wrap" />
+        <TextBlock Classes="note" Text="{l:Tr PasswordPrompt_WrongHint}" FontSize="12.5"
+                   Foreground="{DynamicResource Bs.W.StatusBad}" IsVisible="{Binding PasswordPromptIsRetry}" />
+        <TextBox x:Name="PasswordPromptBox" PasswordChar="•" Text="{Binding PasswordPromptValue}"
+                 AutomationProperties.Name="{l:Tr PasswordPrompt_Title}" />
+        <TextBlock Classes="note" Text="{l:Tr PasswordPrompt_Note}" FontSize="12" TextWrapping="Wrap" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,4,0,0">
+          <Button x:Name="PasswordPromptCancelButton" Classes="ws" Height="42" CornerRadius="12" HorizontalAlignment="Stretch"
+                  Command="{Binding CancelPasswordPromptCommand}" AutomationProperties.Name="{l:Tr PasswordPrompt_Cancel}">
+            <TextBlock Text="{l:Tr PasswordPrompt_Cancel}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="PasswordPromptConfirmButton" Grid.Column="1" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" BorderThickness="0" Background="{DynamicResource Bs.W.InkButton}"
+                  Foreground="{DynamicResource Bs.W.InkButtonText}" Command="{Binding ConfirmPasswordPromptCommand}"
+                  IsDefault="True" AutomationProperties.Name="{l:Tr PasswordPrompt_Confirm}">
+            <TextBlock Text="{l:Tr PasswordPrompt_Confirm}" FontSize="14" FontWeight="Bold" />
+          </Button>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <!-- P005: görüntü iyileştirme (geri alınabilir; özgün dosya değişmez) / image enhancement -->
+    <Border x:Name="EnhanceCard" Classes="pop" Width="500" Padding="26" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsEnhanceDialogOpen}">
+      <StackPanel Spacing="12">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border x:Name="EnhanceAccentBadge" Width="40" Height="40" CornerRadius="12" Background="{DynamicResource Bs.W.AccentSoft}">
+            <c:StrokeIcon Data="{StaticResource Icon.Sliders}" Width="20" Height="20"
+                          Foreground="{DynamicResource Bs.W.AccentText}" />
+          </Border>
+          <TextBlock Classes="h" Text="{l:Tr Enhance_Title}" FontSize="20" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock x:Name="EnhanceScope" Text="{Binding EnhanceScopeText}" FontSize="14" FontWeight="SemiBold" />
+        <CheckBox x:Name="EnhanceWholeBox" Content="{l:Tr Enhance_WholeDocument}" IsChecked="{Binding EnhanceWholeDocument}"
+                  IsVisible="{Binding HasEditTargets}" />
+        <StackPanel Spacing="4">
+          <TextBlock Classes="muted" Text="{l:Tr Enhance_Mode}" FontSize="12.5" />
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <RadioButton x:Name="EnhanceKeepRadio" GroupName="EnhanceMode" Content="{l:Tr Enhance_ModeKeep}"
+                         IsChecked="{Binding IsEnhanceKeep, Mode=OneWay}" Command="{Binding SetEnhanceModeCommand}"
+                         CommandParameter="{x:Static doc:EnhanceColorMode.Keep}" />
+            <RadioButton x:Name="EnhanceGrayRadio" GroupName="EnhanceMode" Content="{l:Tr Enhance_ModeGray}"
+                         IsChecked="{Binding IsEnhanceGray, Mode=OneWay}" Command="{Binding SetEnhanceModeCommand}"
+                         CommandParameter="{x:Static doc:EnhanceColorMode.Grayscale}" />
+            <RadioButton x:Name="EnhanceBwRadio" GroupName="EnhanceMode" Content="{l:Tr Enhance_ModeBw}"
+                         IsChecked="{Binding IsEnhanceBw, Mode=OneWay}" Command="{Binding SetEnhanceModeCommand}"
+                         CommandParameter="{x:Static doc:EnhanceColorMode.BlackWhite}" />
+          </StackPanel>
+        </StackPanel>
+        <Grid ColumnDefinitions="110,*,40" RowDefinitions="Auto,Auto,Auto" RowSpacing="2">
+          <TextBlock Text="{l:Tr Enhance_Brightness}" VerticalAlignment="Center" FontSize="13" />
+          <Slider x:Name="EnhanceBrightnessSlider" Grid.Column="1" Minimum="-100" Maximum="100" TickFrequency="10"
+                  Value="{Binding EnhanceBrightness}" AutomationProperties.Name="{l:Tr Enhance_Brightness}" />
+          <TextBlock Grid.Column="2" Text="{Binding EnhanceBrightness, StringFormat='{}{0:0}'}" HorizontalAlignment="Right"
+                     VerticalAlignment="Center" FontSize="12.5" />
+          <TextBlock Grid.Row="1" Text="{l:Tr Enhance_Contrast}" VerticalAlignment="Center" FontSize="13" />
+          <Slider x:Name="EnhanceContrastSlider" Grid.Row="1" Grid.Column="1" Minimum="-100" Maximum="100"
+                  TickFrequency="10" Value="{Binding EnhanceContrast}" AutomationProperties.Name="{l:Tr Enhance_Contrast}" />
+          <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding EnhanceContrast, StringFormat='{}{0:0}'}"
+                     HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12.5" />
+          <TextBlock Grid.Row="2" Text="{l:Tr Enhance_Crop}" VerticalAlignment="Center" FontSize="13" />
+          <Slider x:Name="EnhanceCropSlider" Grid.Row="2" Grid.Column="1" Minimum="0" Maximum="25" TickFrequency="1"
+                  Value="{Binding EnhanceCropPercent}" AutomationProperties.Name="{l:Tr Enhance_Crop}" />
+          <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding EnhanceCropPercent, StringFormat='{}{0:0}%'}"
+                     HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12.5" />
+        </Grid>
+        <CheckBox x:Name="EnhanceDeskewBox" Content="{l:Tr Enhance_Deskew}" IsChecked="{Binding EnhanceDeskew}" />
+        <CheckBox x:Name="EnhanceAutoCropBox" Content="{l:Tr Enhance_AutoCrop}" IsChecked="{Binding EnhanceAutoCrop}" />
+        <TextBlock Classes="note" Text="{l:Tr Enhance_Note}" FontSize="12" TextWrapping="Wrap" />
+        <Grid ColumnDefinitions="Auto,*,*" ColumnSpacing="8" Margin="0,4,0,0">
+          <Button x:Name="EnhanceResetButton" Classes="ws ghost" Height="42" Padding="14,0" CornerRadius="12"
+                  Command="{Binding ResetEnhanceCommand}" AutomationProperties.Name="{l:Tr Enhance_Reset}">
+            <TextBlock Text="{l:Tr Enhance_Reset}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="EnhanceCancelButton" Grid.Column="1" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" Command="{Binding CancelEnhanceCommand}"
+                  AutomationProperties.Name="{l:Tr Enhance_Cancel}">
+            <TextBlock Text="{l:Tr Enhance_Cancel}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="EnhanceApplyButton" Grid.Column="2" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" BorderThickness="0" Background="{DynamicResource Bs.W.InkButton}"
+                  Foreground="{DynamicResource Bs.W.InkButtonText}" Command="{Binding ApplyEnhanceCommand}"
+                  AutomationProperties.Name="{l:Tr Enhance_Apply}">
+            <TextBlock Text="{l:Tr Enhance_Apply}" FontSize="14" FontWeight="Bold" />
+          </Button>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <!-- P018C1: elle çift taraflı birleştirme; önizleme + eşit sayım kuralı / manual duplex assembly -->
+    <Border x:Name="DuplexCard" Classes="pop" Width="560" Padding="26" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsManualDuplexOpen}">
+      <StackPanel Spacing="12">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource Bs.W.AccentSoft}">
+            <c:StrokeIcon Data="{StaticResource Icon.Layers}" Width="20" Height="20"
+                          Foreground="{DynamicResource Bs.W.AccentText}" />
+          </Border>
+          <TextBlock Classes="h" Text="{l:Tr Duplex_Title}" FontSize="20" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Classes="note" Text="{l:Tr Duplex_Note}" FontSize="12" TextWrapping="Wrap" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="muted" Text="{l:Tr Duplex_FrontLabel}" FontSize="12.5" />
+            <ComboBox x:Name="DuplexFrontBox" HorizontalAlignment="Stretch" ItemsSource="{Binding DuplexSourceOptions}"
+                      SelectedItem="{Binding DuplexFrontSource}" AutomationProperties.Name="{l:Tr Duplex_FrontLabel}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:DuplexSourceOption">
+                  <TextBlock Text="{Binding Title}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="4">
+            <TextBlock Classes="muted" Text="{l:Tr Duplex_BackLabel}" FontSize="12.5" />
+            <ComboBox x:Name="DuplexBackBox" HorizontalAlignment="Stretch" ItemsSource="{Binding DuplexSourceOptions}"
+                      SelectedItem="{Binding DuplexBackSource}" AutomationProperties.Name="{l:Tr Duplex_BackLabel}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:DuplexSourceOption">
+                  <TextBlock Text="{Binding Title}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+          </StackPanel>
+        </Grid>
+        <CheckBox x:Name="DuplexReverseBox" Content="{l:Tr Duplex_ReverseBackOrder}"
+                  IsChecked="{Binding DuplexReverseBackOrder}" />
+        <CheckBox x:Name="DuplexRotateBox" Content="{l:Tr Duplex_RotateBack}" IsChecked="{Binding DuplexRotateBack180}" />
+        <TextBlock x:Name="DuplexMismatch" Text="{Binding DuplexMismatchText}" FontSize="12.5"
+                   Foreground="{DynamicResource Bs.W.StatusBad}" TextWrapping="Wrap"
+                   IsVisible="{Binding HasDuplexWarning}" />
+        <StackPanel Spacing="4" IsVisible="{Binding HasDuplexPreview}">
+          <TextBlock Classes="muted" Text="{l:Tr Duplex_PreviewTitle}" FontSize="12.5" />
+          <ScrollViewer MaxHeight="120" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <ItemsControl x:Name="DuplexPreviewList" ItemsSource="{Binding DuplexPreviewLabels}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <Border Margin="0,0,6,6" Padding="8,4" CornerRadius="8" Background="{DynamicResource Bs.W.Chip2}">
+                  <TextBlock Text="{Binding}" FontSize="12" />
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          </ScrollViewer>
+        </StackPanel>
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,4,0,0">
+          <Button x:Name="DuplexCancelButton" Classes="ws" Height="42" CornerRadius="12" HorizontalAlignment="Stretch"
+                  Command="{Binding CancelManualDuplexCommand}" AutomationProperties.Name="{l:Tr Duplex_Cancel}">
+            <TextBlock Text="{l:Tr Duplex_Cancel}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="DuplexApplyButton" Grid.Column="1" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" BorderThickness="0" Background="{DynamicResource Bs.W.InkButton}"
+                  Foreground="{DynamicResource Bs.W.InkButtonText}" Command="{Binding ApplyManualDuplexCommand}"
+                  AutomationProperties.Name="{l:Tr Duplex_Apply}">
+            <TextBlock Text="{l:Tr Duplex_Apply}" FontSize="14" FontWeight="Bold" />
+          </Button>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <!-- P005: boş sayfalar bulundu; silmeden önce onay (geri alınabilir) / blank pages found, confirm first -->
+    <Border x:Name="BlankCard" Classes="pop" Width="480" Padding="26" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsBlankConfirmOpen}">
+      <StackPanel Spacing="14">
+        <TextBlock Classes="h" Text="{l:Tr Blank_Title}" FontSize="20" />
+        <TextBlock x:Name="BlankBody" Text="{Binding BlankBodyText}" FontSize="14" TextWrapping="Wrap" />
+        <TextBlock Classes="note" Text="{l:Tr Blank_Note}" FontSize="12" TextWrapping="Wrap" />
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" Margin="0,4,0,0">
+          <Button x:Name="BlankCancelButton" Classes="ws" Height="42" CornerRadius="12" HorizontalAlignment="Stretch"
+                  Command="{Binding CancelBlankPagesCommand}" AutomationProperties.Name="{l:Tr Blank_Cancel}">
+            <TextBlock Text="{l:Tr Blank_Cancel}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="BlankSelectButton" Grid.Column="1" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" Command="{Binding SelectBlankPagesCommand}"
+                  AutomationProperties.Name="{l:Tr Blank_Select}">
+            <TextBlock Text="{l:Tr Blank_Select}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="BlankDeleteButton" Grid.Column="2" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" BorderThickness="0" Background="{DynamicResource Bs.W.StatusBad}"
+                  Foreground="#FFFFFF" Command="{Binding ConfirmBlankPagesCommand}"
+                  AutomationProperties.Name="{l:Tr Blank_Delete}">
+            <TextBlock Text="{l:Tr Blank_Delete}" FontSize="14" FontWeight="Bold" />
+          </Button>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <!-- R2 (OI-41): korunamayan PDF özellikleri; varsayılan "Vazgeç" / PDF features that cannot be kept; default is cancel -->
+    <Border x:Name="LossCard" Classes="pop" Width="500" Padding="26" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsLossConfirmOpen}">
+      <StackPanel Spacing="14">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource Bs.W.WarnBackground}">
+            <c:StrokeIcon Data="{StaticResource Icon.FileWarning}" Width="20" Height="20"
+                          Foreground="{DynamicResource Bs.W.WarnText}" />
+          </Border>
+          <TextBlock Classes="h" Text="{l:Tr Loss_Title}" FontSize="20" VerticalAlignment="Center" TextWrapping="Wrap" />
+        </StackPanel>
+        <TextBlock x:Name="LossBody" Text="{Binding LossBodyText}" FontSize="14" LineHeight="21" TextWrapping="Wrap" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,4,0,0">
+          <Button x:Name="LossCancelButton" IsDefault="True" Classes="ws" Height="44" CornerRadius="14" HorizontalAlignment="Stretch"
+                  Background="{DynamicResource Bs.W.InkButton}" Foreground="{DynamicResource Bs.W.InkButtonText}"
+                  BorderThickness="0" Command="{Binding CancelLossCommand}" AutomationProperties.Name="{l:Tr Loss_Cancel}">
+            <TextBlock Text="{l:Tr Loss_Cancel}" FontSize="14" FontWeight="Bold" />
+          </Button>
+          <Button x:Name="LossAcceptButton" Grid.Column="1" Classes="ws" Height="44" CornerRadius="14"
+                  HorizontalAlignment="Stretch" Command="{Binding AcceptLossCommand}"
+                  AutomationProperties.Name="{l:Tr Loss_Accept}">
+            <TextBlock Text="{l:Tr Loss_Accept}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <!-- P007B: rafı temizleme onayı / confirm clearing the shelf -->
+    <Border x:Name="ClearCard" Classes="pop" Width="480" Padding="26" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsClearConfirmOpen}">
+      <StackPanel Spacing="14">
+        <TextBlock Classes="h" Text="{l:Tr Clear_Title}" FontSize="20" TextWrapping="Wrap" />
+        <TextBlock x:Name="ClearBody" Text="{Binding ClearBodyText}" FontSize="14" LineHeight="21" TextWrapping="Wrap" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,4,0,0">
+          <Button x:Name="ClearCancelButton" IsDefault="True" Classes="ws" Height="44" CornerRadius="14" HorizontalAlignment="Stretch"
+                  Background="{DynamicResource Bs.W.InkButton}" Foreground="{DynamicResource Bs.W.InkButtonText}"
+                  BorderThickness="0" Command="{Binding CancelClearCommand}" AutomationProperties.Name="{l:Tr Clear_Cancel}">
+            <TextBlock Text="{l:Tr Clear_Cancel}" FontSize="14" FontWeight="Bold" />
+          </Button>
+          <Button x:Name="ClearConfirmButton" Grid.Column="1" Classes="ws" Height="44" CornerRadius="14"
+                  HorizontalAlignment="Stretch" Command="{Binding ConfirmClearCommand}"
+                  AutomationProperties.Name="{l:Tr Clear_Confirm}">
+            <TextBlock Text="{l:Tr Clear_Confirm}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+        </Grid>
+      </StackPanel>
+    </Border>
+    <!-- P019A: PDF'ten bağımsız metin tanıma sonucu; düzenlenebilir, PDF üretmez / independent text recognition result -->
+    <Border x:Name="RecognizeTextCard" Classes="pop" Width="620" Padding="26" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsRecognizeTextOpen}">
+      <StackPanel Spacing="12">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource Bs.W.AccentSoft}">
+            <c:StrokeIcon Data="{StaticResource Icon.Ocr}" Width="20" Height="20"
+                          Foreground="{DynamicResource Bs.W.AccentText}" />
+          </Border>
+          <TextBlock Classes="h" Text="{l:Tr RecognizeText_Title}" FontSize="20" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock x:Name="RecognizeTextStatus" Text="{Binding RecognizeTextStatusText}" FontSize="12.5"
+                   TextWrapping="Wrap" />
+        <TextBox x:Name="RecognizeTextBox" Text="{Binding RecognizeTextBody}" AcceptsReturn="True" TextWrapping="Wrap"
+                 Height="260" FontFamily="Consolas" VerticalContentAlignment="Top"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{l:Tr RecognizeText_Title}" />
+        <TextBlock Text="{l:Tr RecognizeText_WordHint}" TextWrapping="Wrap" FontSize="12" />
+        <Grid ColumnDefinitions="Auto,*,*,Auto" ColumnSpacing="8" Margin="0,4,0,0">
+          <Button x:Name="RecognizeTextCopyButton" Classes="ws ghost" Height="42" Padding="14,0" CornerRadius="12"
+                  Click="OnCopyRecognizedTextClick" AutomationProperties.Name="{l:Tr RecognizeText_Copy}">
+            <TextBlock Text="{l:Tr RecognizeText_Copy}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="RecognizeTextSaveButton" Grid.Column="1" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" Command="{Binding SaveRecognizedTextCommand}"
+                  AutomationProperties.Name="{l:Tr RecognizeText_SaveTxt}">
+            <TextBlock Text="{l:Tr RecognizeText_SaveTxt}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="RecognizeTextWordButton" Grid.Column="2" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" Command="{Binding SaveRecognizedWordCommand}"
+                  AutomationProperties.Name="{l:Tr RecognizeText_SaveWord}">
+            <TextBlock Text="{l:Tr RecognizeText_SaveWord}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="RecognizeTextCloseButton" Grid.Column="3" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" BorderThickness="0" Background="{DynamicResource Bs.W.InkButton}"
+                  Foreground="{DynamicResource Bs.W.InkButtonText}" Command="{Binding CloseRecognizeTextCommand}"
+                  AutomationProperties.Name="{l:Tr RecognizeText_Close}">
+            <TextBlock Text="{l:Tr RecognizeText_Close}" FontSize="14" FontWeight="Bold" />
+          </Button>
+        </Grid>
+      </StackPanel>
+    </Border>
+    <!-- P019C: ham taramalar için yerel, düzenlenebilir tablo tanıma (XLSX/CSV); OCR tekrarlanmaz, PDF üretilmez.
+         Local, editable table recognition (XLSX/CSV) for raw scans; OCR never re-runs, no PDF is produced. -->
+    <Border x:Name="TableCard" Classes="pop" Width="700" Padding="26" CornerRadius="24" x:CompileBindings="False"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsTableOpen}">
+      <StackPanel Spacing="10">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource Bs.W.AccentSoft}">
+            <c:StrokeIcon Data="{StaticResource Icon.Ocr}" Width="20" Height="20"
+                          Foreground="{DynamicResource Bs.W.AccentText}" />
+          </Border>
+          <TextBlock Classes="h" Text="{l:Tr Table_Title}" FontSize="20" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock x:Name="TableStatus" Text="{Binding TableStatusText}" FontSize="12.5" TextWrapping="Wrap" />
+        <ListBox x:Name="TablePageSelector" Classes="segmented" ItemsSource="{Binding TablePages}"
+                 SelectedItem="{Binding SelectedTablePage}" AutomationProperties.Name="{l:Tr Table_Title}">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Text="{Binding PageLabel}" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock x:Name="TableLimitationText" Text="{Binding SelectedTablePage.LimitationText}"
+                   TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource Bs.W.AccentText}" />
+        <Border Background="White" Padding="8" CornerRadius="8" MaxHeight="300">
+          <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="TableGrid" ItemsSource="{Binding SelectedTablePage.Rows}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <ItemsControl ItemsSource="{Binding}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <TextBox Text="{Binding Value}" Width="130" Margin="2" FontSize="12.5" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Border>
+        <Grid ColumnDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="8">
+          <Button x:Name="AddTableRowButton" Classes="ws ghost" Height="36" Padding="10,0" CornerRadius="10"
+                  Command="{Binding AddTableRowCommand}" Content="{l:Tr Table_AddRow}"
+                  AutomationProperties.Name="{l:Tr Table_AddRow}" />
+          <Button x:Name="RemoveTableRowButton" Grid.Column="1" Classes="ws ghost" Height="36" Padding="10,0" CornerRadius="10"
+                  Command="{Binding RemoveTableRowCommand}" Content="{l:Tr Table_RemoveRow}"
+                  AutomationProperties.Name="{l:Tr Table_RemoveRow}" />
+          <Button x:Name="AddTableColumnButton" Grid.Column="2" Classes="ws ghost" Height="36" Padding="10,0" CornerRadius="10"
+                  Command="{Binding AddTableColumnCommand}" Content="{l:Tr Table_AddColumn}"
+                  AutomationProperties.Name="{l:Tr Table_AddColumn}" />
+          <Button x:Name="RemoveTableColumnButton" Grid.Column="3" Classes="ws ghost" Height="36" Padding="10,0" CornerRadius="10"
+                  Command="{Binding RemoveTableColumnCommand}" Content="{l:Tr Table_RemoveColumn}"
+                  AutomationProperties.Name="{l:Tr Table_RemoveColumn}" />
+        </Grid>
+        <TextBlock Text="{l:Tr Table_XlsxHint}" TextWrapping="Wrap" FontSize="11.5" />
+        <TextBlock Text="{l:Tr Table_CsvHint}" TextWrapping="Wrap" FontSize="11.5" />
+        <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="8" Margin="0,4,0,0">
+          <Button x:Name="SaveTableXlsxButton" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" Command="{Binding SaveTableXlsxCommand}"
+                  AutomationProperties.Name="{l:Tr Table_SaveXlsx}">
+            <TextBlock Text="{l:Tr Table_SaveXlsx}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="SaveTableCsvButton" Grid.Column="1" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" Command="{Binding SaveTableCsvCommand}"
+                  AutomationProperties.Name="{l:Tr Table_SaveCsv}">
+            <TextBlock Text="{l:Tr Table_SaveCsv}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="CloseTableButton" Grid.Column="2" Classes="ws" Height="42" CornerRadius="12"
+                  HorizontalAlignment="Stretch" BorderThickness="0" Background="{DynamicResource Bs.W.InkButton}"
+                  Foreground="{DynamicResource Bs.W.InkButtonText}" Command="{Binding CloseTableCommand}"
+                  AutomationProperties.Name="{l:Tr RecognizeText_Close}">
+            <TextBlock Text="{l:Tr RecognizeText_Close}" FontSize="14" FontWeight="Bold" />
+          </Button>
+        </Grid>
+      </StackPanel>
+    </Border>
+    <Border x:Name="ImageCombineCard" Classes="pop" Width="580" Padding="26" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsImageCombineOpen}">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h" Text="{l:Tr Combine_Menu}" FontSize="20" />
+        <TextBlock Text="{l:Tr Combine_Hint}" TextWrapping="Wrap" />
+        <CheckBox IsChecked="{Binding CombineSideBySide}" Content="{l:Tr Combine_SideBySide}" />
+        <Border Background="White" Padding="10" CornerRadius="8">
+          <StackPanel Orientation="{Binding CombineOrientation}" Spacing="4" HorizontalAlignment="Center">
+            <LayoutTransformControl HorizontalAlignment="Center" VerticalAlignment="Center">
+              <LayoutTransformControl.LayoutTransform><RotateTransform Angle="{Binding CombineFirst.Rotation}" /></LayoutTransformControl.LayoutTransform>
+              <Image Source="{Binding CombineFirst.Thumbnail}" Width="160" Height="100" Stretch="Uniform" />
+            </LayoutTransformControl>
+            <LayoutTransformControl HorizontalAlignment="Center" VerticalAlignment="Center">
+              <LayoutTransformControl.LayoutTransform><RotateTransform Angle="{Binding CombineSecond.Rotation}" /></LayoutTransformControl.LayoutTransform>
+              <Image Source="{Binding CombineSecond.Thumbnail}" Width="160" Height="100" Stretch="Uniform" />
+            </LayoutTransformControl>
+          </StackPanel>
+        </Border>
+        <TextBlock Text="{l:Tr Combine_PreviewHint}" FontSize="12" TextWrapping="Wrap" />
+        <Grid ColumnDefinitions="*,*,*,Auto" ColumnSpacing="8">
+          <Button Classes="ws" Content="JPEG" Command="{Binding SaveCombinedCommand}" CommandParameter="jpg" />
+          <Button Grid.Column="1" Classes="ws" Content="PNG" Command="{Binding SaveCombinedCommand}" CommandParameter="png" />
+          <Button Grid.Column="2" Classes="ws" Content="PDF (A4)" Command="{Binding SaveCombinedCommand}" CommandParameter="pdf" />
+          <Button Grid.Column="3" Classes="ws ghost" Content="{l:Tr RecognizeText_Close}" Command="{Binding CloseImageCombineCommand}" />
+        </Grid>
+      </StackPanel>
+    </Border>
+    <Border Classes="pop" Width="460" Padding="24" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsPageSplitOpen}">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h" Text="{l:Tr PageSplit_Title}" FontSize="20" />
+        <TextBlock Text="{l:Tr PageSplit_Hint}" TextWrapping="Wrap" />
+        <CheckBox IsChecked="{Binding SplitVertical}" Content="{l:Tr PageSplit_Vertical}" />
+        <Border Background="White" Padding="8" CornerRadius="8" HorizontalAlignment="Center">
+          <Grid Width="{Binding SplitPreviewWidth}" Height="{Binding SplitPreviewHeight}" ClipToBounds="True">
+            <LayoutTransformControl HorizontalAlignment="Center" VerticalAlignment="Center">
+              <LayoutTransformControl.LayoutTransform><RotateTransform Angle="{Binding SplitPage.Rotation}" /></LayoutTransformControl.LayoutTransform>
+              <Image Source="{Binding SplitPage.Thumbnail}" Width="{Binding SplitImageWidth}" Height="{Binding SplitImageHeight}" Stretch="Fill" />
+            </LayoutTransformControl>
+            <Border IsVisible="{Binding SplitVertical}" Margin="{Binding SplitLineMargin}" HorizontalAlignment="Left" Width="2" Background="#C28A39" />
+            <Border IsVisible="{Binding !SplitVertical}" Margin="{Binding SplitLineMargin}" VerticalAlignment="Top" Height="2" Background="#C28A39" />
+          </Grid>
+        </Border>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+          <Slider Minimum="5" Maximum="95" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding SplitPercent}" AutomationProperties.Name="{l:Tr PageSplit_Position}" />
+          <TextBlock Grid.Column="1" Text="{Binding SplitPercentText}" VerticalAlignment="Center" />
+        </Grid>
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+          <Button Classes="ws ghost" Content="{l:Tr RecognizeText_Close}" Command="{Binding ClosePageSplitCommand}" />
+          <Button Grid.Column="1" Classes="ws" Content="{l:Tr PageSplit_Apply}" Command="{Binding ApplyPageSplitCommand}" />
+        </Grid>
+      </StackPanel>
+    </Border>
+    <Border Classes="pop" Width="500" Padding="24" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsBarcodeOpen}">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h" Text="{l:Tr Barcode_Title}" FontSize="20" />
+        <TextBlock Text="{Binding BarcodeStatus}" TextWrapping="Wrap" />
+        <TextBox Text="{Binding BarcodeBody, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True"
+                 TextWrapping="Wrap" Height="220" AutomationProperties.Name="{l:Tr Barcode_Title}" />
+        <TextBlock Text="{l:Tr Barcode_Safety}" TextWrapping="Wrap" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+          <Button Classes="ws ghost" Content="{l:Tr RecognizeText_Copy}" Click="OnCopyBarcodeClick" />
+          <Button Grid.Column="1" Classes="ws" Content="{l:Tr RecognizeText_Close}" Command="{Binding CloseBarcodeCommand}" />
+        </Grid>
+      </StackPanel>
+    </Border>
+    <Border Classes="pop" Width="460" Padding="24" CornerRadius="24"
+            HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsOcrLanguagesOpen}">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h" Text="{l:Tr Ocr_Pack_Title}" FontSize="20" />
+        <TextBlock Text="{l:Tr Ocr_Pack_Hint}" TextWrapping="Wrap" />
+        <ComboBox ItemsSource="{Binding AdditionalOcrLanguages}" SelectedItem="{Binding SelectedAdditionalOcrLanguage}"
+                  AutomationProperties.Name="{l:Tr Ocr_Pack_Title}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:OptionItem"><TextBlock Text="{Binding Display}" /></DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+        <TextBlock Text="{Binding OcrLanguageStatus}" TextWrapping="Wrap" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+          <Button Classes="ws ghost" Content="{l:Tr RecognizeText_Close}" Command="{Binding CloseOcrLanguagesCommand}" />
+          <Button Grid.Column="1" Classes="ws" Content="{Binding OcrLanguageActionText}" Command="{Binding InstallOrSelectOcrLanguageCommand}" />
+        </Grid>
+      </StackPanel>
+    </Border>
+  </Panel>
+</UserControl>

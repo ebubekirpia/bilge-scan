@@ -1,0 +1,99 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Avalonia masaüstü uygulaması (görünümler, ViewModel'ler, tema ve dil kaynakları). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>BilgeScan.App</RootNamespace>
+    <AssemblyName>BilgeScan</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\BilgeScan.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+
+    <!--
+      LGPL uyumluluğu: NAPS2.Sdk DLL'leri kullanıcı tarafından değiştirilebilir kalmalıdır.
+      Lisans incelemesi tamamlanana kadar tek dosya, trimming ve AOT kapalıdır (bkz. 07_LICENSE_COMPLIANCE.md).
+      LGPL: NAPS2.Sdk DLLs must stay replaceable. Single-file, trimming and AOT stay off until reviewed.
+    -->
+    <PublishSingleFile>false</PublishSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishAot>false</PublishAot>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <!--
+    P007B-R2: açılış süresi ölçümü JIT derlemesinin baskın olduğunu gösterdi (Avalonia başlatma, XAML, ana pencere).
+    Yayın sırasında ReadyToRun (önceden derlenmiş kod) yalnızca derleme zamanında kullanılır: çalışma zamanı bağımlılığı eklemez,
+    IL ve kaynak kod aynı kalır. LGPL: NAPS2.* ve NTwain DLL'leri ReadyToRun DIŞINDADIR (değiştirilmemiş IL olarak kalır, değiştirilebilir).
+    Publish-time ReadyToRun (build-only; no runtime dependency). NAPS2.* and NTwain stay unmodified IL.
+  -->
+  <PropertyGroup>
+    <PublishReadyToRun>true</PublishReadyToRun>
+  </PropertyGroup>
+  <ItemGroup>
+    <PublishReadyToRunExclude Include="NAPS2.Escl.dll;NAPS2.Images.dll;NAPS2.Images.Gdi.dll;NAPS2.Internals.dll;NAPS2.Pdfium.Binaries.dll;NAPS2.Sdk.dll;NAPS2.Sdk.Worker.Win32.dll;NAPS2.Tesseract.Binaries.dll;NAPS2.Wia.dll;NTwain.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BilgeScan.Core\BilgeScan.Core.csproj" />
+    <ProjectReference Include="..\BilgeScan.Infrastructure\BilgeScan.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <!-- TWAIN için 32-bit NAPS2.Worker.exe çıktıya kopyalanır / copies the 32-bit TWAIN worker -->
+    <PackageReference Include="NAPS2.Sdk.Worker.Win32" />
+    <!-- P008A: kurulum ve otomatik güncelleme (MIT) / installer and auto-update -->
+    <PackageReference Include="Velopack" />
+  </ItemGroup>
+
+  <!--
+    P008A güncelleme TEST derlemesi: yalnızca -p:BilgeScanUpdateTestPublicKey=<base64 SPKI> verildiğinde. Test anahtarına güvenir,
+    yalnızca geri döngü (127.0.0.1) HTTP sunucusuna izin verir, test komut satırı kancalarını ve veri klasörü yönlendirmesini açar.
+    Üretim derlemesinde bu özellik YOKTUR: test anahtarı, düz HTTP ve test kancaları üretim ikilisine girmez.
+    Update TEST build only when the property is given; production binaries never contain the test key, HTTP or test hooks.
+  -->
+  <PropertyGroup Condition="'$(BilgeScanUpdateTestPublicKey)' != ''">
+    <DefineConstants>$(DefineConstants);BILGESCAN_UPDATE_TEST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BilgeScanUpdateTestPublicKey)' != ''">
+    <AssemblyMetadata Include="BilgeScanUpdateTestPublicKey" Value="$(BilgeScanUpdateTestPublicKey)" />
+    <AssemblyMetadata Include="BilgeScanUpdateTestPackId" Value="$(BilgeScanUpdateTestPackId)" Condition="'$(BilgeScanUpdateTestPackId)' != ''" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <!-- Lisans metinleri dağıtıma dahil edilir / license texts ship with the app -->
+  <ItemGroup>
+    <Content Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\licenses\**\*" LinkBase="licenses" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!--
+    P008A (OI-09): kendi içinde (self-contained) yayında .NET çalışma zamanının lisansı ve üçüncü taraf bildirimleri, kullanılan
+    çalışma zamanı paketinin kendisinden licenses\ altına kopyalanır (sürümle her zaman eşleşir).
+    Self-contained publish: copy the .NET runtime pack's LICENSE and THIRD-PARTY-NOTICES next to the other licenses.
+  -->
+  <Target Name="BilgeScanRuntimeNotices" AfterTargets="Publish" Condition="'$(SelfContained)' == 'true'">
+    <ItemGroup>
+      <_BsRuntimePack Include="@(ResolvedRuntimePack)" Condition="'%(ResolvedRuntimePack.FrameworkName)' == 'Microsoft.NETCore.App'" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_BsRuntimeDir>@(_BsRuntimePack->'%(PackageDirectory)')</_BsRuntimeDir>
+    </PropertyGroup>
+    <Error Condition="'$(_BsRuntimeDir)' == '' Or !Exists('$(_BsRuntimeDir)/THIRD-PARTY-NOTICES.TXT')"
+           Text=".NET çalışma zamanı bildirimleri bulunamadı (OI-09): $(_BsRuntimeDir)" />
+    <Copy SourceFiles="$(_BsRuntimeDir)/LICENSE.TXT" DestinationFiles="$(PublishDir)licenses/dotnet-runtime-LICENSE.txt" />
+    <Copy SourceFiles="$(_BsRuntimeDir)/THIRD-PARTY-NOTICES.TXT" DestinationFiles="$(PublishDir)licenses/dotnet-runtime-THIRD-PARTY-NOTICES.txt" />
+    <Message Importance="high" Text="BilgeScan: .NET çalışma zamanı bildirimleri eklendi ($(_BsRuntimeDir))" />
+  </Target>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BilgeScan.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,46 @@
+<Project>
+  <!--
+    Merkezi paket sürüm yönetimi. Sürümler 2026-12-07 tarihinde nuget.org üzerinden
+    doğrulanmış en güncel kararlı sürümlerdir. Preview paket kullanılmaz.
+    Central package management. All versions are the latest stable releases verified
+    on nuget.org on 2026-12-07. No preview packages.
+  -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <AvaloniaVersion>12.2.1</AvaloniaVersion>
+    <Naps2SdkVersion>1.6.1</Naps2SdkVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- UI -->
+    <PackageVersion Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+
+    <!-- Tarama altyapısı / Scanning (LGPL-2.1-or-later) -->
+    <PackageVersion Include="NAPS2.Sdk" Version="$(Naps2SdkVersion)" />
+    <!-- Windows görüntü bağlamı (System.Drawing/GDI+; D-044) ve TWAIN için 32-bit worker (LGPL-2.1-or-later) -->
+    <PackageVersion Include="NAPS2.Images.Gdi" Version="$(Naps2SdkVersion)" />
+    <PackageVersion Include="NAPS2.Sdk.Worker.Win32" Version="$(Naps2SdkVersion)" />
+    <!-- PDF içe aktarma için pdfium (Apache-2.0; pdfium BSD-3-Clause). P004 / D-057 -->
+    <PackageVersion Include="NAPS2.Pdfium.Binaries" Version="1.3.0" />
+    <PackageVersion Include="NAPS2.Tesseract.Binaries" Version="1.5.0" />
+    <PackageVersion Include="ZXing.Net" Version="0.16.11" />
+
+    <!-- Kurulum ve otomatik güncelleme (MIT). P008A / D-114: Velopack; güncelleme manifesti ayrıca PİA anahtarıyla imzalanır. -->
+    <PackageVersion Include="Velopack" Version="1.2.161" />
+
+    <!-- Test -->
+    <!-- xunit.v3 3.2.2: Avalonia.Headless.XUnit 12.2.1 xunit.v3.extensibility.core 3.2.2'ye bağlıdır. -->
+    <PackageVersion Include="xunit.v3" Version="3.2.2" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="Avalonia.Headless.XUnit" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
+    <!-- Yalnızca dışa/içe aktarma testleri (Linux'ta görüntü bağlamı); uygulamayla dağıtılmaz / test-only -->
+    <PackageVersion Include="NAPS2.Images.Skia" Version="$(Naps2SdkVersion)" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="4.156.0" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,520 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BilgeScan.App.ViewModels"
+             xmlns:c="using:BilgeScan.App.Controls"
+             xmlns:l="using:BilgeScan.App.Localization"
+             x:Class="BilgeScan.App.Views.SettingsDialogView"
+             Foreground="{DynamicResource Bs.TextPrimary}"
+             x:DataType="vm:MainWindowViewModel">
+  <!--
+    P010B: Stüdyo Çalışma Alanı'ndaki (P010A) sıcak kağıt/mürekkep/amber DNA'sı yalnızca açık temada burada tekrarlanır;
+    koyu tema anahtarları tanımlanmaz, D-041'e uygun biçimde global Tokens.axaml değerlerine düşer. Bu sözlük yalnızca
+    SettingsDialogView kapsamındadır. P010B: the warm paper/ink/amber DNA is repeated here for the Light theme only;
+    no Dark entries, so dark falls through to global Tokens.axaml, matching D-041. Scoped to SettingsDialogView only.
+  -->
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Bs.CardBackground" Color="#FFFDF8" />
+          <SolidColorBrush x:Key="Bs.PanelBackground" Color="#F5F2EC" />
+          <SolidColorBrush x:Key="Bs.Border" Color="#332A1F12" />
+          <SolidColorBrush x:Key="Bs.TextPrimary" Color="#2E2420" />
+          <SolidColorBrush x:Key="Bs.TextSecondary" Color="#6E5B4C" />
+          <SolidColorBrush x:Key="Bs.TextTertiary" Color="#8C7A68" />
+          <SolidColorBrush x:Key="Bs.AccentText" Color="#9C5F22" />
+          <SolidColorBrush x:Key="Bs.AccentSubtle" Color="#EDE0CD" />
+          <SolidColorBrush x:Key="Bs.Hover" Color="#142A1F12" />
+          <SolidColorBrush x:Key="Bs.Pressed" Color="#1F2A1F12" />
+          <SolidColorBrush x:Key="Bs.InfoBackground" Color="#1F9C5F22" />
+          <SolidColorBrush x:Key="Bs.InfoBorder" Color="#4D9C5F22" />
+          <SolidColorBrush x:Key="Bs.W.InkButton" Color="#2E2420" />
+          <SolidColorBrush x:Key="Bs.W.InkButtonText" Color="#FFFDF8" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="TextBlock.panelTitle">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource Bs.TextPrimary}" />
+    </Style>
+    <Style Selector="TextBlock.fieldLabel">
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="TextBlock.hint">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="{DynamicResource Bs.TextSecondary}" />
+      <Setter Property="LineHeight" Value="17" />
+    </Style>
+    <Style Selector="Border.section">
+      <Setter Property="Padding" Value="0,12,0,0" />
+      <Setter Property="Margin" Value="0,4,0,0" />
+    </Style>
+    <Style Selector="Button:not(.icon)">
+      <Setter Property="MinHeight" Value="34" />
+      <Setter Property="Padding" Value="12,6" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="Background" Value="{DynamicResource Bs.CardBackground}" />
+      <Setter Property="Foreground" Value="{DynamicResource Bs.TextPrimary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Bs.Border}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+    </Style>
+    <Style Selector="Button:not(.icon):pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Bs.Hover}" />
+      <Setter Property="Foreground" Value="{DynamicResource Bs.TextPrimary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Bs.AccentText}" />
+    </Style>
+    <Style Selector="Button.settingsPrimary">
+      <Setter Property="Background" Value="{DynamicResource Bs.W.InkButton}" />
+      <Setter Property="Foreground" Value="{DynamicResource Bs.W.InkButtonText}" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.settingsPrimary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Bs.W.InkButton}" />
+      <Setter Property="Foreground" Value="{DynamicResource Bs.W.InkButtonText}" />
+      <Setter Property="Opacity" Value="0.88" />
+    </Style>
+    <Style Selector="Button:not(.icon):disabled">
+      <Setter Property="Opacity" Value="0.55" />
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="MinHeight" Value="36" />
+      <Setter Property="Padding" Value="10,7" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="Background" Value="{DynamicResource Bs.CardBackground}" />
+      <Setter Property="Foreground" Value="{DynamicResource Bs.TextPrimary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Bs.Border}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="TextBox:focus">
+      <Setter Property="BorderBrush" Value="{DynamicResource Bs.AccentText}" />
+    </Style>
+    <Style Selector="CheckBox">
+      <Setter Property="MinHeight" Value="30" />
+      <Setter Property="Foreground" Value="{DynamicResource Bs.TextPrimary}" />
+    </Style>
+    <Style Selector="ListBox.segmented">
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="3" />
+    </Style>
+    <Style Selector="ListBox.segmented ListBoxItem">
+      <Setter Property="MinHeight" Value="32" />
+      <Setter Property="Padding" Value="6,5" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="ListBox.categoryNav">
+      <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="ListBox.categoryNav ListBoxItem">
+      <Setter Property="Padding" Value="10,9" />
+      <Setter Property="Margin" Value="0,0,0,4" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="MinHeight" Value="36" />
+    </Style>
+    <Style Selector="ListBox.categoryNav ListBoxItem Border.categoryMark">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.categoryNav ListBoxItem:selected Border.categoryMark">
+      <Setter Property="Background" Value="{DynamicResource Bs.AccentText}" />
+    </Style>
+  </UserControl.Styles>
+  <Border x:Name="SettingsRoot" Classes="dialog" MaxWidth="900" MaxHeight="620" Margin="16" Padding="20,16" CornerRadius="18"
+          HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+    <DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+        <Button DockPanel.Dock="Right" Classes="icon" Command="{Binding CloseDialogCommand}"
+                ToolTip.Tip="{l:Tr Dialog_Close}" AutomationProperties.Name="{l:Tr Dialog_Close}">
+          <c:StrokeIcon Data="{StaticResource Icon.Close}" />
+        </Button>
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <c:StrokeIcon Data="{StaticResource Icon.Settings}" Width="21" Height="21" Foreground="{DynamicResource Bs.AccentText}" VerticalAlignment="Center" />
+          <TextBlock Classes="heading" Text="{l:Tr Settings_Title}" FontFamily="{StaticResource Bs.DisplayFont}"
+                     FontSize="22" Foreground="{DynamicResource Bs.TextPrimary}" VerticalAlignment="Center" />
+        </StackPanel>
+      </DockPanel>
+
+      <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Bs.Border}" BorderThickness="0,1,0,0" Padding="0,10,0,0" Margin="0,10,0,0">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <TextBlock Text="{l:Tr App_Title}" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource Bs.TextSecondary}" />
+            <TextBlock Text="{Binding Info.Version}" FontSize="12" Foreground="{DynamicResource Bs.TextSecondary}" />
+          </StackPanel>
+          <Button x:Name="SettingsFooterClose" Grid.Column="1" Classes="settingsPrimary" Content="{l:Tr Dialog_Close}"
+                  MinWidth="100" HorizontalContentAlignment="Center" Command="{Binding CloseDialogCommand}" />
+        </Grid>
+      </Border>
+      <Grid ColumnDefinitions="178,Auto,*" RowDefinitions="*">
+        <!-- Kategori gezinmesi: uzun dikey listenin yerine / category navigation instead of the long vertical list -->
+        <Border Grid.Column="0" Background="{DynamicResource Bs.PanelBackground}" CornerRadius="12" Padding="6">
+        <ListBox x:Name="SettingsCategoryNav" Classes="categoryNav"
+                 ItemsSource="{Binding SettingsCategoryOptions}" SelectedItem="{Binding SelectedSettingsCategoryOption}"
+                 VerticalAlignment="Stretch" AutomationProperties.Name="{l:Tr Settings_Category_Nav}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:OptionItem">
+              <Grid ColumnDefinitions="3,*" ColumnSpacing="8">
+                <Border Classes="categoryMark" Width="3" CornerRadius="1.5" VerticalAlignment="Stretch" />
+                <TextBlock Grid.Column="1" Text="{Binding Display}" TextWrapping="Wrap" VerticalAlignment="Center" />
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        </Border>
+
+        <Border Grid.Column="1" Width="1" Margin="12,0" Background="{DynamicResource Bs.Border}" />
+
+        <!-- Kategori içeriği: yalnızca burası kaydırılır (dış Border.MaxHeight ile sınırlanır) / only this
+             content area scrolls (bounded by the outer Border's MaxHeight) -->
+        <ScrollViewer x:Name="SettingsCategoryContent" Grid.Column="2"
+                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="0,0,10,0">
+
+      <!-- Genel: açılış, kişiselleştirme, depolama / general: startup, personalization, storage -->
+      <StackPanel x:Name="GeneralCategoryPanel" Spacing="14" IsVisible="{Binding IsGeneralCategorySelected}">
+      <StackPanel Spacing="6">
+          <TextBlock Classes="panelTitle" Text="{l:Tr Settings_Startup}" Margin="0,0,0,4" />
+          <ListBox x:Name="StartupSelector" Classes="segmented" ItemsSource="{Binding StartupOptions}"
+                   SelectedItem="{Binding SelectedStartupOption}" AutomationProperties.Name="{l:Tr Settings_Startup}">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:OptionItem">
+                <TextBlock Text="{Binding Display}" />
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <TextBlock Classes="hint" Text="{l:Tr Settings_StartupHint}" Margin="0" />
+        </StackPanel>
+
+      <!-- Kişiselleştirme: hitap adı / personalization: display name -->
+      <Border Classes="section">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="panelTitle" Text="{l:Tr Settings_Personal}" Margin="0,0,0,4" />
+          <TextBlock Classes="fieldLabel" Text="{l:Tr Settings_DisplayName}" />
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <TextBox x:Name="DisplayNameBox" Text="{Binding EditableDisplayName}" MaxLength="40"
+                     PlaceholderText="{l:Tr Onboarding_NamePlaceholder}"
+                     AutomationProperties.Name="{l:Tr Settings_DisplayName}" />
+            <Button x:Name="SaveDisplayNameButton" Classes="settingsPrimary" Grid.Column="1" Content="{l:Tr Settings_DisplayName_Save}"
+                    Command="{Binding SaveDisplayNameCommand}" />
+            <Button x:Name="RemoveDisplayNameButton" Grid.Column="2" Content="{l:Tr Settings_DisplayName_Remove}"
+                    Command="{Binding RemoveDisplayNameCommand}" />
+          </Grid>
+          <TextBlock Classes="hint" Text="{l:Tr Settings_DisplayName_Hint}" Margin="0" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="section" IsVisible="{Binding CanConfigureWindowsOpenWith}">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="panelTitle" Text="{l:Tr OpenWith_Title}" />
+          <TextBlock Classes="hint" Text="{l:Tr OpenWith_Hint}" TextWrapping="Wrap" />
+          <WrapPanel>
+            <Button Content="{l:Tr OpenWith_Register}" Command="{Binding ConfigureWindowsOpenWithCommand}" CommandParameter="register" Margin="0,0,6,4" />
+            <Button Content="{l:Tr OpenWith_Remove}" Command="{Binding ConfigureWindowsOpenWithCommand}" CommandParameter="remove" Margin="0,0,6,4" />
+          </WrapPanel>
+          <TextBlock Text="{Binding WindowsOpenWithStatus}" TextWrapping="Wrap" />
+          <Separator />
+          <TextBlock Classes="panelTitle" Text="{l:Tr Quick_Title}" />
+          <TextBlock Classes="hint" Text="{l:Tr Quick_RegistrationHint}" TextWrapping="Wrap" />
+          <WrapPanel>
+            <Button Content="{l:Tr Quick_Register}" Command="{Binding ConfigureWindowsQuickCommand}" CommandParameter="register" Margin="0,0,6,4" />
+            <Button Content="{l:Tr OpenWith_Remove}" Command="{Binding ConfigureWindowsQuickCommand}" CommandParameter="remove" Margin="0,0,6,4" />
+          </WrapPanel>
+          <TextBlock Text="{Binding QuickRegistrationStatus}" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+      <Border Classes="section">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="panelTitle" Text="{l:Tr Backup_Title}" />
+          <TextBlock Classes="hint" Text="{l:Tr Backup_Hint}" TextWrapping="Wrap" />
+          <WrapPanel>
+            <Button Content="{l:Tr Backup_Export}" Command="{Binding ExportSettingsBackupCommand}" Margin="0,0,6,4" />
+            <Button Content="{l:Tr Backup_Import}" Command="{Binding OpenSettingsBackupCommand}" Margin="0,0,6,4" />
+          </WrapPanel>
+          <TextBlock Text="{Binding SettingsBackupMessage}" TextWrapping="Wrap" />
+          <WrapPanel IsVisible="{Binding IsBackupRestorePending}">
+            <Button Content="{l:Tr Backup_Restore}" Command="{Binding RestoreSettingsBackupCommand}" Margin="0,0,6,4" />
+            <Button Content="{l:Tr Backup_Cancel}" Command="{Binding CancelSettingsBackupRestoreCommand}" Margin="0,0,6,4" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+      <!-- Depolama / storage -->
+      <Border Classes="section">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="panelTitle" Text="{l:Tr Settings_Storage}" Margin="0,0,0,4" />
+          <TextBlock Classes="hint" Text="{l:Tr Settings_DataFolder}" Margin="0" />
+          <SelectableTextBlock Text="{Binding Info.SettingsFilePath}" FontSize="12" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+      </StackPanel>
+
+      <!-- Görünüm / appearance -->
+      <StackPanel x:Name="AppearanceCategoryPanel" Spacing="6" IsVisible="{Binding IsAppearanceCategorySelected}">
+      <TextBlock Classes="panelTitle" Text="{l:Tr Settings_Appearance}" Margin="0,0,0,4" />
+      <TextBlock Classes="fieldLabel" Text="{l:Tr Settings_Theme}" />
+      <ListBox x:Name="ThemeSelector" Classes="segmented" ItemsSource="{Binding ThemeOptions}"
+               SelectedItem="{Binding SelectedThemeOption}" Margin="0,0,0,14"
+               AutomationProperties.Name="{l:Tr Settings_Theme}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:OptionItem">
+            <TextBlock Text="{Binding Display}" />
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <TextBlock Classes="fieldLabel" Text="{l:Tr Settings_Language}" />
+      <ComboBox x:Name="LanguageSelector" HorizontalAlignment="Stretch" ItemsSource="{Binding LanguageOptions}"
+                SelectedItem="{Binding SelectedLanguageOption}"
+                AutomationProperties.Name="{l:Tr Settings_Language}">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:OptionItem">
+            <TextBlock Text="{Binding Display}" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      </StackPanel>
+
+      <!-- Klavye kısayolları (OI-17) / keyboard shortcuts -->
+      <StackPanel x:Name="ShortcutsCategoryPanel" Spacing="6" IsVisible="{Binding IsShortcutsCategorySelected}">
+          <TextBlock Classes="panelTitle" Text="{l:Tr Settings_Shortcuts}" Margin="0,0,0,4" />
+          <ItemsControl x:Name="ShortcutList" ItemsSource="{Binding ShortcutRows}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ShortcutRowViewModel">
+                <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="6" Margin="0,2">
+                  <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <Border Grid.Column="1" Classes="kbd" MinWidth="64">
+                    <TextBlock Text="{Binding Text}" HorizontalAlignment="Center" FontWeight="SemiBold" />
+                  </Border>
+                  <Button Grid.Column="2" Content="{l:Tr Shortcut_Change}"
+                          Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).BeginShortcutCaptureCommand}"
+                          CommandParameter="{Binding}" />
+                  <Button Grid.Column="3" Content="{l:Tr Shortcut_Reset}" IsEnabled="{Binding IsCustom}"
+                          Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).ResetShortcutCommand}"
+                          CommandParameter="{Binding}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock x:Name="ShortcutMessageText" Text="{Binding ShortcutMessage}" IsVisible="{Binding ShortcutMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                     TextWrapping="Wrap" FontWeight="Medium" />
+          <Button Content="{l:Tr Shortcut_ResetAll}" Command="{Binding ResetAllShortcutsCommand}" HorizontalAlignment="Left" />
+          <TextBlock Classes="hint" Text="{l:Tr Settings_ShortcutsHint}" Margin="0" TextWrapping="Wrap" LineHeight="17" />
+      </StackPanel>
+
+      <!-- Tarama profilleri (P007B): tarayıcı bağlı olmadan da yönetilir / scan profiles -->
+      <StackPanel x:Name="ScanProfilesCategoryPanel" Spacing="6" IsVisible="{Binding IsScanProfilesCategorySelected}">
+          <TextBlock Classes="panelTitle" Text="{l:Tr Settings_Profiles}" Margin="0,0,0,4" />
+          <TextBlock Classes="hint" Text="{l:Tr Settings_ProfilesEmpty}" Margin="0" TextWrapping="Wrap"
+                     IsVisible="{Binding !HasProfileRows}" />
+          <ItemsControl x:Name="ProfileList" ItemsSource="{Binding ProfileRows}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ProfileRowViewModel">
+                <StackPanel Spacing="4" Margin="0,4">
+                  <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6">
+                    <ToggleButton Content="★" IsChecked="{Binding IsFavorite, Mode=OneWay}" MinWidth="32"
+                                  ToolTip.Tip="{l:Tr Profile_Favorite}" AutomationProperties.Name="{l:Tr Profile_Favorite}"
+                                  Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).ToggleProfileFavoriteCommand}"
+                                  CommandParameter="{Binding}" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                        <TextBox Text="{Binding EditableName}" MaxLength="40" PlaceholderText="{l:Tr Profile_Name}"
+                                 AutomationProperties.Name="{l:Tr Profile_Name}" FontWeight="SemiBold" />
+                        <Button Grid.Column="1" Content="{l:Tr Profile_Autosave_TemplateApply}" IsVisible="{Binding IsNameDirty}"
+                                Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).ApplySettingsProfileNameCommand}"
+                                CommandParameter="{Binding}" />
+                      </Grid>
+                      <TextBlock Classes="hint" Text="{Binding NameError}" TextWrapping="Wrap"
+                                 IsVisible="{Binding NameError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                      <TextBlock Classes="hint" Text="{Binding DeviceText}" Margin="0" TextTrimming="CharacterEllipsis"
+                                 IsVisible="{Binding DeviceText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    </StackPanel>
+                    <Border Grid.Column="2" Classes="kbd" MinWidth="64" IsVisible="{Binding HasShortcut}">
+                      <TextBlock Text="{Binding ShortcutText}" HorizontalAlignment="Center" FontWeight="SemiBold" />
+                    </Border>
+                  </Grid>
+                  <WrapPanel Orientation="Horizontal">
+                    <Button Content="{l:Tr Shortcut_Change}" Margin="0,0,6,4"
+                            Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).BeginProfileShortcutCaptureCommand}"
+                            CommandParameter="{Binding}" />
+                    <Button Content="{l:Tr Shortcut_Reset}" IsEnabled="{Binding HasShortcut}" Margin="0,0,6,4"
+                            Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).ClearProfileShortcutCommand}"
+                            CommandParameter="{Binding}" />
+                    <Button Content="{l:Tr Profile_Duplicate}" Margin="0,0,6,4"
+                            Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).DuplicateProfileCommand}"
+                            CommandParameter="{Binding}" />
+                    <Button Content="{l:Tr Profile_Delete}" Margin="0,0,6,4" IsVisible="{Binding !IsDeleteArmed}"
+                            Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).ArmProfileDeleteCommand}"
+                            CommandParameter="{Binding}" />
+                    <Button Content="{l:Tr Profile_DeleteConfirm}" Margin="0,0,6,4" IsVisible="{Binding IsDeleteArmed}"
+                            Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).ConfirmProfileDeleteCommand}"
+                            CommandParameter="{Binding}" />
+                    <Button Content="{l:Tr Profile_DeleteNo}" Margin="0,0,6,4" IsVisible="{Binding IsDeleteArmed}"
+                            Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).CancelProfileDeleteCommand}"
+                            CommandParameter="{Binding}" />
+                  </WrapPanel>
+                  <!-- P018A: bu profille taranan YENİ sayfalar için isteğe bağlı otomatik işleme; varsayılan kapalı -->
+                  <WrapPanel Orientation="Horizontal">
+                    <CheckBox Content="{l:Tr Enhance_Deskew}" IsChecked="{Binding AutoDeskew, Mode=OneWay}" Margin="0,0,10,2"
+                              Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).ToggleProfileAutoDeskewCommand}"
+                              CommandParameter="{Binding}" />
+                    <CheckBox Content="{l:Tr Enhance_AutoCrop}" IsChecked="{Binding AutoCrop, Mode=OneWay}" Margin="0,0,10,2"
+                              Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).ToggleProfileAutoCropCommand}"
+                              CommandParameter="{Binding}" />
+                    <CheckBox Content="{l:Tr Profile_AutoBlankDetect}" IsChecked="{Binding AutoBlankDetect, Mode=OneWay}" Margin="0,0,10,2"
+                              Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).ToggleProfileAutoBlankDetectCommand}"
+                              CommandParameter="{Binding}" />
+                  </WrapPanel>
+                  <TextBlock Classes="hint" Text="{l:Tr Profile_AutoHint}" Margin="0" TextWrapping="Wrap" />
+                  <WrapPanel Orientation="Horizontal">
+                    <CheckBox Content="{l:Tr Profile_Autosave_Enable}" IsChecked="{Binding IsAutosaveOn, Mode=OneWay}"
+                              ToolTip.Tip="{l:Tr Profile_Autosave_NeedsFolder}" Margin="0,0,10,4"
+                              Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).ToggleProfileAutosaveCommand}"
+                              CommandParameter="{Binding}" />
+                    <Button Content="{Binding AutosaveFolderText}" MaxWidth="220" Margin="0,0,6,4"
+                            ToolTip.Tip="{l:Tr Profile_Autosave_PickFolder}"
+                            Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).ChangeProfileAutosaveFolderCommand}"
+                            CommandParameter="{Binding}" />
+                    <Button Content="{Binding AutosaveFormatText}" Margin="0,0,6,4" IsVisible="{Binding IsAutosaveOn}"
+                            ToolTip.Tip="{l:Tr Profile_Autosave_FormatTip}"
+                            Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).CycleProfileAutosaveFormatCommand}"
+                            CommandParameter="{Binding}" />
+                  </WrapPanel>
+                  <StackPanel Spacing="2" IsVisible="{Binding IsAutosaveOn}">
+                    <TextBlock Classes="hint" Text="{l:Tr Profile_Autosave_TemplateLabel}" Margin="0" />
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                      <TextBox Text="{Binding AutosaveTemplateText}" MaxLength="120"
+                               ToolTip.Tip="{l:Tr Profile_Autosave_TemplateTip}"
+                               AutomationProperties.Name="{l:Tr Profile_Autosave_TemplateLabel}"
+                               AutomationProperties.HelpText="{l:Tr Profile_Autosave_TemplateTip}" />
+                      <Button Grid.Column="1" Content="{l:Tr Profile_Autosave_TemplateApply}" IsVisible="{Binding IsAutosaveTemplateDirty}"
+                              ToolTip.Tip="{l:Tr Profile_Autosave_TemplateTip}"
+                              Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).ApplyProfileAutosaveTemplateCommand}"
+                              CommandParameter="{Binding}" />
+                      <Button Grid.Column="2" Content="{l:Tr Profile_Autosave_TemplateCancel}" IsVisible="{Binding IsAutosaveTemplateDirty}"
+                              Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).CancelProfileAutosaveTemplateCommand}"
+                              CommandParameter="{Binding}" />
+                    </Grid>
+                    <TextBlock Classes="hint" Text="{Binding AutosaveTemplatePreviewText}" Margin="0"
+                               TextTrimming="CharacterEllipsis" />
+                  </StackPanel>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock x:Name="ProfileShortcutMessageText" Text="{Binding ShortcutMessage}"
+                     IsVisible="{Binding ShortcutMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                     TextWrapping="Wrap" FontWeight="Medium" />
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+            <TextBox x:Name="NewSettingsProfileNameBox" Text="{Binding NewSettingsProfileName}" MaxLength="40"
+                     PlaceholderText="{l:Tr Profile_Name}" AutomationProperties.Name="{l:Tr Profile_Name}" />
+            <Button Grid.Column="1" x:Name="AddProfileButton" Content="{l:Tr Settings_Profiles_Add}" Command="{Binding QuickAddProfileCommand}" />
+          </Grid>
+          <TextBlock Text="{Binding NewSettingsProfileError}" TextWrapping="Wrap"
+                     IsVisible="{Binding NewSettingsProfileError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          <TextBlock Classes="hint" Text="{l:Tr Settings_ProfilesHint}" Margin="0" TextWrapping="Wrap" LineHeight="17" />
+          <TextBlock Classes="hint" Text="{l:Tr Settings_ProfilesAutosaveHint}" Margin="0" TextWrapping="Wrap" LineHeight="17" />
+      </StackPanel>
+
+      <!-- Güvenlik / Güncelleme: güncellemeler + gizlilik / security / update: updates + privacy -->
+      <StackPanel x:Name="SecurityUpdateCategoryPanel" Spacing="14" IsVisible="{Binding IsSecurityUpdateCategorySelected}">
+      <StackPanel Spacing="6">
+          <TextBlock Classes="panelTitle" Text="{l:Tr Settings_Updates}" Margin="0,0,0,4" />
+          <TextBlock x:Name="UpdateStatusText" Text="{Binding UpdateStatusText}" TextWrapping="Wrap" FontWeight="Medium" />
+          <CheckBox x:Name="AutoUpdateBox" Content="{l:Tr Settings_AutoUpdate}" IsChecked="{Binding AutoCheckForUpdates}"
+                    IsEnabled="{Binding IsUpdateSupported}" />
+          <CheckBox x:Name="BetaChannelBox" Content="{l:Tr Settings_BetaChannel}" IsChecked="{Binding IsBetaChannel}"
+                    IsEnabled="{Binding CanChangeUpdateChannel}" />
+          <WrapPanel Orientation="Horizontal">
+            <Button x:Name="CheckUpdatesButton" Content="{l:Tr Settings_UpdateNow}" Command="{Binding CheckForUpdatesNowCommand}"
+                    Margin="0,0,8,4" />
+            <Button x:Name="DownloadUpdateButton" Classes="settingsPrimary" Content="{l:Tr Settings_DownloadUpdate}" Command="{Binding DownloadUpdateCommand}"
+                    IsVisible="{Binding IsUpdateAvailable}" Margin="0,0,8,4" />
+            <Button x:Name="DismissUpdateButton" Content="{l:Tr Settings_Later}" Command="{Binding DismissUpdateForSessionCommand}"
+                    IsVisible="{Binding IsUpdateAvailable}" Margin="0,0,8,4" />
+            <Button x:Name="CancelUpdateDownloadButton" Content="{l:Tr Settings_CancelDownload}" Command="{Binding CancelUpdateDownloadCommand}"
+                    IsVisible="{Binding IsUpdateDownloading}" Margin="0,0,8,4" />
+            <Button x:Name="RestartUpdateButton" Classes="settingsPrimary" Content="{l:Tr Settings_RestartUpdate}" Command="{Binding RestartToUpdateCommand}"
+                    IsVisible="{Binding IsUpdateReady}" Margin="0,0,8,4" />
+          </WrapPanel>
+          <ProgressBar Minimum="0" Maximum="100" Value="{Binding UpdateProgress}" IsVisible="{Binding IsUpdateDownloading}"
+                       Height="6" HorizontalAlignment="Stretch" />
+          <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding Offer.IsSecurityUpdate}">
+            <c:StrokeIcon Data="{StaticResource Icon.Lock}" Width="14" Height="14" Foreground="{DynamicResource Bs.Warning}" />
+            <TextBlock Text="{l:Tr Update_SecurityFlag}" FontWeight="Medium" VerticalAlignment="Center"
+                       Foreground="{DynamicResource Bs.Warning}" />
+          </StackPanel>
+          <StackPanel Spacing="6" IsVisible="{Binding IsFullFallbackBlocked}">
+            <TextBlock Classes="hint" Text="{l:Tr Update_FullFallbackBlockedHint}" TextWrapping="Wrap" LineHeight="17" />
+            <Button x:Name="DownloadFullPackageButton" Content="{l:Tr Settings_DownloadFullPackage}"
+                    Command="{Binding DownloadFullPackageCommand}" HorizontalAlignment="Left" />
+          </StackPanel>
+          <CheckBox x:Name="InstallOnExitBox" Content="{l:Tr Settings_InstallOnExit}" IsChecked="{Binding InstallOnExitForReadyVersion}"
+                    IsVisible="{Binding IsUpdateReady}" />
+          <TextBlock Classes="hint" Text="{l:Tr Settings_RestartBlocked}" Margin="0" TextWrapping="Wrap"
+                     IsVisible="{Binding ShowRestartBlockedHint}" />
+          <TextBlock Classes="hint" Text="{l:Tr Settings_UpdatesHint}" Margin="0" TextWrapping="Wrap" LineHeight="17" />
+        </StackPanel>
+
+      <!-- Gizlilik / privacy -->
+      <Border Classes="section">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="panelTitle" Text="{l:Tr Settings_Privacy}" Margin="0,0,0,4" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <c:StrokeIcon Data="{StaticResource Icon.Lock}" Width="15" Height="15"
+                          Foreground="{DynamicResource Bs.TextSecondary}" />
+            <TextBlock Text="{l:Tr Settings_UsageStats}" FontWeight="Medium" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBlock Classes="hint" Text="{l:Tr Settings_UsageStatsBody}" Margin="0" LineHeight="17" />
+        </StackPanel>
+      </Border>
+      </StackPanel>
+
+
+      <StackPanel x:Name="OcrCategoryPanel" Spacing="12" IsVisible="{Binding IsOcrCategorySelected}">
+        <TextBlock Classes="panelTitle" Text="{l:Tr Settings_Category_Ocr}" />
+        <TextBlock Classes="hint" Text="{l:Tr Ocr_Pack_Hint}" TextWrapping="Wrap" />
+        <StackPanel Spacing="4">
+          <TextBlock Classes="fieldLabel" Text="{l:Tr Settings_OcrCurrentLanguage}" />
+          <TextBlock Text="{Binding CurrentOcrLanguageText}" FontWeight="SemiBold" />
+        </StackPanel>
+        <Button x:Name="SettingsOcrLanguagesButton" Content="{l:Tr Ocr_Pack_Title}"
+                Command="{Binding OpenOcrLanguagesFromSettingsCommand}" HorizontalAlignment="Left" />
+      </StackPanel>
+
+      <StackPanel x:Name="AboutCategoryPanel" Spacing="12" IsVisible="{Binding IsAboutCategorySelected}">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Image Source="/Assets/BilgeScan-256.png" Width="48" Height="48" />
+          <StackPanel VerticalAlignment="Center" Spacing="2">
+            <TextBlock Classes="heading" Text="{l:Tr App_Title}" />
+            <SelectableTextBlock Text="{Binding Info.Version}" FontSize="12" />
+          </StackPanel>
+        </StackPanel>
+        <TextBlock Text="{l:Tr Settings_About_Intro}" TextWrapping="Wrap" />
+        <Button Content="{l:Tr Settings_About_Details}" Command="{Binding OpenAboutCommand}" HorizontalAlignment="Left" />
+        <Border Classes="section">
+          <StackPanel Spacing="8">
+            <Button Command="{Binding OpenPiaWebsiteCommand}" HorizontalAlignment="Left" Padding="6"
+                    ToolTip.Tip="{l:Tr Welcome_Footer_PiaTip}" AutomationProperties.Name="PİA Teknoloji">
+              <Viewbox Width="130" Stretch="Uniform">
+                <Panel Width="739.05" Height="261.49">
+                  <Path Fill="{DynamicResource Bs.TextPrimary}"
+                        Data="F0 M19.580 48.094A31.700 31.700 0 0 1 51.280 16.394L231.080 16.394A63.100 63.100 0 0 1 294.180 79.494A63.100 63.100 0 0 1 231.080 142.594L79.100 142.594A31.400 31.400 0 0 0 47.700 173.994L47.700 243.744A1.300 1.300 0 0 1 46.400 245.044L17.300 245.044A1.300 1.300 0 0 1 16.000 243.744L16.000 173.994A63.100 63.100 0 0 1 79.100 110.894L231.080 110.894A31.400 31.400 0 0 0 262.480 79.494A31.400 31.400 0 0 0 231.080 48.094L19.580 48.094Z M356.820 19.794A3.400 3.400 0 0 1 360.220 16.394L387.220 16.394A3.400 3.400 0 0 1 390.620 19.794L390.620 41.394A3.400 3.400 0 0 1 387.220 44.794L360.220 44.794A3.400 3.400 0 0 1 356.820 41.394ZM356.820 64.294A3.400 3.400 0 0 1 360.220 60.894L387.220 60.894A3.400 3.400 0 0 1 390.620 64.294L390.620 177.894A3.400 3.400 0 0 1 387.220 181.294L360.220 181.294A3.400 3.400 0 0 1 356.820 177.894Z M568.742 28.609A29.600 29.600 0 0 1 617.218 28.609L722.816 179.248A1.300 1.300 0 0 1 721.751 181.294L686.436 181.294A1.300 1.300 0 0 1 685.372 180.740L596.910 54.547A4.800 4.800 0 0 0 589.050 54.547L500.588 180.740A1.300 1.300 0 0 1 499.524 181.294L464.209 181.294A1.300 1.300 0 0 1 463.144 179.248Z M96.830 216.344A1.300 1.300 0 0 1 98.130 215.044L123.080 215.044A1.300 1.300 0 0 1 124.380 216.344L124.380 218.544A1.300 1.300 0 0 1 123.080 219.844L113.505 219.844L113.505 243.744A1.300 1.300 0 0 1 112.205 245.044L109.005 245.044A1.300 1.300 0 0 1 107.705 243.744L107.705 219.844L98.130 219.844A1.300 1.300 0 0 1 96.830 218.544Z M172.580 216.344A1.300 1.300 0 0 1 173.880 215.044L195.580 215.044A1.300 1.300 0 0 1 196.880 216.344L196.880 218.544A1.300 1.300 0 0 1 195.580 219.844L178.380 219.844L178.380 227.394L193.180 227.394A1.300 1.300 0 0 1 194.480 228.694L194.480 230.894A1.300 1.300 0 0 1 193.180 232.194L178.380 232.194L178.380 240.244L195.580 240.244A1.300 1.300 0 0 1 196.880 241.544L196.880 243.744A1.300 1.300 0 0 1 195.580 245.044L173.880 245.044A1.300 1.300 0 0 1 172.580 243.744Z M246.680 216.344A1.300 1.300 0 0 1 247.980 215.044L250.980 215.044A1.300 1.300 0 0 1 252.280 216.344L252.280 228.186A1.000 1.000 0 0 0 253.986 228.895L267.627 215.306A0.900 0.900 0 0 1 268.262 215.044L272.683 215.044A0.900 0.900 0 0 1 273.310 216.589L261.953 227.630A0.500 0.500 0 0 0 261.910 228.298L273.988 243.586A0.900 0.900 0 0 1 273.282 245.044L268.846 245.044A0.900 0.900 0 0 1 268.150 244.715L257.947 232.283A0.800 0.800 0 0 0 256.766 232.222L252.576 236.371A1.000 1.000 0 0 0 252.280 237.081L252.280 243.744A1.300 1.300 0 0 1 250.980 245.044L247.980 245.044A1.300 1.300 0 0 1 246.680 243.744Z M322.830 216.344A1.300 1.300 0 0 1 324.130 215.044L327.880 215.044A1.300 1.300 0 0 1 328.880 215.514L346.320 236.526L346.320 216.344A1.300 1.300 0 0 1 347.620 215.044L350.820 215.044A1.300 1.300 0 0 1 352.120 216.344L352.120 243.744A1.300 1.300 0 0 1 350.820 245.044L347.070 245.044A1.300 1.300 0 0 1 346.070 244.574L328.630 223.562L328.630 243.744A1.300 1.300 0 0 1 327.330 245.044L324.130 245.044A1.300 1.300 0 0 1 322.830 243.744Z M400.330 230.044A16.450 15.300 0 1 0 433.230 230.044A16.450 15.300 0 1 0 400.330 230.044ZM406.480 230.044A10.300 10.250 0 1 0 427.080 230.044A10.300 10.250 0 1 0 406.480 230.044Z M481.830 216.344A1.300 1.300 0 0 1 483.130 215.044L486.330 215.044A1.300 1.300 0 0 1 487.630 216.344L487.630 240.244L504.590 240.244A1.300 1.300 0 0 1 505.890 241.544L505.890 243.744A1.300 1.300 0 0 1 504.590 245.044L483.130 245.044A1.300 1.300 0 0 1 481.830 243.744Z M550.830 230.044A16.450 15.300 0 1 0 583.730 230.044A16.450 15.300 0 1 0 550.830 230.044ZM556.980 230.044A10.300 10.250 0 1 0 577.580 230.044A10.300 10.250 0 1 0 556.980 230.044Z M643.280 216.344A1.300 1.300 0 0 1 644.580 215.044L653.587 215.044A1.300 1.300 0 0 1 654.887 216.337L654.980 234.394A11.700 11.100 0 0 1 631.580 234.394L637.730 234.394A5.550 6.300 0 0 0 648.830 234.394L648.830 219.844L644.580 219.844A1.300 1.300 0 0 1 643.280 218.544Z M705.830 216.344A1.300 1.300 0 0 1 707.130 215.044L720.490 215.044A1.300 1.300 0 0 1 721.790 216.344L721.790 218.544A1.300 1.300 0 0 1 720.490 219.844L716.710 219.844L716.710 240.244L720.490 240.244A1.300 1.300 0 0 1 721.790 241.544L721.790 243.744A1.300 1.300 0 0 1 720.490 245.044L707.130 245.044A1.300 1.300 0 0 1 705.830 243.744L705.830 241.544A1.300 1.300 0 0 1 707.130 240.244L710.910 240.244L710.910 219.844L707.130 219.844A1.300 1.300 0 0 1 705.830 218.544ZM710.910 208.294A1.400 1.400 0 0 1 712.310 206.894L715.410 206.894A1.400 1.400 0 0 1 716.810 208.294L716.810 210.344A1.400 1.400 0 0 1 715.410 211.744L712.310 211.744A1.400 1.400 0 0 1 710.910 210.344Z M694.651 30.594A14.200 14.200 0 1 0 723.051 30.594A14.200 14.200 0 1 0 694.651 30.594ZM696.951 30.594A11.900 11.900 0 1 0 720.751 30.594A11.900 11.900 0 1 0 696.951 30.594ZM704.151 23.994L708.651 23.994A3.900 3.900 0 0 1 712.551 27.894A3.900 3.900 0 0 1 708.651 31.794L710.203 31.794L713.362 36.889A0.200 0.200 0 0 1 713.192 37.194L710.662 37.194A0.200 0.200 0 0 1 710.492 37.099L707.203 31.794L706.501 31.794L706.501 37.194L704.151 37.194ZM706.501 26.344L708.651 26.344A1.550 1.550 0 0 1 710.201 27.894A1.550 1.550 0 0 1 708.651 29.444L706.501 29.444Z" />
+                </Panel>
+              </Viewbox>
+            </Button>
+            <TextBlock Text="{l:Tr Settings_About_Pia}" TextWrapping="Wrap" />
+            <Button Content="piateknoloji.net" Command="{Binding OpenPiaWebsiteCommand}" HorizontalAlignment="Left" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+    </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </DockPanel>
+  </Border>
+</UserControl>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!--
+    P008A yerel güncelleme TEST sunucusu (dağıtılmaz). Yalnızca 127.0.0.1'i dinler (güvenlik duvarı uyarısı ve ağ erişimi yok).
+    Arıza enjeksiyonu: normal | kapali (503) | kes (paket yarıda kesilir) | bozuk (paketin bir baytı değişir) | yavas.
+    Local update TEST server (not shipped), loopback only, with fault injection.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>BilgeScan.UpdateTestServer</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+</Project>

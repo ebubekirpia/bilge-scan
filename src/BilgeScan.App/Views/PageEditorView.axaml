@@ -1,0 +1,235 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BilgeScan.App.ViewModels"
+             xmlns:c="using:BilgeScan.App.Controls"
+             xmlns:l="using:BilgeScan.App.Localization"
+             xmlns:doc="using:BilgeScan.Core.Documents"
+             x:Class="BilgeScan.App.Views.PageEditorView"
+             x:DataType="vm:MainWindowViewModel" Focusable="True">
+  <!--
+    Büyük odak düzenleyici (P007B). Tek sayfa, geniş alan: döndür, kırp, eğriliği düzelt, parlaklık/kontrast, renk kipi,
+    otomatik iyileştir, yakınlaştır, geri al/yinele, özgün ile karşılaştır, uygula/vazgeç. Mevcut görüntü motorlarını kullanır.
+    Focus page editor: one page in a large area, existing image engines.
+    P010B: Stüdyo Çalışma Alanı'ndaki (P010A) sıcak kağıt/mürekkep/amber DNA'sı yalnızca açık temada burada tekrarlanır;
+    koyu tema anahtarları tanımlanmaz, D-041'e uygun biçimde global Tokens.axaml değerlerine düşer. Bu sözlük yalnızca
+    PageEditorView kapsamındadır. P010B: the WorkspaceView (P010A) warm paper/ink/amber DNA is repeated here for the
+    Light theme only; no Dark entries, so dark falls through to global Tokens.axaml, matching D-041. Scoped to
+    PageEditorView only.
+  -->
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Bs.W.Background" Color="#F5F2EC" />
+          <SolidColorBrush x:Key="Bs.W.Ink" Color="#2E2420" />
+          <SolidColorBrush x:Key="Bs.W.Muted" Color="#6E5B4C" />
+          <SolidColorBrush x:Key="Bs.W.AccentText" Color="#9C5F22" />
+          <SolidColorBrush x:Key="Bs.W.GlassBorder" Color="#332A1F12" />
+          <SolidColorBrush x:Key="Bs.W.Chip" Color="#26C28A39" />
+          <SolidColorBrush x:Key="Bs.W.Kbd" Color="#402A1F12" />
+          <SolidColorBrush x:Key="Bs.W.Field" Color="#D9FFFBF2" />
+          <SolidColorBrush x:Key="Bs.W.InkButton" Color="#2E2420" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+  <Border x:Name="EditorRoot" Background="{DynamicResource Bs.W.Background}">
+    <Grid RowDefinitions="Auto,*">
+      <!-- Üst çubuk / header -->
+      <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="20,12,20,8" ColumnSpacing="12">
+        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <c:StrokeIcon Data="{StaticResource Icon.Sliders}" Width="20" Height="20"
+                        Foreground="{DynamicResource Bs.W.AccentText}" />
+          <TextBlock x:Name="EditorTitle" Text="{Binding EditorTitle}" FontFamily="{StaticResource Bs.DisplayFont}" FontSize="20"
+                     FontWeight="SemiBold" Foreground="{DynamicResource Bs.W.Ink}" TextTrimming="CharacterEllipsis"
+                     VerticalAlignment="Center" />
+          <TextBlock Classes="muted" Text="{l:Tr Editor_Rendering}" FontSize="12.5" VerticalAlignment="Center"
+                     IsVisible="{Binding IsEditorRendering}" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+          <Button x:Name="EditorCancelButton" Classes="ws" Height="38" Command="{Binding CancelEditorCommand}"
+                  AutomationProperties.Name="{l:Tr Enhance_Cancel}">
+            <TextBlock Text="{l:Tr Enhance_Cancel}" FontSize="14" FontWeight="SemiBold" />
+          </Button>
+          <Button x:Name="EditorApplyButton" Classes="ws" Height="38" BorderThickness="0"
+                  Background="{DynamicResource Bs.W.InkButton}" Foreground="{DynamicResource Bs.W.InkButtonText}"
+                  Command="{Binding ApplyEditorCommand}" IsEnabled="{Binding CanApplyEditorPreview}" AutomationProperties.Name="{l:Tr Enhance_Apply}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <c:StrokeIcon Data="{StaticResource Icon.Check}" Width="16" Height="16" />
+              <TextBlock Text="{l:Tr Enhance_Apply}" FontSize="14" FontWeight="SemiBold" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+
+      <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="20,0,20,16" ColumnSpacing="16">
+        <!-- Görüntü ve alt araç çubuğu / image and bottom bar -->
+        <Grid RowDefinitions="*,Auto" RowSpacing="10">
+          <Border x:Name="EditorStage" Classes="stageBox" CornerRadius="18" ClipToBounds="True"
+                  Background="{DynamicResource Bs.W.Field}" BorderBrush="{DynamicResource Bs.W.GlassBorder}" BorderThickness="1">
+            <ScrollViewer x:Name="EditorScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+              <LayoutTransformControl x:Name="EditorRotator" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Panel x:Name="EditorSurface">
+                  <Image x:Name="EditorImage" Source="{Binding EditorPreview}" Stretch="Fill"
+                         RenderOptions.BitmapInterpolationMode="HighQuality" />
+                  <c:CropOverlay x:Name="EditorCrop" Box="{Binding EditorCropBox, Mode=TwoWay}"
+                                 IsActive="{Binding IsEditorCropMode}" IsVisible="{Binding IsEditorOverlayVisible}" />
+                  <c:PrivacyOverlay x:Name="EditorPrivacy" IsVisible="{Binding IsEditorPrivacyOverlayVisible}" />
+                  <c:DocumentQuadOverlay x:Name="DocumentCorners" Quad="{Binding EditorDocumentQuad, Mode=TwoWay}"
+                                         IsVisible="{Binding IsDocumentCornerOverlayVisible}" />
+                </Panel>
+              </LayoutTransformControl>
+            </ScrollViewer>
+          </Border>
+          <WrapPanel x:Name="EditorBar" Grid.Row="1" Orientation="Horizontal" ItemSpacing="8" LineSpacing="6">
+            <Button x:Name="EditorUndoButton" Classes="ws" Width="38" Padding="0" Command="{Binding EditorUndoCommand}"
+                    ToolTip.Tip="{l:Tr Edit_Undo}" AutomationProperties.Name="{l:Tr Edit_Undo}">
+              <c:StrokeIcon Data="{StaticResource Icon.Undo}" Width="17" Height="17" />
+            </Button>
+            <Button x:Name="EditorRedoButton" Classes="ws" Width="38" Padding="0" Command="{Binding EditorRedoCommand}"
+                    ToolTip.Tip="{l:Tr Editor_Redo}" AutomationProperties.Name="{l:Tr Editor_Redo}">
+              <c:StrokeIcon Data="{StaticResource Icon.Redo}" Width="17" Height="17" />
+            </Button>
+            <Button x:Name="EditorRotateLeftButton" Classes="ws" Width="38" Padding="0" Command="{Binding EditorRotateLeftCommand}" ToolTip.Tip="{l:Tr Edit_RotateLeft}" AutomationProperties.Name="{l:Tr Edit_RotateLeft}">
+              <c:StrokeIcon Data="{StaticResource Icon.RotateCcw}" Width="17" Height="17" />
+            </Button>
+            <Button x:Name="EditorRotateRightButton" Classes="ws" Width="38" Padding="0" Command="{Binding EditorRotateRightCommand}" ToolTip.Tip="{l:Tr Edit_RotateRight}" AutomationProperties.Name="{l:Tr Edit_RotateRight}">
+              <c:StrokeIcon Data="{StaticResource Icon.RotateCw}" Width="17" Height="17" />
+            </Button>
+            <Button x:Name="EditorZoomOutButton" Classes="ws" Width="38" Padding="0" Command="{Binding EditorZoomOutCommand}"
+                    ToolTip.Tip="{l:Tr Editor_ZoomOut}" AutomationProperties.Name="{l:Tr Editor_ZoomOut}">
+              <c:StrokeIcon Data="{StaticResource Icon.ZoomOut}" Width="17" Height="17" />
+            </Button>
+            <Button x:Name="EditorZoomFitButton" Classes="ws" MinWidth="64" Command="{Binding EditorZoomFitCommand}"
+                    ToolTip.Tip="{l:Tr Editor_Fit}" AutomationProperties.Name="{l:Tr Editor_Fit}">
+              <TextBlock Text="{Binding EditorZoomText}" FontSize="13" FontWeight="SemiBold" />
+            </Button>
+            <Button x:Name="EditorZoomInButton" Classes="ws" Width="38" Padding="0" Command="{Binding EditorZoomInCommand}"
+                    ToolTip.Tip="{l:Tr Editor_ZoomIn}" AutomationProperties.Name="{l:Tr Editor_ZoomIn}">
+              <c:StrokeIcon Data="{StaticResource Icon.ZoomIn}" Width="17" Height="17" />
+            </Button>
+            <Button x:Name="EditorCompareButton" Classes="ws" ToolTip.Tip="{l:Tr Editor_Compare_Tip}"
+                    AutomationProperties.Name="{l:Tr Editor_Compare}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <c:StrokeIcon Data="{StaticResource Icon.Layers}" Width="16" Height="16" />
+                <TextBlock Text="{l:Tr Editor_Compare}" FontSize="13" FontWeight="SemiBold" />
+              </StackPanel>
+            </Button>
+          </WrapPanel>
+        </Grid>
+
+        <!-- Araç paneli / tool panel -->
+        <ScrollViewer Grid.Column="1" Width="300" VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="14" Margin="0,0,8,0">
+            <TextBlock Classes="note" Text="{l:Tr Editor_VectorNote}" FontSize="12.5" TextWrapping="Wrap"
+                       IsVisible="{Binding IsEditorVectorNote}" />
+            <StackPanel Spacing="6" IsEnabled="{Binding IsEditorPixelToolsEnabled}">
+              <TextBlock Classes="muted" Text="{l:Tr Privacy_Title}" FontSize="12.5" />
+              <WrapPanel ItemSpacing="5" LineSpacing="5">
+                <Button x:Name="PrivacyBlur" Classes="ws" Content="{l:Tr Privacy_Blur}" Command="{Binding StartEditorPrivacyCommand}" CommandParameter="{x:Static doc:PrivacyMode.Blur}" />
+                <Button x:Name="PrivacyPixelate" Classes="ws" Content="{l:Tr Privacy_Pixelate}" Command="{Binding StartEditorPrivacyCommand}" CommandParameter="{x:Static doc:PrivacyMode.Pixelate}" />
+                <Button x:Name="PrivacyMask" Classes="ws" Content="{l:Tr Privacy_Mask}" Command="{Binding StartEditorPrivacyCommand}" CommandParameter="{x:Static doc:PrivacyMode.Mask}" />
+              </WrapPanel>
+              <TextBlock Classes="note" Text="{Binding EditorPrivacyMessage}" TextWrapping="Wrap" FontSize="12" />
+              <Button x:Name="PrivacyClear" Classes="ws ghost" Content="{l:Tr Privacy_Clear}" Command="{Binding ClearEditorPrivacyCommand}" IsVisible="{Binding IsEditorPrivacySession}" />
+            </StackPanel>
+            <StackPanel Spacing="14" IsEnabled="{Binding IsEditorRegularToolsEnabled}">
+              <Button x:Name="EditorAutoButton" Classes="ws" Height="42" HorizontalAlignment="Stretch"
+                      Command="{Binding EditorAutoEnhanceCommand}" ToolTip.Tip="{l:Tr Editor_Auto_Tip}"
+                      AutomationProperties.Name="{l:Tr Editor_Auto}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <c:StrokeIcon Data="{StaticResource Icon.Enhance}" Width="17" Height="17" />
+                  <TextBlock Text="{l:Tr Editor_Auto}" FontSize="14" FontWeight="SemiBold" />
+                </StackPanel>
+              </Button>
+              <StackPanel Spacing="6">
+                <TextBlock Classes="muted" Text="{l:Tr Editor_Geometry}" FontSize="12.5" />
+                <Button x:Name="EditorDetectDocumentButton" Classes="ws" HorizontalAlignment="Stretch"
+                        Content="{l:Tr Editor_DetectDocument}" Command="{Binding DetectEditorDocumentCommand}" />
+                <StackPanel IsVisible="{Binding HasDocumentQuad}" Spacing="5">
+                  <TextBlock Text="{Binding DocumentDetectionMessage}" TextWrapping="Wrap" FontSize="12" />
+                  <Button x:Name="EditorDocumentPreviewButton" Classes="ws" Height="40" HorizontalAlignment="Stretch"
+                          Background="{DynamicResource Bs.W.InkButton}" Foreground="{DynamicResource Bs.W.InkButtonText}" BorderThickness="0"
+                          IsVisible="{Binding IsEditingDocumentCorners}" Command="{Binding ToggleDocumentPreviewCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                      <c:StrokeIcon Data="{StaticResource Icon.Check}" Width="17" Height="17" />
+                      <TextBlock Text="{l:Tr Editor_DocumentConfirm}" FontWeight="SemiBold" />
+                    </StackPanel>
+                  </Button>
+                  <Button x:Name="EditorDocumentReeditButton" Classes="ws" Content="{l:Tr Editor_DocumentReedit}"
+                          IsVisible="{Binding !IsEditingDocumentCorners}" Command="{Binding ToggleDocumentPreviewCommand}" />
+                  <Button Classes="ws ghost" Content="{l:Tr Editor_DocumentReset}" Command="{Binding ResetDocumentQuadCommand}" />
+                </StackPanel>
+                <ToggleButton x:Name="EditorCropToggle" IsEnabled="{Binding IsEditorRectangularGeometryEnabled}" Classes="edTool" IsChecked="{Binding IsEditorCropMode, Mode=OneWay}"
+                              Command="{Binding ToggleEditorCropCommand}" AutomationProperties.Name="{l:Tr Editor_Crop}">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <c:StrokeIcon Data="{StaticResource Icon.Crop}" Width="17" Height="17" />
+                    <TextBlock Text="{l:Tr Editor_Crop}" FontSize="14" />
+                  </StackPanel>
+                </ToggleButton>
+                <TextBlock Classes="muted" Text="{l:Tr Editor_Crop_Hint}" FontSize="12" TextWrapping="Wrap"
+                           IsVisible="{Binding IsEditorCropMode}" />
+                <Button x:Name="EditorCropResetButton" Classes="ws ghost" HorizontalAlignment="Left"
+                        IsVisible="{Binding HasEditorCrop}" Command="{Binding ResetEditorCropCommand}"
+                        AutomationProperties.Name="{l:Tr Editor_CropReset}">
+                  <TextBlock Text="{l:Tr Editor_CropReset}" FontSize="13" />
+                </Button>
+                <StackPanel Spacing="2" IsEnabled="{Binding IsEditorRectangularGeometryEnabled}">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="{l:Tr Editor_FreeAngle}" FontSize="13" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Classes="ws ghost" Content="{l:Tr Enhance_Reset}" Command="{Binding ResetEditorFreeAngleCommand}" />
+                  </Grid>
+                  <Grid ColumnDefinitions="*,52" ColumnSpacing="6">
+                    <Slider x:Name="EditorFreeAngleSlider" Minimum="-45" Maximum="45" TickFrequency="0.1" IsSnapToTickEnabled="True"
+                            Value="{Binding EditorFreeAngle}" AutomationProperties.Name="{l:Tr Editor_FreeAngle}" />
+                    <TextBlock Grid.Column="1" Text="{Binding EditorFreeAngle, StringFormat='{}{0:0.0}&#176;'}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                  </Grid>
+                </StackPanel>
+                <CheckBox x:Name="EditorDeskewBox" Content="{l:Tr Enhance_Deskew}" IsChecked="{Binding EditorDeskew}"
+                          IsEnabled="{Binding IsEditorDeskewEnabled}" />
+                <CheckBox x:Name="EditorAutoCropBox" Content="{l:Tr Editor_AutoCrop}" IsChecked="{Binding EditorAutoCrop}" IsEnabled="{Binding IsEditorRectangularGeometryEnabled}" />
+              </StackPanel>
+              <StackPanel Spacing="4">
+                <TextBlock Classes="muted" Text="{l:Tr Enhance_Mode}" FontSize="12.5" />
+                <WrapPanel Orientation="Horizontal" ItemSpacing="10">
+                  <RadioButton x:Name="EditorKeepRadio" GroupName="EditorMode" Content="{l:Tr Enhance_ModeKeep}"
+                               IsChecked="{Binding IsEditorKeep, Mode=OneWay}" Command="{Binding SetEditorModeCommand}"
+                               CommandParameter="{x:Static doc:EnhanceColorMode.Keep}" />
+                  <RadioButton x:Name="EditorGrayRadio" GroupName="EditorMode" Content="{l:Tr Enhance_ModeGray}"
+                               IsChecked="{Binding IsEditorGray, Mode=OneWay}" Command="{Binding SetEditorModeCommand}"
+                               CommandParameter="{x:Static doc:EnhanceColorMode.Grayscale}" />
+                  <RadioButton x:Name="EditorBwRadio" GroupName="EditorMode" Content="{l:Tr Enhance_ModeBw}"
+                               IsChecked="{Binding IsEditorBw, Mode=OneWay}" Command="{Binding SetEditorModeCommand}"
+                               CommandParameter="{x:Static doc:EnhanceColorMode.BlackWhite}" />
+                </WrapPanel>
+              </StackPanel>
+              <StackPanel Spacing="4">
+                <CheckBox x:Name="EditorBackgroundCleanupBox" Content="{l:Tr Editor_BackgroundCleanup}"
+                          IsChecked="{Binding EditorBackgroundCleanup}" AutomationProperties.Name="{l:Tr Editor_BackgroundCleanup}" />
+                <TextBlock Classes="note" Text="{l:Tr Editor_BackgroundCleanupHint}" FontSize="12"
+                           TextWrapping="Wrap" IsVisible="{Binding EditorBackgroundCleanup}" />
+              </StackPanel>
+              <Grid ColumnDefinitions="86,*,36" RowDefinitions="Auto,Auto" RowSpacing="2">
+                <TextBlock Text="{l:Tr Enhance_Brightness}" VerticalAlignment="Center" FontSize="13" />
+                <Slider x:Name="EditorBrightnessSlider" Grid.Column="1" Minimum="-100" Maximum="100" TickFrequency="10"
+                        Value="{Binding EditorBrightness}" AutomationProperties.Name="{l:Tr Enhance_Brightness}" />
+                <TextBlock Grid.Column="2" Text="{Binding EditorBrightness, StringFormat='{}{0:0}'}" HorizontalAlignment="Right"
+                           VerticalAlignment="Center" FontSize="12.5" />
+                <TextBlock Grid.Row="1" Text="{l:Tr Enhance_Contrast}" VerticalAlignment="Center" FontSize="13" />
+                <Slider x:Name="EditorContrastSlider" Grid.Row="1" Grid.Column="1" Minimum="-100" Maximum="100"
+                        TickFrequency="10" Value="{Binding EditorContrast}" AutomationProperties.Name="{l:Tr Enhance_Contrast}" />
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding EditorContrast, StringFormat='{}{0:0}'}"
+                           HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12.5" />
+              </Grid>
+            </StackPanel>
+            <Button x:Name="EditorResetButton" Classes="ws ghost" HorizontalAlignment="Left" Command="{Binding ResetEditorCommand}"
+                    AutomationProperties.Name="{l:Tr Enhance_Reset}">
+              <TextBlock Text="{l:Tr Enhance_Reset}" FontSize="13" FontWeight="SemiBold" />
+            </Button>
+            <TextBlock Classes="note" Text="{l:Tr Enhance_Note}" FontSize="12" TextWrapping="Wrap" />
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </Grid>
+  </Border>
+</UserControl>

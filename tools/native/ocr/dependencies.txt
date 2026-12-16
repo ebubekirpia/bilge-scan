@@ -1,0 +1,22 @@
+Microsoft (R) COFF/PE Dumper Version 14.52.37032.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file D:\a\bilge-native-build\bilge-native-build\native-ocr-artifact\tesseract.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Image has the following dependencies:
+
+    WS2_32.dll
+    KERNEL32.dll
+
+  Summary
+
+        F000 .data
+        1000 .fptable
+       2C000 .pdata
+      119000 .rdata
+        3000 .reloc
+        1000 .rsrc
+      426000 .text

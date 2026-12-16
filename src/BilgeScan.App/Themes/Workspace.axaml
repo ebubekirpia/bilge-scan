@@ -1,0 +1,531 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:BilgeScan.App.Controls"
+        xmlns:v="using:BilgeScan.App.Views">
+  <!--
+    Stüdyo Çalışma Alanı stilleri. Renkler Tokens.axaml içindeki Bs.W.* anahtarlarından gelir; sabit renk yoktur
+    (yalnızca gradyan düğmenin beyaz metni). Studio workspace styles; colours come from Bs.W.* tokens.
+    Kapsam / scope: v|WorkspaceView ve v|ConfirmDialogView.
+  -->
+
+  <Style Selector="v|WorkspaceView, v|ConfirmDialogView, v|PageEditorView">
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <Style Selector="v|WorkspaceView TextBlock.muted, v|ConfirmDialogView TextBlock.muted, v|PageEditorView TextBlock.muted">
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Muted}" />
+  </Style>
+  <Style Selector="v|WorkspaceView TextBlock.note, v|ConfirmDialogView TextBlock.note, v|PageEditorView TextBlock.note">
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Muted}" />
+    <Setter Property="FontSize" Value="11.5" />
+  </Style>
+  <Style Selector="v|WorkspaceView TextBlock.h, v|ConfirmDialogView TextBlock.h">
+    <Setter Property="FontFamily" Value="{StaticResource Bs.DisplayFont}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="LetterSpacing" Value="-0.3" />
+  </Style>
+  <Style Selector="v|WorkspaceView TextBlock.lbl">
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Muted}" />
+    <Setter Property="FontSize" Value="11.5" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Margin" Value="0,0,0,6" />
+  </Style>
+
+  <!-- Kısayol rozeti / shortcut badge -->
+  <Style Selector="v|WorkspaceView Border.kbd">
+    <Setter Property="Height" Value="20" />
+    <Setter Property="MinWidth" Value="24" />
+    <Setter Property="Padding" Value="5,0" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.Kbd}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.kbd > TextBlock">
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Muted}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.kbd.onAccent">
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="#2EFFFFFF" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.kbd.onAccent > TextBlock">
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.kbd.onInk">
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="{DynamicResource Bs.W.InkKbd}" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.kbd.onInk > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.InkButtonText}" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.phase">
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.Kbd}" />
+    <Setter Property="Padding" Value="3,0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.phase > TextBlock">
+    <Setter Property="FontSize" Value="9.5" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Muted}" />
+  </Style>
+
+  <!-- Temel düğme (ws) / base button -->
+  <Style Selector="v|WorkspaceView Button.ws, v|ConfirmDialogView Button.ws, v|PageEditorView Button.ws">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Field}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.GlassBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+    <Setter Property="Height" Value="36" />
+    <Setter Property="CornerRadius" Value="18" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.ws:pointerover /template/ ContentPresenter#PART_ContentPresenter, v|ConfirmDialogView Button.ws:pointerover /template/ ContentPresenter#PART_ContentPresenter, v|PageEditorView Button.ws:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.Kbd}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.ws:disabled /template/ ContentPresenter#PART_ContentPresenter, v|ConfirmDialogView Button.ws:disabled /template/ ContentPresenter#PART_ContentPresenter, v|PageEditorView Button.ws:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Field}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Muted}" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.ws:disabled, v|ConfirmDialogView Button.ws:disabled, v|PageEditorView Button.ws:disabled">
+    <Setter Property="Opacity" Value="0.5" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.ghost, v|ConfirmDialogView Button.ghost, v|PageEditorView Button.ghost">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.ghost:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.round">
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Height" Value="40" />
+    <Setter Property="CornerRadius" Value="20" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.chipBtn">
+    <Setter Property="Height" Value="30" />
+    <Setter Property="CornerRadius" Value="15" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="FontSize" Value="12.5" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.small">
+    <Setter Property="Width" Value="30" />
+    <Setter Property="Height" Value="30" />
+    <Setter Property="CornerRadius" Value="15" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.on /template/ ContentPresenter#PART_ContentPresenter, v|WorkspaceView Button.on:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.AccentText}" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button c|StrokeIcon, v|ConfirmDialogView Button c|StrokeIcon">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="16" />
+  </Style>
+
+  <!-- Birincil gradyan düğme (Tara) / primary gradient button -->
+  <Style Selector="v|WorkspaceView Button.primary">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.PrimaryGradient}" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Height" Value="44" />
+    <Setter Property="CornerRadius" Value="22" />
+    <Setter Property="Padding" Value="18,0" />
+    <Setter Property="FontSize" Value="14.5" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter, v|WorkspaceView Button.primary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.PrimaryGradient}" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.primary:disabled">
+    <Setter Property="Opacity" Value="0.55" />
+  </Style>
+
+  <!-- Mürekkep düğme (PDF olarak kaydet) / ink button -->
+  <Style Selector="v|WorkspaceView Button.ink">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.InkButton}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.InkButtonText}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Height" Value="44" />
+    <Setter Property="CornerRadius" Value="22" />
+    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.ink:pointerover /template/ ContentPresenter#PART_ContentPresenter, v|WorkspaceView Button.ink:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.InkButton}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.InkButtonText}" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.ink:disabled">
+    <Setter Property="Opacity" Value="0.5" />
+  </Style>
+
+  <!-- Yüzen yüzeyler / floating surfaces -->
+  <Style Selector="v|WorkspaceView Border.dock">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Dock}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.GlassBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="24" />
+    <Setter Property="Padding" Value="7" />
+    <Setter Property="BoxShadow" Value="{DynamicResource Bs.W.DockShadow}" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.nav">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Dock}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.GlassBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="18" />
+    <Setter Property="Height" Value="36" />
+    <Setter Property="Padding" Value="6,0" />
+    <Setter Property="BoxShadow" Value="{DynamicResource Bs.W.NavShadow}" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.nav Button">
+    <Setter Property="Height" Value="28" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="MinWidth" Value="28" />
+    <Setter Property="Padding" Value="8,0" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.pop, v|ConfirmDialogView Border.pop">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Solid}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.GlassBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="22" />
+    <Setter Property="BoxShadow" Value="{DynamicResource Bs.W.DockShadow}" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.sep">
+    <Setter Property="Width" Value="1" />
+    <Setter Property="Height" Value="20" />
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Hair}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.dot">
+    <Setter Property="Width" Value="8" />
+    <Setter Property="Height" Value="8" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.cropMark">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="16" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.Mark}" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.samplePill">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.WarnBackground}" />
+    <Setter Property="CornerRadius" Value="11" />
+    <Setter Property="Padding" Value="10,3" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.samplePill > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.WarnText}" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <!-- Raf / shelf -->
+  <Style Selector="v|WorkspaceView Border.shelf">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Panel}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.Hair}" />
+    <Setter Property="BorderThickness" Value="1,0,0,0" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.thumbCell">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="3,5,3,3" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.thumbCell:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip2}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.thumbCell.chosen /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.AccentText}" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.thumbCell Border.paper">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Paper}" />
+    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="BoxShadow" Value="{DynamicResource Bs.W.ThumbShadow}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.thumbCell.current Border.paper">
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.AccentText}" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.thumbCell TextBlock.num">
+    <Setter Property="FontSize" Value="11.5" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Muted}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.thumbCell.current TextBlock.num">
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.AccentText}" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.pick">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="16" />
+    <Setter Property="CornerRadius" Value="5" />
+    <Setter Property="Background" Value="{DynamicResource Bs.W.AccentText}" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Margin" Value="0,2,2,0" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.pick c|StrokeIcon">
+    <Setter Property="Width" Value="11" />
+    <Setter Property="Height" Value="11" />
+    <Setter Property="StrokeWidth" Value="3" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Solid}" />
+  </Style>
+  <!-- Sürükle-bırak hedef çizgisi (P003) / drop marker -->
+  <Style Selector="v|WorkspaceView Border.dropMark">
+    <Setter Property="Width" Value="3" />
+    <Setter Property="CornerRadius" Value="2" />
+    <Setter Property="Background" Value="{DynamicResource Bs.W.AccentText}" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="Margin" Value="-5,0" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.groupHeader">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Padding" Value="4,9,4,6" />
+    <Setter Property="CornerRadius" Value="8" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.groupHeader:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip2}" />
+  </Style>
+
+  <!-- Segment (S/M/L, kaynak, renk) / segmented controls -->
+  <Style Selector="v|WorkspaceView Border.seg">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip2}" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="2" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.seg Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Muted}" />
+    <Setter Property="Padding" Value="7,3" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.seg Button.on /template/ ContentPresenter#PART_ContentPresenter, v|WorkspaceView Border.seg Button.on:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Solid}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.AccentText}" />
+    <Setter Property="BoxShadow" Value="0 1 2 0 #1F000000" />
+  </Style>
+  <Style Selector="v|WorkspaceView ListBox.wsSeg">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip2}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="2" />
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <UniformGrid Rows="1" />
+      </ItemsPanelTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="v|WorkspaceView ListBox.wsSeg ListBoxItem">
+    <Setter Property="Padding" Value="4,6" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Muted}" />
+  </Style>
+  <Style Selector="v|WorkspaceView ListBox.wsSeg ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+  </Style>
+  <Style Selector="v|WorkspaceView ListBox.wsSeg ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Solid}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.AccentText}" />
+    <Setter Property="BoxShadow" Value="0 1 2 0 #1F000000" />
+  </Style>
+  <Style Selector="v|WorkspaceView ListBox.wsSeg ListBoxItem:selected">
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="v|WorkspaceView ComboBox.wsField">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Field}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.GlassBorder}" />
+    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.chip">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Field}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.GlassBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Height" Value="30" />
+    <Setter Property="CornerRadius" Value="15" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.chip.on /template/ ContentPresenter#PART_ContentPresenter, v|WorkspaceView Button.chip.on:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.AccentText}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.AccentText}" />
+  </Style>
+  <Style Selector="v|WorkspaceView Button.chip:disabled">
+    <Setter Property="Opacity" Value="0.5" />
+  </Style>
+  <Style Selector="v|WorkspaceView TextBox.goto">
+    <Setter Property="Width" Value="52" />
+    <Setter Property="MinHeight" Value="26" />
+    <Setter Property="Height" Value="26" />
+    <Setter Property="Padding" Value="6,3" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.selectionBar">
+    <Setter Property="Margin" Value="10,8" />
+    <Setter Property="Padding" Value="8" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.AccentText}" />
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.selectionBar Button.ws">
+    <Setter Property="Height" Value="30" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="CornerRadius" Value="15" />
+    <Setter Property="FontSize" Value="12.5" />
+  </Style>
+  <Style Selector="v|WorkspaceView Rectangle.emptyBed">
+    <Setter Property="Stroke" Value="{DynamicResource Bs.W.Dash}" />
+    <Setter Property="StrokeThickness" Value="1.5" />
+    <Setter Property="StrokeDashArray" Value="5,4" />
+    <Setter Property="RadiusX" Value="26" />
+    <Setter Property="RadiusY" Value="26" />
+    <Setter Property="Fill" Value="{DynamicResource Bs.W.Glass}" />
+  </Style>
+  <Style Selector="v|WorkspaceView GridSplitter.shelfSplitter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="ResizeDirection" Value="Columns" />
+    <Setter Property="Width" Value="12" />
+    <Setter Property="MinWidth" Value="12" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="ZIndex" Value="5" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.grip">
+    <Setter Property="Width" Value="3" />
+    <Setter Property="Height" Value="36" />
+    <Setter Property="CornerRadius" Value="2" />
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Kbd}" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+
+  <!-- Belirsiz ilerleme (gerçek yüzde yoksa) / indeterminate progress when no real percentage -->
+  <Style Selector="v|WorkspaceView Border.indet">
+    <Setter Property="Height" Value="5" />
+    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip2}" />
+  </Style>
+  <Style Selector="v|WorkspaceView Border.indetBar">
+    <Setter Property="Width" Value="105" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="Background" Value="{DynamicResource Bs.W.PrimaryGradient}" />
+    <Setter Property="RenderTransform">
+      <TranslateTransform X="-105" />
+    </Setter>
+  </Style>
+  <Style Selector="v|WorkspaceView Border.indetBar.run">
+    <Style.Animations>
+      <Animation Duration="0:0:1.4" IterationCount="Infinite" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="TranslateTransform.X" Value="-105" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="TranslateTransform.X" Value="300" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- Dar ekran (genişlik < 1400): "Kapsam" etiketi yerine simge / compact mode -->
+  <Style Selector="v|WorkspaceView.compact TextBlock.scopeLabel">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="v|WorkspaceView:not(.compact) c|StrokeIcon.scopeIcon">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="v|WorkspaceView.narrow TextBlock.fitLabel">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <!-- Resim bölünmüş düğmesi (P007B) -->
+  <Style Selector="v|WorkspaceView SplitButton.imgSplit">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Field}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.GlassBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+    <Setter Property="CornerRadius" Value="20" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="v|WorkspaceView SplitButton.imgSplit /template/ Button#PART_PrimaryButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+    <Setter Property="Padding" Value="14,0,10,0" />
+    <Setter Property="CornerRadius" Value="20,0,0,20" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="v|WorkspaceView SplitButton.imgSplit /template/ Button#PART_SecondaryButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Bs.W.Ink}" />
+    <Setter Property="CornerRadius" Value="0,20,20,0" />
+    <Setter Property="BorderThickness" Value="1,0,0,0" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bs.W.GlassBorder}" />
+  </Style>
+  <Style Selector="v|WorkspaceView SplitButton.imgSplit /template/ Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Bs.W.Chip}" />
+  </Style>
+  <Style Selector="v|WorkspaceView.compact TextBlock.profileExtra">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="v|WorkspaceView.compact Button#ProfileButton">
+    <Setter Property="Padding" Value="4,0" />
+    <Setter Property="MinWidth" Value="0" />
+  </Style>
+  <Style Selector="Border#QuickBar > WrapPanel.quickRow">
+    <Setter Property="ItemSpacing" Value="6" />
+  </Style>
+  <Style Selector="v|WorkspaceView.compact Border#QuickBar > WrapPanel.quickRow">
+    <Setter Property="ItemSpacing" Value="3" />
+  </Style>
+  <Style Selector="v|WorkspaceView.compact Button#SavePdfButton Border.kbd">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="v|WorkspaceView.compact Border.dockSep">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="v|WorkspaceView.compact Button#ScannerPill">
+    <Setter Property="MaxWidth" Value="160" />
+  </Style>
+</Styles>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Platformdan ve UI'dan bağımsız uygulama çekirdeği. Hiçbir dış paket referansı yoktur. -->
+  <PropertyGroup>
+    <RootNamespace>BilgeScan.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="BilgeScan.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    PDF/resim dışa aktarma, içe aktarma ve yazdırma motorlarının testleri (arayüzden bağımsız).
+    Görüntü bağlamı: Windows'ta uygulamanın kullandığı GDI, diğer sistemlerde yalnızca testte NAPS2.Images.Skia.
+    Engine tests for export/import/print; GDI on Windows (as shipped), Skia only for tests elsewhere.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>BilgeScan.Export.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);CA1707;CA1515;CA2007</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\BilgeScan.Core\BilgeScan.Core.csproj" />
+    <ProjectReference Include="..\..\src\BilgeScan.Infrastructure\BilgeScan.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="NAPS2.Images.Skia" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

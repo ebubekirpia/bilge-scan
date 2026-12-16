@@ -1,0 +1,573 @@
+[
+    {
+        "version":  "12.2.1",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Avalonia",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "2.1.27548.20260419",
+        "license":  "LICENSE",
+        "copied_notices":  [
+                               "licenses/nuget/Avalonia.Angle.Windows.Natives/2.1.27548.20260419/LICENSE"
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Avalonia.Angle.Windows.Natives",
+        "metadata_type":  "file"
+    },
+    {
+        "version":  "12.0.0",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Avalonia.BuildServices",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "12.2.1",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Avalonia.Desktop",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "12.2.1",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Avalonia.Fonts.Inter",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "12.2.1",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Avalonia.FreeDesktop",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "12.2.1",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Avalonia.FreeDesktop.AtSpi",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "12.2.1",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Avalonia.HarfBuzz",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "12.2.1",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Avalonia.Native",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "12.2.1",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Avalonia.Remote.Protocol",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "12.2.1",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Avalonia.Skia",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "12.2.1",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Avalonia.Themes.Fluent",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "12.2.1",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Avalonia.Win32",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "12.2.1",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Avalonia.X11",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "8.4.2",
+        "license":  "MIT",
+        "copied_notices":  [
+                               "licenses/nuget/CommunityToolkit.Mvvm/8.4.2/License.md",
+                               "licenses/nuget/CommunityToolkit.Mvvm/8.4.2/ThirdPartyNotices.txt"
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "CommunityToolkit.Mvvm",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "3.29.3",
+        "license":  "BSD-3-Clause",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Google.Protobuf",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "2.67.0",
+        "license":  "Apache-2.0",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Grpc.Core.Api",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "3.1.0",
+        "license":  "LICENSE",
+        "copied_notices":  [
+                               "licenses/nuget/GrpcDotNetNamedPipes/3.1.0/LICENSE"
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "GrpcDotNetNamedPipes",
+        "metadata_type":  "file"
+    },
+    {
+        "version":  "8.3.1.3",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "HarfBuzzSharp",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "8.3.1.3",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "HarfBuzzSharp.NativeAssets.Linux",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "8.3.1.3",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "HarfBuzzSharp.NativeAssets.macOS",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "8.3.1.3",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "HarfBuzzSharp.NativeAssets.WebAssembly",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "8.3.1.3",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "HarfBuzzSharp.NativeAssets.Win32",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "2.0.1",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "Existing verified upstream notice: licenses/Makaretu.Dns-MIT.txt; package metadata undeclared",
+        "package":  "Makaretu.Dns",
+        "metadata_type":  "UNDECLARED"
+    },
+    {
+        "version":  "0.11.7",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "MicroCom.Runtime",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "10.0.10",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Microsoft.Bcl.AsyncInterfaces",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "10.0.10",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Microsoft.Extensions.DependencyInjection.Abstractions",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "10.0.10",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Microsoft.Extensions.Logging.Abstractions",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "9.0.3",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Microsoft.Win32.SystemEvents",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "1.6.1",
+        "license":  "LICENSE",
+        "copied_notices":  [
+                               "licenses/nuget/NAPS2.Escl/1.6.1/LICENSE"
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "NAPS2.Escl",
+        "metadata_type":  "file"
+    },
+    {
+        "version":  "1.6.1",
+        "license":  "LICENSE",
+        "copied_notices":  [
+                               "licenses/nuget/NAPS2.Images/1.6.1/LICENSE"
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "NAPS2.Images",
+        "metadata_type":  "file"
+    },
+    {
+        "version":  "1.6.1",
+        "license":  "LICENSE",
+        "copied_notices":  [
+                               "licenses/nuget/NAPS2.Images.Gdi/1.6.1/LICENSE"
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "NAPS2.Images.Gdi",
+        "metadata_type":  "file"
+    },
+    {
+        "version":  "1.6.1",
+        "license":  "LICENSE",
+        "copied_notices":  [
+                               "licenses/nuget/NAPS2.Internals/1.6.1/LICENSE"
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "NAPS2.Internals",
+        "metadata_type":  "file"
+    },
+    {
+        "version":  "1.0.1",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "NAPS2.Mdns",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "1.0.1",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "NAPS2.NTwain",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "1.3.0",
+        "license":  "Apache-2.0",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "NAPS2.Pdfium.Binaries",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "1.0.2",
+        "license":  "LICENCE.md",
+        "copied_notices":  [
+                               "licenses/nuget/NAPS2.PdfSharp/1.0.2/LICENCE.md"
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "NAPS2.PdfSharp",
+        "metadata_type":  "file"
+    },
+    {
+        "version":  "1.6.1",
+        "license":  "LICENSE",
+        "copied_notices":  [
+                               "licenses/nuget/NAPS2.Sdk/1.6.1/LICENSE"
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "NAPS2.Sdk",
+        "metadata_type":  "file"
+    },
+    {
+        "version":  "1.6.1",
+        "license":  "LICENSE",
+        "copied_notices":  [
+                               "licenses/nuget/NAPS2.Sdk.Worker.Win32/1.6.1/LICENSE"
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "NAPS2.Sdk.Worker.Win32",
+        "metadata_type":  "file"
+    },
+    {
+        "version":  "1.5.0",
+        "license":  "Apache-2.0",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "NAPS2.Tesseract.Binaries",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "2.0.3",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "NAPS2.Wia",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "1.4.2",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "SharpZipLib",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "1.3.1",
+        "license":  "Apache-2.0 (legacy URL)",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "Package legacy Apache license URL and existing THIRD-PARTY-NOTICES.md",
+        "package":  "SimpleBase",
+        "metadata_type":  "legacy_license_url"
+    },
+    {
+        "version":  "1.0.1",
+        "license":  "Apache-2.0",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "SixLabors.Fonts",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "3.119.4",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "SkiaSharp",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "3.119.4",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "SkiaSharp.NativeAssets.Linux",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "3.119.4",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "SkiaSharp.NativeAssets.macOS",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "3.119.4",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "SkiaSharp.NativeAssets.WebAssembly",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "3.119.4",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "SkiaSharp.NativeAssets.Win32",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "2.2.0.10",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "StandardSocketsHttpHandler",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "9.0.3",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "System.Drawing.Common",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "10.0.10",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "System.Formats.Nrbf",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "10.0.10",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "System.Resources.Extensions",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "4.6.2",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "System.ValueTuple",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "0.94.1",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Tmds.DBus.Protocol",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "1.2.161",
+        "license":  "MIT",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "Velopack",
+        "metadata_type":  "expression"
+    },
+    {
+        "version":  "0.16.11",
+        "license":  "Apache-2.0",
+        "copied_notices":  [
+
+                           ],
+        "basis":  "NuGet package metadata",
+        "package":  "ZXing.Net",
+        "metadata_type":  "expression"
+    }
+]

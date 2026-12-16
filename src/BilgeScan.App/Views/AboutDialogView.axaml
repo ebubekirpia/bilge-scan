@@ -1,0 +1,110 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BilgeScan.App.ViewModels"
+             xmlns:c="using:BilgeScan.App.Controls"
+             xmlns:l="using:BilgeScan.App.Localization"
+             x:Class="BilgeScan.App.Views.AboutDialogView"
+             Foreground="{DynamicResource Bs.TextPrimary}"
+             x:DataType="vm:MainWindowViewModel">
+  <!--
+    P010B: Stüdyo Çalışma Alanı'ndaki (P010A) sıcak kağıt/mürekkep/amber DNA'sı yalnızca açık temada burada tekrarlanır;
+    koyu tema anahtarları tanımlanmaz, D-041'e uygun biçimde global Tokens.axaml değerlerine düşer. Bu sözlük yalnızca
+    AboutDialogView kapsamındadır. P010B: the warm paper/ink/amber DNA is repeated here for the Light theme only;
+    no Dark entries, so dark falls through to global Tokens.axaml, matching D-041. Scoped to AboutDialogView only.
+  -->
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Bs.CardBackground" Color="#FFFDF8" />
+          <SolidColorBrush x:Key="Bs.PanelBackground" Color="#F5F2EC" />
+          <SolidColorBrush x:Key="Bs.Border" Color="#332A1F12" />
+          <SolidColorBrush x:Key="Bs.TextPrimary" Color="#2E2420" />
+          <SolidColorBrush x:Key="Bs.TextSecondary" Color="#6E5B4C" />
+          <SolidColorBrush x:Key="Bs.TextTertiary" Color="#8C7A68" />
+          <SolidColorBrush x:Key="Bs.AccentText" Color="#9C5F22" />
+          <SolidColorBrush x:Key="Bs.Hover" Color="#142A1F12" />
+          <SolidColorBrush x:Key="Bs.Pressed" Color="#1F2A1F12" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+  <Border x:Name="AboutRoot" Classes="dialog" Width="560" MaxHeight="640">
+    <DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+        <Button DockPanel.Dock="Right" Classes="icon" VerticalAlignment="Top" Command="{Binding CloseDialogCommand}"
+                ToolTip.Tip="{l:Tr Dialog_Close}" AutomationProperties.Name="{l:Tr Dialog_Close}">
+          <c:StrokeIcon Data="{StaticResource Icon.Close}" />
+        </Button>
+        <StackPanel Orientation="Horizontal" Spacing="14">
+          <Image Source="/Assets/BilgeScan-256.png" Width="52" Height="52" />
+          <StackPanel VerticalAlignment="Center" Spacing="2">
+            <TextBlock Classes="heading" Text="{l:Tr App_Title}" FontFamily="avares://BilgeScan/Assets/Fonts/Fraunces-Bold.ttf#Fraunces" FontWeight="Bold" />
+            <TextBlock Classes="secondary" Text="{l:Tr About_Tagline}" TextWrapping="Wrap" />
+          </StackPanel>
+        </StackPanel>
+      </DockPanel>
+
+      <Button DockPanel.Dock="Bottom" Content="{l:Tr Dialog_Close}" HorizontalAlignment="Right" Margin="0,16,0,0"
+              MinWidth="96" HorizontalContentAlignment="Center" Command="{Binding CloseDialogCommand}" />
+
+      <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+            Margin="0,4,0,0">
+        <Grid.Styles>
+          <Style Selector="TextBlock.key">
+            <Setter Property="Foreground" Value="{DynamicResource Bs.TextSecondary}" />
+            <Setter Property="Margin" Value="0,3,18,3" />
+          </Style>
+          <Style Selector="SelectableTextBlock.value">
+            <Setter Property="Margin" Value="0,3" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+          </Style>
+        </Grid.Styles>
+        <TextBlock Grid.Row="0" Classes="key" Text="{l:Tr About_Version}" />
+        <SelectableTextBlock Grid.Row="0" Grid.Column="1" Classes="value" Text="{Binding Info.Version}" />
+        <TextBlock Grid.Row="1" Classes="key" Text="{l:Tr About_Developer}" />
+        <SelectableTextBlock Grid.Row="1" Grid.Column="1" Classes="value" Text="{x:Static vm:AppInfo.Developer}" />
+        <TextBlock Grid.Row="2" Classes="key" Text="{l:Tr About_License}" />
+        <SelectableTextBlock Grid.Row="2" Grid.Column="1" Classes="value" Text="{l:Tr About_LicenseValue}" />
+        <TextBlock Grid.Row="3" Classes="key" Text="{l:Tr About_Scanning}" />
+        <SelectableTextBlock Grid.Row="3" Grid.Column="1" Classes="value"><Run Text="NAPS2.Sdk " /><Run Text="{Binding Info.Naps2SdkVersion}" /><Run Text=" (" /><Run Text="{Binding Info.Naps2SdkLicense}" /><Run Text=")" /></SelectableTextBlock>
+        <TextBlock Grid.Row="4" Classes="key" Text="{l:Tr About_Runtime}" />
+        <SelectableTextBlock Grid.Row="4" Grid.Column="1" Classes="value" Text="{Binding Info.Runtime}"
+                             FontSize="12" />
+      </Grid>
+
+      <StackPanel DockPanel.Dock="Top" Margin="0,12,0,0" Spacing="4">
+        <TextBlock Classes="hint" Text="{l:Tr About_Naps2Note}" Margin="0" />
+        <TextBlock Classes="hint" Text="{l:Tr About_Source}" Margin="0,4,0,0" />
+        <SelectableTextBlock Text="{Binding Info.Naps2SourceUrl}" FontSize="11.5" TextWrapping="Wrap"
+                             Foreground="{DynamicResource Bs.AccentText}" />
+      </StackPanel>
+
+      <!-- Geri bildirim (P008A, Beta) / feedback -->
+      <Border DockPanel.Dock="Top" Classes="section">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="panelTitle" Text="{l:Tr Feedback_Title}" Margin="0,0,0,2" />
+          <TextBlock Classes="hint" Text="{l:Tr Feedback_Hint}" Margin="0" TextWrapping="Wrap" LineHeight="17" />
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button x:Name="FeedbackButton" Content="{l:Tr Feedback_Send}" Command="{Binding SendFeedbackCommand}" />
+            <SelectableTextBlock Text="{x:Static vm:MainWindowViewModel.FeedbackAddress}" VerticalAlignment="Center" FontSize="12" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Üçüncü taraf bildirimleri / third-party notices -->
+      <Border Classes="section">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top" Classes="panelTitle" Text="{l:Tr About_ThirdParty}" Margin="0,0,0,8" />
+          <Border Background="{DynamicResource Bs.PanelBackground}" BorderBrush="{DynamicResource Bs.Border}"
+                  BorderThickness="1" CornerRadius="{DynamicResource Bs.Radius}" MinHeight="90">
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+              <SelectableTextBlock Text="{Binding ThirdPartyNotices}" FontSize="11.5" TextWrapping="Wrap"
+                                   Margin="10,8" FontFamily="{DynamicResource ContentControlThemeFontFamily}" />
+            </ScrollViewer>
+          </Border>
+        </DockPanel>
+      </Border>
+    </DockPanel>
+  </Border>
+</UserControl>

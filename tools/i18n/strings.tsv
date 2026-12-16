@@ -1,0 +1,318 @@
+key	en	tr
+App_Title	Bilge Scan	Bilge Scan
+Toolbar_Scan	Scan	Tara
+Toolbar_Import	Import	İçe aktar
+Toolbar_SavePdf	Save PDF	PDF kaydet
+Toolbar_SaveImage	Save as image	Görüntü olarak kaydet
+Toolbar_Rotate	Rotate	Döndür
+Toolbar_Crop	Crop	Kırp
+Toolbar_Enhance	Enhance image	Görüntü iyileştir
+Toolbar_Ocr	OCR	OCR
+Toolbar_Delete	Delete	Sil
+Toolbar_Undo	Undo	Geri al
+Toolbar_Redo	Redo	İleri al
+Toolbar_Support	Support	Destek Ol
+Toolbar_Settings	Settings	Ayarlar
+Toolbar_About	About	Hakkında
+Tip_Scan	Scan pages with the selected scanner (Ctrl+Enter)	Seçili tarayıcıyla sayfa tara (Ctrl+Enter)
+Tip_Import	Import PDF or image files (Ctrl+O)	PDF veya görüntü dosyalarını içe aktar (Ctrl+O)
+Tip_SavePdf	Save pages as a PDF document (Ctrl+S)	Sayfaları PDF belgesi olarak kaydet (Ctrl+S)
+Tip_SaveImage	Save pages as JPEG, PNG or TIFF (Ctrl+Shift+S)	Sayfaları JPEG, PNG veya TIFF olarak kaydet (Ctrl+Shift+S)
+Tip_Rotate	Rotate selected pages 90° clockwise (Ctrl+R)	Seçili sayfaları saat yönünde 90° döndür (Ctrl+R)
+Tip_Crop	Crop the current page	Geçerli sayfayı kırp
+Tip_Enhance	Adjust brightness, contrast and clean-up	Parlaklık, kontrast ve temizleme ayarları
+Tip_Ocr	Recognise text to create searchable PDFs	Aranabilir PDF için metin tanıma
+Tip_Delete	Delete selected pages (Delete)	Seçili sayfaları sil (Delete)
+Tip_Undo	Undo (Ctrl+Z)	Geri al (Ctrl+Z)
+Tip_Redo	Redo (Ctrl+Y)	İleri al (Ctrl+Y)
+Tip_Support	Support Bilge Scan voluntarily	Bilge Scan'e gönüllü destek olun
+Tip_Settings	Settings (Ctrl+,)	Ayarlar (Ctrl+,)
+Tip_About	About Bilge Scan (F1)	Bilge Scan hakkında (F1)
+NotAvailable_Format	{0} — not available yet (planned for phase {1}).	{0} — henüz kullanılamıyor ({1} aşamasında gelecek).
+Banner_DevPreview	Development preview (P001): the interface is ready; scanning and document operations are not active yet.	Geliştirme önizlemesi (P001): Arayüz hazır; tarama ve belge işlemleri henüz etkin değil.
+Banner_Dismiss	Dismiss	Kapat
+Pages_Title	Pages	Sayfalar
+Pages_Empty_Title	No pages yet	Henüz sayfa yok
+Pages_Empty_Body	Scanned or imported pages will appear here.	Taranan veya içe aktarılan sayfalar burada görünecek.
+Pages_Toggle	Show or hide the pages panel (Ctrl+B)	Sayfalar panelini göster veya gizle (Ctrl+B)
+Page_Number_Format	Page {0}	Sayfa {0}
+Preview_Empty_Title	Your document will appear here	Belgeniz burada görünecek
+Preview_Empty_Body	Choose a scanner and settings on the right, then press Scan. Scanning becomes active in the next development phase (P002).	Sağdaki panelden tarayıcıyı ve ayarları seçip Tara'ya basın. Tarama bir sonraki geliştirme aşamasında (P002) etkinleşecek.
+Zoom_In	Zoom in (Ctrl++)	Yakınlaştır (Ctrl++)
+Zoom_Out	Zoom out (Ctrl+-)	Uzaklaştır (Ctrl+-)
+Zoom_FitPage	Fit page (Ctrl+0)	Sayfaya sığdır (Ctrl+0)
+Zoom_FitWidth	Fit width (Ctrl+2)	Genişliğe sığdır (Ctrl+2)
+Zoom_Actual	Actual size (Ctrl+1)	Gerçek boyut (Ctrl+1)
+Preview_PrevPage	Previous page (Page Up)	Önceki sayfa (Page Up)
+Preview_NextPage	Next page (Page Down)	Sonraki sayfa (Page Down)
+Demo_Badge	DEMO DATA — not a real scan	DEMO VERİ — gerçek tarama değil
+Scan_Title	Scan	Tarama
+Scan_Toggle	Show or hide the scan panel (Ctrl+Alt+B)	Tarama panelini göster veya gizle (Ctrl+Alt+B)
+Scan_Scanner	Scanner	Tarayıcı
+Scan_NoScanner	No scanner found	Tarayıcı bulunamadı
+Scan_DetectionPending	Scanner detection will be enabled in phase P002.	Tarayıcı algılama P002 aşamasında etkinleşecek.
+Scan_Refresh	Refresh scanner list	Tarayıcı listesini yenile
+Scan_Profile	Scan profile	Tarama profili
+Profile_Default	Default	Varsayılan
+Scan_ProfilesPending	Saved profiles arrive in phase P003.	Kayıtlı profiller P003 aşamasında gelecek.
+Scan_Driver	Connection type	Bağlantı türü
+Driver_Wia	WIA	WIA
+Driver_Twain	TWAIN	TWAIN
+Driver_Escl	Network (eSCL / AirScan)	Ağ (eSCL / AirScan)
+Driver_Apple	Image Capture	Image Capture
+Driver_Sane	SANE	SANE
+Scan_Source	Paper source	Kağıt kaynağı
+Source_Flatbed	Scanner glass	Tarayıcı camı
+Source_Feeder	Feeder (ADF)	Besleyici (ADF)
+Source_Duplex	Duplex	Çift taraflı
+Tip_Source_Flatbed	Scanner glass (flatbed)	Tarayıcı camı
+Tip_Source_Feeder	Automatic document feeder, one side	Otomatik belge besleyici, tek taraf
+Tip_Source_Duplex	Automatic document feeder, both sides	Otomatik belge besleyici, çift taraf
+Scan_Resolution	Resolution	Çözünürlük
+Dpi_Format	{0} DPI	{0} DPI
+Scan_ColorMode	Color mode	Renk modu
+Color_Color	Color	Renkli
+Color_Grayscale	Grayscale	Gri tonlama
+Color_BlackAndWhite	Black & white	Siyah beyaz
+Scan_PaperSize	Paper size	Kağıt boyutu
+PaperSize_A4	A4 (210 × 297 mm)	A4 (210 × 297 mm)
+PaperSize_A5	A5 (148 × 210 mm)	A5 (148 × 210 mm)
+PaperSize_A3	A3 (297 × 420 mm)	A3 (297 × 420 mm)
+PaperSize_Letter	Letter (8.5 × 11 in)	Letter (8,5 × 11 inç)
+PaperSize_Legal	Legal (8.5 × 14 in)	Legal (8,5 × 14 inç)
+Scan_Start	Start scan	Taramayı başlat
+Scan_StartPending	Scanning will be enabled in phase P002.	Tarama P002 aşamasında etkinleşecek.
+Status_Ready	Ready	Hazır
+Status_Preview	Development preview — scanning is not active	Geliştirme önizlemesi — tarama etkin değil
+Status_DemoLoaded	Demo pages loaded for UI review (not real scans)	Arayüz incelemesi için demo sayfalar yüklendi (gerçek tarama değil)
+Status_Pages_Format	{0} pages	{0} sayfa
+Status_Selected_Format	Selected: {0}	Seçili: {0}
+Status_NoSelection	No selection	Seçim yok
+Status_Zoom	Zoom	Yakınlaştırma
+Settings_Title	Settings	Ayarlar
+Settings_Appearance	Appearance	Görünüm
+Settings_Theme	Theme	Tema
+Theme_System	System	Sistem
+Theme_Light	Light	Açık
+Theme_Dark	Dark	Koyu
+Settings_Language	Language	Dil
+Language_System	System default	Sistem dili
+Language_Turkish	Türkçe	Türkçe
+Language_English	English	English
+Settings_Privacy	Privacy	Gizlilik
+Settings_UsageStats	Anonymous usage statistics: Off	Anonim kullanım istatistikleri: Kapalı
+Settings_UsageStatsBody	Bilge Scan currently sends no data at all. An optional, opt-in setting is planned for phase P008. Your documents never leave your computer without your permission.	Bilge Scan şu anda hiçbir veri göndermez. İsteğe bağlı ve açık onayla çalışan bir seçenek P008 aşamasında planlanmaktadır. Belgeleriniz izniniz olmadan bilgisayarınızdan çıkmaz.
+Settings_Storage	Storage	Depolama
+Settings_DataFolder	Settings are stored in:	Ayarların saklandığı yer:
+Dialog_Close	Close	Kapat
+About_Title	About Bilge Scan	Bilge Scan hakkında
+About_Tagline	Free, open-source document scanning and PDF software.	Ücretsiz ve açık kaynaklı belge tarama ve PDF yazılımı.
+About_Version	Version	Sürüm
+About_Developer	Developer	Geliştirici
+About_License	License	Lisans
+About_LicenseValue	MIT License	MIT Lisansı
+About_Runtime	Runtime	Çalışma ortamı
+About_Scanning	Scanning engine	Tarama altyapısı
+About_Naps2Note	Bilge Scan is an independent project built on the NAPS2.Sdk library; it is not affiliated with the NAPS2 project.	Bilge Scan, NAPS2.Sdk kütüphanesini kullanan bağımsız bir projedir; NAPS2 projesiyle bağlantılı değildir.
+About_Source	NAPS2.Sdk source code (LGPL):	NAPS2.Sdk kaynak kodu (LGPL):
+About_ThirdParty	Third-party notices	Üçüncü taraf bildirimleri
+About_ThirdPartyMissing	The notices file was not found next to the application.	Bildirim dosyası uygulamanın yanında bulunamadı.
+Support_Title	Support Bilge Scan	Bilge Scan'e destek olun
+Support_Body	Bilge Scan is completely free, ad-free and open-source software. If you find our application useful, you can contribute to its development with your voluntary support.	Bilge Scan tamamen ücretsiz, reklamsız ve açık kaynaklı bir yazılımdır. Uygulamamızı faydalı bulduysanız gönüllü desteğinizle gelişimine katkıda bulunabilirsiniz.
+Support_NoFeatureLoss	Every feature is available to everyone, whether or not you donate.	Bağış yapsanız da yapmasanız da tüm özellikler herkese açıktır.
+Support_ChannelsPending	Donation channels are being prepared and are not active yet.	Bağış kanalları hazırlanıyor; henüz etkin değil.
+Support_OtherWays	You can also help by reporting bugs, suggesting improvements or recommending Bilge Scan to others.	Hata bildirerek, öneride bulunarak veya Bilge Scan'i başkalarına önererek de destek olabilirsiniz.
+Welcome_Greeting_Morning	Good morning	Günaydın
+Welcome_Greeting_Afternoon	Good afternoon	İyi günler
+Welcome_Greeting_Evening	Good evening	İyi akşamlar
+Welcome_Greeting_Night	Good night	İyi geceler
+Welcome_Greeting_Name_Format	{0}, {1}	{0}, {1}
+Welcome_Slogan1	Scan simply.	Kolayca tara.
+Welcome_Slogan2	Share freely.	Özgürce paylaş.
+Welcome_Subtitle	Scan, edit and share your documents. Everything stays on your computer.	Belgelerinizi tarayın, düzenleyin ve paylaşın. Her şey bilgisayarınızda kalır.
+Welcome_NewScan	New scan	Yeni tarama
+Welcome_NewScan_OpensWorkspace	Opens the scan workspace	Tarama alanını açar
+Welcome_StartScan	Start scanning	Taramayı başlat
+Welcome_Import	Import files	Dosya içe aktar
+Welcome_Import_Formats	PDF, JPEG, PNG, TIFF	PDF, JPEG, PNG, TIFF
+Welcome_Refresh	Refresh	Yenile
+Welcome_Refresh_Tip	Refresh the scanner list	Tarayıcı listesini yenile
+Welcome_QuickProfile	Quick profile	Hızlı profil
+Welcome_Profile_Document	Document · 300 DPI	Belge · 300 DPI
+Welcome_Profile_Photo	Photo · 600 DPI	Fotoğraf · 600 DPI
+Welcome_Profile_Duplex	Duplex	Çift taraflı
+Welcome_Duplex_Unknown	Scanner capabilities not yet confirmed.	Tarayıcı özellikleri henüz doğrulanmadı.
+Welcome_Duplex_Unsupported	Duplex: not supported by this scanner.	Çift taraflı: bu tarayıcı desteklemiyor.
+Welcome_Drop_Title	Drop files here	Dosyaları buraya bırakın
+Welcome_Drop_Pending	Drag-and-drop import arrives in phase P004.	Sürükle-bırak ile içe aktarma P004 aşamasında gelecek.
+Welcome_Footer_FreeOpenSource	Free and open source	Ücretsiz ve açık kaynak
+Welcome_Footer_PiaTip	Open piateknoloji.net in your web browser	piateknoloji.net adresini internet tarayıcınızda açar
+Welcome_Footer_Version_Format	Version {0}	Sürüm {0}
+Scanner_NotAvailable	Scanning is not available on this system	Bu sistemde tarama kullanılamıyor
+Scanner_Searching	Looking for scanners…	Tarayıcı aranıyor…
+Scanner_Ready	Ready	Hazır
+Scanner_Ready_Format	{0} is ready	{0} hazır
+Scanner_NotFound	No scanner found	Tarayıcı bulunamadı
+Scanner_NotFound_Hint	Connect a scanner, then press F4	Tarayıcıyı bağlayıp F4 ile yenileyin
+Scanner_Busy	Busy	Meşgul
+Scanner_Busy_Hint	The scanner is busy with another task	Tarayıcı başka bir işlemde
+Scanner_Scanning	Scanning	Taranıyor
+Scanner_Scanning_Format	Page {0} · {1:P0}	Sayfa {0} · {1:P0}
+Scanner_Scanning_Hint	Scan in progress	Tarama devam ediyor
+Onboarding_Title	Shall we get acquainted?	Tanışalım mı?
+Onboarding_Question	How would you like us to address you?	Size nasıl hitap etmemizi istersiniz?
+Onboarding_NamePlaceholder	Your name (optional)	Adınız (isteğe bağlı)
+Onboarding_Privacy	No account needed. Your name stays only on this computer and you can change or remove it in Settings.	Hesap gerekmez. Adınız yalnızca bu bilgisayarda saklanır; Ayarlar'dan değiştirebilir veya kaldırabilirsiniz.
+Onboarding_Start	Let's begin	Başlayalım
+Onboarding_Skip	Skip for now	Şimdilik atla
+Settings_Personal	Personalization	Kişiselleştirme
+Settings_DisplayName	How should we address you?	Size nasıl hitap edelim?
+Settings_DisplayName_Save	Save	Kaydet
+Settings_DisplayName_Remove	Remove name	Adı kaldır
+Settings_DisplayName_Hint	Used only in the greeting and stored only on this computer.	Yalnızca karşılamada kullanılır ve yalnızca bu bilgisayarda saklanır.
+Ws_Untitled	Untitled document	Adsız belge
+Ws_NoPages	no pages yet	henüz sayfa yok
+Ws_NotSaved	not saved	kaydedilmedi
+Ws_Saved	saved	kaydedildi
+Ws_DocSub_Format	{0} · {1}	{0} · {1}
+Ws_HomeTip	Back to the welcome screen (F9) — the document stays open	Karşılama ekranına dön (F9) — belge açık kalır
+Ws_HomeBusyTip	You can’t leave while scanning; wait or cancel (Esc)	Tarama sürerken karşılamaya dönülemez; bitmesini bekleyin veya iptal edin (Esc)
+Ws_ReadyTitle	Ready to scan	Taramaya hazır
+Ws_ReadyBody	Place the document on the glass, then press Scan.	Belgeyi cama yerleştirin ve Tara’ya basın.
+Ws_ThenScan	scan	tara
+Ws_ThenSave	save as PDF	PDF olarak kaydet
+Ws_FitPage	Fit	Sığdır
+Ws_FitWidth	Width	Genişlik
+Ws_Shelf	Shelf	Belge rafı
+Ws_ShelfToggle	Document shelf (F7)	Belge rafı (F7)
+Ws_ShelfClose	Close the shelf (F7)	Rafı kapat (F7)
+Ws_ShelfResize	Drag to resize the shelf	Rafın genişliğini ayarlamak için sürükleyin
+Ws_ThumbSize	Thumbnail size	Küçük resim boyutu
+Ws_ThumbSmall	Small thumbnails	Küçük
+Ws_ThumbMedium	Medium thumbnails	Orta
+Ws_ThumbLarge	Large thumbnails	Büyük
+Ws_AllPages	All pages	Tüm sayfalar
+Ws_AllPagesTip	Show all pages in a grid	Tüm sayfaları ızgarada göster
+Ws_GridHint	Click to open · Ctrl/Shift+click to select	Açmak için tıklayın · seçmek için Ctrl/Shift+tık
+Ws_CloseGrid	Close the grid (Esc)	Izgarayı kapat (Esc)
+Ws_GroupTitle_Format	Scan {0}	Tarama {0}
+Ws_GroupSum_Format	{0} pages	{0} sayfa
+Ws_GroupToggle	Open or close this scan group	Bu tarama grubunu aç veya kapat
+Ws_DragHint	Drag to reorder (P003)	Sürükleyerek sıralama (P003)
+Ws_GoTo	Go to	Git
+Ws_GoToTip	Go to page number (Enter)	Sayfa numarasına git (Enter)
+Ws_ShelfEmptyTitle	The shelf is empty	Raf boş
+Ws_ShelfEmptyBody	Each scan is added as its own group. Groups form one document.	Her tarama rafa ayrı bir grup olarak eklenir. Gruplar tek belgedir.
+Ws_Selected_Format	{0} pages selected	{0} sayfa seçili
+Ws_ClearSelection	Clear selection (Esc)	Seçimi kaldır (Esc)
+Ws_Rotate	Rotate	Döndür
+Ws_Delete	Delete	Sil
+Ws_SplitOff	Split off	Ayrı belge
+Ws_SplitOffTip	Make the selected pages a separate document	Seçili sayfaları ayrı belge yap
+Ws_Separator	Separator	Ayraç
+Ws_SeparatorTip	Insert a PDF separator before the selection	Seçimden önce PDF ayıracı ekle
+Ws_PickScanner	Choose scanner	Tarayıcı seç
+Ws_NoScanner	No scanner	Tarayıcı yok
+Ws_PickProfile	Choose profile (F6)	Profil seç (F6)
+Ws_Profile_Document	Document	Belge
+Ws_Profile_Photo	Photo	Fotoğraf
+Ws_Profile_Custom	Custom	Özel
+Ws_ProfileChip_Format	{0} · {1}	{0} · {1}
+Ws_Scan	Scan	Tara
+Ws_AddPages	Add pages	Sayfa ekle
+Ws_ScanTip	Scan pages (F2)	Sayfa tara (F2)
+Ws_ScanSettings	Scan settings	Tarama ayarları
+Ws_ScanSettingsTip	Scan settings (F6)	Tarama ayarları (F6)
+Ws_Advanced	Advanced settings	Gelişmiş ayarlar
+Ws_AdvancedSum	Brightness · contrast · blank pages	Parlaklık · kontrast · boş sayfa
+Ws_Remember	Your choices are remembered for the next scan.	Seçimleriniz bir sonraki tarama için hatırlanır.
+Ws_Scope	Scope	Kapsam
+Ws_ScopeTip	What to save	Kaydetme kapsamı
+Ws_ScopeAll	All pages	Tüm sayfalar
+Ws_ScopeSelected	Selected pages	Seçili sayfalar
+Ws_ScopeGroup_Format	Selected scan group ({0})	Seçili tarama grubu ({0})
+Ws_ScopeShortAll	All	Tümü
+Ws_ScopeShortSelected_Format	Selected ({0})	Seçili ({0})
+Ws_SavePdf	Save as PDF	PDF olarak kaydet
+Ws_SavePdfTip	Save as PDF (F8)	PDF olarak kaydet (F8)
+Ws_SaveImage	Image	Resim
+Ws_SaveImageTip	Save as image (JPEG, PNG, TIFF)	Resim olarak kaydet (JPEG, PNG, TIFF)
+Ws_Print	Print	Yazdır
+Ws_More	More actions	Diğer işlemler
+Ws_More_Ocr	Text recognition (OCR)	Metin tanıma (OCR)
+Ws_More_Compress	Compress PDF	PDF sıkıştır
+Ws_More_Split	Split PDF	PDF böl
+Ws_Pages_Format	{0} pages	{0} sayfa
+Ws_PagesSel_Format	{0} pages · {1} selected	{0} sayfa · {1} seçili
+Ws_DemoState	Demo pages — not real scans	Demo sayfalar — gerçek tarama değil
+Welcome_Continue	Continue document	Belgeye devam et
+Welcome_Continue_Format	{0} · {1} pages · not saved	{0} · {1} sayfa · kaydedilmedi
+Welcome_ContinueBtn	Continue	Devam et
+Confirm_Title	You have an unsaved document	Kaydedilmemiş belge var
+Confirm_Body_Format	“{0}” ({1} pages) has not been saved. What would you like to do before starting a new scan?	“{0}” ({1} sayfa) henüz kaydedilmedi. Yeni bir taramaya başlamadan önce ne yapmak istersiniz?
+Confirm_SaveThenNew	Save as PDF, then new document	PDF olarak kaydet, sonra yeni belge
+Confirm_Continue	Continue document	Belgeye devam et
+Confirm_Cancel	Cancel	Vazgeç
+Confirm_Discard	Close without saving…	Kaydetmeden kapat…
+Confirm_Note	“Close without saving” asks again. Bilge Scan never deletes a document silently.	“Kaydetmeden kapat” ayrıca onay ister. Bilge Scan belgeyi hiçbir zaman sessizce silmez.
+Discard_Title	Close without saving?	Kaydetmeden kapatılsın mı?
+Discard_Body_Format	The {0} pages of “{1}” will be removed from Bilge Scan. This cannot be undone.	“{1}” belgesinin {0} sayfası Bilge Scan’den kaldırılacak. Bu işlem geri alınamaz.
+Discard_Confirm	Yes, close without saving	Evet, kaydetmeden kapat
+Discard_Back	Go back	Geri dön
+Stat_Unsaved	Not saved	Kaydedilmedi
+Stat_Saved	Saved	Kaydedildi
+Format_Jpeg	JPEG — small file	JPEG — küçük dosya
+Format_Png	PNG — lossless	PNG — kayıpsız
+Format_Tiff	TIFF — multi-page archive	TIFF — çok sayfalı arşiv
+Ws_ImageMenuTitle	Save as image	Resim olarak kaydet
+Ws_ScopeNote	Saving only part of the document does not mark the whole document as saved.	Belgenin yalnızca bir bölümünü kaydetmek tüm belgeyi kaydedilmiş saymaz.
+Ws_Scanning	Scanning…	Taranıyor…
+Ws_ScanningCount_Format	{0} pages received	{0} sayfa alındı
+Ws_Cancel	Cancel	İptal
+Ws_Source	Source	Kaynak
+Ws_Sides	Sides	Taraf
+Ws_Dpi	Resolution	Çözünürlük
+Ws_Color	Colour	Renk
+Ws_Paper	Paper size	Kâğıt boyutu
+Ws_Scanner	Scanner	Tarayıcı
+Ws_Connection	Connection	Bağlantı
+Ws_Profiles	Profiles	Profiller
+Ws_CloseCard	Close (F6)	Kapat (F6)
+Ws_PageCell_Format	Page {0}	Sayfa {0}
+Ws_PageCellSelected_Format	Page {0}, selected	Sayfa {0}, seçili
+Scanner_ScanningPage_Format	Page {0}	Sayfa {0}
+Scanner_Starts_Format	Scan with {0}	{0} ile tara
+Ws_Searching	Looking for scanners…	Tarayıcı aranıyor…
+Ws_NotFoundTitle	No scanner found	Tarayıcı bulunamadı
+Ws_NotFoundBody	Make sure the scanner is on and connected, then press F4 to refresh.	Tarayıcının açık ve bağlı olduğunu kontrol edin, ardından F4 ile yenileyin.
+Ws_NotAvailableBody	Scanning is not available on this system yet.	Bu sistemde tarama henüz kullanılamıyor.
+Ws_ReadyDevice_Format	{0} is ready. Place the document on the glass or in the feeder.	{0} hazır. Belgeyi cama veya besleyiciye yerleştirin.
+Ws_ScanNoDeviceTip	No scanner — press F4 to refresh	Tarayıcı yok — F4 ile yenileyin
+Ws_ScanBusyTip	A scan is already running	Tarama zaten sürüyor
+Ws_RefreshTip	Refresh scanners (F4)	Tarayıcıları yenile (F4)
+Ws_ScannedCount_Format	{0} pages received	{0} sayfa alındı
+Ws_CancelScanTip	Cancel the scan (Esc) — received pages are kept	Taramayı iptal et (Esc) — alınan sayfalar korunur
+Ws_Dismiss	Close	Kapat
+Ws_Unsupported	Not supported by this scanner	Bu tarayıcı desteklemiyor
+Scan_Done_Format	Scan finished — {0} pages added	Tarama tamamlandı — {0} sayfa eklendi
+Scan_Cancelled_Format	Scan cancelled — {0} pages kept	Tarama iptal edildi — {0} sayfa korundu
+Scan_NoPages	No page was received	Hiç sayfa alınmadı
+Scan_NoPages_Body	Check that the document is in place and try again.	Belgenin yerinde olduğunu kontrol edip yeniden deneyin.
+ScanErr_NoDevicesFound	No scanner found	Tarayıcı bulunamadı
+ScanErr_DeviceOffline	The scanner is off or disconnected	Tarayıcı kapalı veya bağlantısı kesildi
+ScanErr_FeederEmpty	The feeder is empty	Besleyici boş
+ScanErr_PaperJam	Paper jam	Kâğıt sıkıştı
+ScanErr_DeviceBusy	The scanner is busy	Tarayıcı meşgul
+ScanErr_CoverOpen	The scanner cover is open	Tarayıcı kapağı açık
+ScanErr_Cancelled	Scan cancelled	Tarama iptal edildi
+ScanErr_DriverError	Scanner driver error	Tarayıcı sürücüsü hatası
+ScanErr_UnsupportedSetting	The scanner does not support these settings	Tarayıcı bu ayarları desteklemiyor
+ScanErr_StorageError	The scanned page could not be saved to disk	Taranan sayfa diske yazılamadı
+ScanErr_Unknown	Scan failed	Tarama başarısız oldu
+ScanErr_Kept_Format	{0} pages scanned before the error are kept.	Hatadan önce taranan {0} sayfa korundu.
+ScanErr_CheckOrder	Check the paper order, put the remaining pages back and press Add pages.	Kâğıt sırasını kontrol edin, kalan sayfaları yeniden yerleştirip Sayfa ekle’ye basın.
+ScanErr_Retry	Check the scanner and try again.	Tarayıcıyı kontrol edip yeniden deneyin.
+Exit_Title	Close Bilge Scan?	Bilge Scan kapatılsın mı?
+Exit_Body_Format	“{1}” has {0} unsaved pages. Saving arrives in P004; if you close now these pages are removed.	“{1}” belgesinde kaydedilmemiş {0} sayfa var. Kaydetme P004’te gelecek; şimdi kapatırsanız bu sayfalar silinir.
+Exit_Confirm	Close and remove pages	Kapat ve sayfaları sil
+Exit_Back	Keep working	Çalışmaya devam et

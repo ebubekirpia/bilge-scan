@@ -1,0 +1,1168 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BilgeScan.App.ViewModels"
+             xmlns:c="using:BilgeScan.App.Controls"
+             xmlns:l="using:BilgeScan.App.Localization"
+             xmlns:s="using:BilgeScan.App.Services"
+             xmlns:doc="using:BilgeScan.Core.Documents"
+             xmlns:core="using:BilgeScan.Core.Scanning"
+             x:Class="BilgeScan.App.Views.WorkspaceView"
+             x:DataType="vm:MainWindowViewModel">
+  <!--
+    Stüdyo Çalışma Alanı (P001R1 nihai tasarım): ortada önizleme, sağda açılıp kapanan ve genişliği ayarlanan
+    belge rafı, altta iki yüzen çubuk (tarama çubuğu + hızlı işlem çubuğu). Çubuklar belgenin üstüne binmez:
+    önizleme, üst çubuk ile alt bant arasındaki alanı kullanır.
+    Ayrıntılar / details: docs/design/P001R1/ScanWorkspace/Final/README.md
+  -->
+  <UserControl.Styles>
+    <!-- Cihazın desteklemediği seçenekler devre dışı / options the device does not support are disabled -->
+    <Style Selector="ListBox.wsSeg ListBoxItem" x:DataType="vm:OptionItem">
+      <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
+      <Setter Property="ToolTip.Tip" Value="{Binding ToolTip}" />
+      <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+    </Style>
+    <Style Selector="ComboBox.opt ComboBoxItem" x:DataType="vm:OptionItem">
+      <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
+      <Setter Property="ToolTip.Tip" Value="{Binding ToolTip}" />
+    </Style>
+  </UserControl.Styles>
+
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <!--
+        P010A: Stüdyo Çalışma Alanı'na özgü sıcak kağıt/mürekkep/amber DNA'sı (karşılamadaki ile aynı dil).
+        Yalnızca açık temada (Light) geçerlidir; koyu tema anahtarları burada tanımlanmaz, bu yüzden D-041'e
+        uygun biçimde değişmeden global Tokens.axaml'daki koyu tema değerlerine düşer. Bu sözlük yalnızca
+        WorkspaceView kapsamındadır; global Bs.W.* ve dolayısıyla karşılama/onay/düzenleyici/ayarlar etkilenmez.
+        P010A: workspace-only warm paper/ink/amber DNA (same language as the welcome screen). Defined for the
+        Light theme only — no Dark entries here, so dark falls through unchanged to the global Tokens.axaml
+        values, matching D-041. Scoped to WorkspaceView only; the global Bs.W.* tokens (and therefore welcome,
+        confirm dialog, editor, settings) are untouched.
+      -->
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Bs.W.Background" Color="#F5F2EC" />
+          <SolidColorBrush x:Key="Bs.W.Ink" Color="#2E2420" />
+          <SolidColorBrush x:Key="Bs.W.Muted" Color="#6E5B4C" />
+          <SolidColorBrush x:Key="Bs.W.AccentText" Color="#9C5F22" />
+          <SolidColorBrush x:Key="Bs.W.Glass" Color="#B3FFFBF2" />
+          <SolidColorBrush x:Key="Bs.W.GlassBorder" Color="#332A1F12" />
+          <SolidColorBrush x:Key="Bs.W.Chip" Color="#26C28A39" />
+          <SolidColorBrush x:Key="Bs.W.Chip2" Color="#142A1F12" />
+          <SolidColorBrush x:Key="Bs.W.Dash" Color="#66C28A39" />
+          <SolidColorBrush x:Key="Bs.W.Hair" Color="#262A1F12" />
+          <SolidColorBrush x:Key="Bs.W.Mark" Color="#8C2E2420" />
+          <SolidColorBrush x:Key="Bs.W.Kbd" Color="#402A1F12" />
+          <SolidColorBrush x:Key="Bs.W.InkButton" Color="#2E2420" />
+          <Color x:Key="Bs.W.GlowColor">#26F0E6CC</Color>
+          <Color x:Key="Bs.W.Glow2Color">#1AC28A39</Color>
+          <SolidColorBrush x:Key="Bs.W.Dock" Color="#E6FFFBF2" />
+          <SolidColorBrush x:Key="Bs.W.Panel" Color="#80FFFBF2" />
+          <SolidColorBrush x:Key="Bs.W.Solid" Color="#FFFDF8" />
+          <SolidColorBrush x:Key="Bs.W.Field" Color="#D9FFFBF2" />
+          <SolidColorBrush x:Key="Bs.W.PrimaryGradient" Color="#946022" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+
+    <!-- Raf ve ızgaradaki sayfa hücresi / page cell on the shelf and grid -->
+    <DataTemplate x:Key="CellTemplate" x:DataType="vm:ShelfCell">
+      <Button Classes="thumbCell" Classes.chosen="{Binding Page.IsSelected}" Classes.current="{Binding Page.IsCurrent}"
+              Click="OnCellClick" ToolTip.Tip="{Binding Page.Label}"
+              AutomationProperties.Name="{Binding Page.Label}">
+        <StackPanel Spacing="4">
+          <Panel>
+            <Border Classes="paper" Width="{Binding ThumbWidth}" Height="{Binding ThumbHeight}">
+              <!-- Döndürme tahribatsızdır: yalnızca görüntülenirken uygulanır / rotation is display-only -->
+              <LayoutTransformControl HorizontalAlignment="Center" VerticalAlignment="Center">
+                <LayoutTransformControl.LayoutTransform>
+                  <RotateTransform Angle="{Binding Page.Rotation}" />
+                </LayoutTransformControl.LayoutTransform>
+                <Panel>
+                  <Image Source="{Binding Page.Thumbnail}" Stretch="UniformToFill" IsVisible="{Binding !Page.IsQuarterTurned}"
+                         Width="{Binding ThumbWidth}" Height="{Binding ThumbHeight}"
+                         RenderOptions.BitmapInterpolationMode="MediumQuality" />
+                  <Image Source="{Binding Page.Thumbnail}" Stretch="Uniform" IsVisible="{Binding Page.IsQuarterTurned}"
+                         Width="{Binding ThumbHeight}" Height="{Binding ThumbWidth}"
+                         RenderOptions.BitmapInterpolationMode="MediumQuality" />
+                </Panel>
+              </LayoutTransformControl>
+            </Border>
+            <Border Classes="pick" IsVisible="{Binding Page.IsSelected}">
+              <c:StrokeIcon Data="{StaticResource Icon.Check}" />
+            </Border>
+            <!-- Sürükle-bırak hedef çizgisi / drop marker -->
+            <Border Classes="dropMark" HorizontalAlignment="Left" IsVisible="{Binding Page.IsDropBefore}" />
+            <Border Classes="dropMark" HorizontalAlignment="Right" IsVisible="{Binding Page.IsDropAfter}" />
+          </Panel>
+          <StackPanel Orientation="Horizontal" Spacing="3" HorizontalAlignment="Center">
+            <TextBlock Classes="num" Text="{Binding Page.Number}" />
+            <!-- Ayraç: bu sayfadan sonra PDF bölünür (sayfa değildir) / separator marker -->
+            <c:StrokeIcon Data="{StaticResource Icon.Separator}" Width="12" Height="12" IsVisible="{Binding Page.HasSeparatorAfter}"
+                          Foreground="{DynamicResource Bs.W.AccentText}" ToolTip.Tip="{l:Tr Ws_SeparatorMark}" />
+            <!-- P018A: otomatik bulunan boş sayfa adayı; bilgi amaçlıdır, hiçbir şeyi silmez -->
+            <c:StrokeIcon Data="{StaticResource Icon.Info}" Width="12" Height="12" IsVisible="{Binding Page.IsBlankCandidate}"
+                          Foreground="{DynamicResource Bs.W.AccentText}" ToolTip.Tip="{l:Tr Page_BlankCandidateTip}"
+                          AutomationProperties.Name="{l:Tr Page_BlankCandidateTip}" />
+          </StackPanel>
+        </StackPanel>
+      </Button>
+    </DataTemplate>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <Panel x:Name="Root" Background="{DynamicResource Bs.W.Background}" ClipToBounds="True">
+    <!-- Arka plan ışıkları / ambient glows -->
+    <Ellipse Width="900" Height="900" HorizontalAlignment="Right" VerticalAlignment="Top"
+             Margin="0,-420,-260,0" IsHitTestVisible="False">
+      <Ellipse.Fill>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="{DynamicResource Bs.W.GlowColor}" />
+          <GradientStop Offset="1" Color="Transparent" />
+        </RadialGradientBrush>
+      </Ellipse.Fill>
+    </Ellipse>
+    <Ellipse Width="900" Height="900" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+             Margin="-320,0,0,-520" IsHitTestVisible="False">
+      <Ellipse.Fill>
+        <RadialGradientBrush>
+          <GradientStop Offset="0" Color="{DynamicResource Bs.W.Glow2Color}" />
+          <GradientStop Offset="1" Color="Transparent" />
+        </RadialGradientBrush>
+      </Ellipse.Fill>
+    </Ellipse>
+
+    <DockPanel>
+      <!-- ============================================================ Üst çubuk / top bar -->
+      <Grid x:Name="TopBar" DockPanel.Dock="Top" Height="52" Margin="10,0,12,0"
+            ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto,Auto" ColumnSpacing="10">
+        <Button x:Name="BrandButton" Classes="ws ghost" Height="40" Padding="6,0,10,0"
+                Command="{Binding GoHomeCommand}" ToolTip.Tip="{Binding BrandToolTip}"
+                AutomationProperties.Name="{Binding BrandToolTip}">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <c:StrokeIcon Data="{StaticResource Icon.ChevronLeft}" Foreground="{DynamicResource Bs.W.Muted}" />
+            <!-- P010A: karşılamadaki 3D baykuş kesiti, marka alanında kompakt boyutta / the welcome screen's
+                 3D owl cutout, compact-sized for the brand area; same asset, no new image. -->
+            <Image x:Name="BrandOwlImage" Source="avares://BilgeScan/Assets/PaperDevice/bilge-owl-3d-cutout.png" Height="30"
+                   RenderOptions.BitmapInterpolationMode="HighQuality" />
+            <!-- P010A: marka metni yalnızca burada Fraunces Bold (karşılamayla aynı); diğer çalışma alanı
+                 metinleri okunur arayüz yazı tipinde kalır / brand text only, Fraunces Bold (same as welcome);
+                 every other workspace label stays on the legible UI font. -->
+            <TextBlock x:Name="BrandWordmarkText" Text="Bilge Scan"
+                       FontFamily="avares://BilgeScan/Assets/Fonts/Fraunces-Bold.ttf#Fraunces" FontSize="16"
+                       FontWeight="Bold" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <Border Grid.Column="1" Classes="sep" />
+        <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="1">
+          <TextBlock x:Name="DocumentTitleText" Text="{Binding DocumentTitle}" FontWeight="Bold" FontSize="14"
+                     TextTrimming="CharacterEllipsis" />
+          <TextBlock x:Name="DocumentSubtitleText" Classes="muted" Text="{Binding DocumentSubtitle}" FontSize="12"
+                     TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <Border Grid.Column="3" Classes="samplePill" IsVisible="{Binding IsDemoContent}">
+          <TextBlock x:Name="DemoBadgeText" Text="{l:Tr Demo_Badge}" />
+        </Border>
+        <!-- P009D: rahatsız etmeyen güncelleme göstergesi; sahneyi kaydırmaz, Ayarlar düğmesinin yanında aynı köşede.
+             Unobtrusive update indicator, same corner as Settings, no scene shift. -->
+        <Panel Grid.Column="4" x:Name="WorkspaceUpdateIndicatorPanel" IsVisible="{Binding ShowUpdateIndicator}">
+          <Button x:Name="WorkspaceUpdateIndicatorButton" Classes="ws ghost small" Width="36" Height="36"
+                  CornerRadius="18" Command="{Binding OpenUpdateSettingsCommand}"
+                  ToolTip.Tip="{Binding UpdateIndicatorText}" AutomationProperties.Name="{Binding UpdateIndicatorText}">
+            <c:StrokeIcon Data="{StaticResource Icon.FileOutput}" Width="16" Height="16" />
+          </Button>
+          <Ellipse Width="8" Height="8" Fill="{DynamicResource Bs.Warning}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                   Margin="0,-1,-1,0" IsHitTestVisible="False" />
+        </Panel>
+        <Button Grid.Column="5" x:Name="WorkspaceSettingsButton" Classes="ws ghost small" Width="36" Height="36"
+                CornerRadius="18" Command="{Binding OpenSettingsCommand}"
+                ToolTip.Tip="{l:Tr Toolbar_Settings}" AutomationProperties.Name="{l:Tr Toolbar_Settings}">
+          <c:StrokeIcon Data="{StaticResource Icon.Settings}" Width="17" Height="17" />
+        </Button>
+        <Button Grid.Column="6" x:Name="WorkspacePiaLogoButton" Classes="ws ghost" Height="36" Padding="3,0"
+                Command="{Binding OpenPiaWebsiteCommand}" ToolTip.Tip="{l:Tr Welcome_Footer_PiaTip}" AutomationProperties.Name="PİA Teknoloji">
+          <Viewbox Width="56" Opacity="0.72" Stretch="Uniform">
+                <Panel Width="739.05" Height="261.49">
+                  <Path Fill="{DynamicResource Bs.W.Muted}"
+                        Data="F0 M19.580 48.094A31.700 31.700 0 0 1 51.280 16.394L231.080 16.394A63.100 63.100 0 0 1 294.180 79.494A63.100 63.100 0 0 1 231.080 142.594L79.100 142.594A31.400 31.400 0 0 0 47.700 173.994L47.700 243.744A1.300 1.300 0 0 1 46.400 245.044L17.300 245.044A1.300 1.300 0 0 1 16.000 243.744L16.000 173.994A63.100 63.100 0 0 1 79.100 110.894L231.080 110.894A31.400 31.400 0 0 0 262.480 79.494A31.400 31.400 0 0 0 231.080 48.094L19.580 48.094Z M356.820 19.794A3.400 3.400 0 0 1 360.220 16.394L387.220 16.394A3.400 3.400 0 0 1 390.620 19.794L390.620 41.394A3.400 3.400 0 0 1 387.220 44.794L360.220 44.794A3.400 3.400 0 0 1 356.820 41.394ZM356.820 64.294A3.400 3.400 0 0 1 360.220 60.894L387.220 60.894A3.400 3.400 0 0 1 390.620 64.294L390.620 177.894A3.400 3.400 0 0 1 387.220 181.294L360.220 181.294A3.400 3.400 0 0 1 356.820 177.894Z M568.742 28.609A29.600 29.600 0 0 1 617.218 28.609L722.816 179.248A1.300 1.300 0 0 1 721.751 181.294L686.436 181.294A1.300 1.300 0 0 1 685.372 180.740L596.910 54.547A4.800 4.800 0 0 0 589.050 54.547L500.588 180.740A1.300 1.300 0 0 1 499.524 181.294L464.209 181.294A1.300 1.300 0 0 1 463.144 179.248Z M96.830 216.344A1.300 1.300 0 0 1 98.130 215.044L123.080 215.044A1.300 1.300 0 0 1 124.380 216.344L124.380 218.544A1.300 1.300 0 0 1 123.080 219.844L113.505 219.844L113.505 243.744A1.300 1.300 0 0 1 112.205 245.044L109.005 245.044A1.300 1.300 0 0 1 107.705 243.744L107.705 219.844L98.130 219.844A1.300 1.300 0 0 1 96.830 218.544Z M172.580 216.344A1.300 1.300 0 0 1 173.880 215.044L195.580 215.044A1.300 1.300 0 0 1 196.880 216.344L196.880 218.544A1.300 1.300 0 0 1 195.580 219.844L178.380 219.844L178.380 227.394L193.180 227.394A1.300 1.300 0 0 1 194.480 228.694L194.480 230.894A1.300 1.300 0 0 1 193.180 232.194L178.380 232.194L178.380 240.244L195.580 240.244A1.300 1.300 0 0 1 196.880 241.544L196.880 243.744A1.300 1.300 0 0 1 195.580 245.044L173.880 245.044A1.300 1.300 0 0 1 172.580 243.744Z M246.680 216.344A1.300 1.300 0 0 1 247.980 215.044L250.980 215.044A1.300 1.300 0 0 1 252.280 216.344L252.280 228.186A1.000 1.000 0 0 0 253.986 228.895L267.627 215.306A0.900 0.900 0 0 1 268.262 215.044L272.683 215.044A0.900 0.900 0 0 1 273.310 216.589L261.953 227.630A0.500 0.500 0 0 0 261.910 228.298L273.988 243.586A0.900 0.900 0 0 1 273.282 245.044L268.846 245.044A0.900 0.900 0 0 1 268.150 244.715L257.947 232.283A0.800 0.800 0 0 0 256.766 232.222L252.576 236.371A1.000 1.000 0 0 0 252.280 237.081L252.280 243.744A1.300 1.300 0 0 1 250.980 245.044L247.980 245.044A1.300 1.300 0 0 1 246.680 243.744Z M322.830 216.344A1.300 1.300 0 0 1 324.130 215.044L327.880 215.044A1.300 1.300 0 0 1 328.880 215.514L346.320 236.526L346.320 216.344A1.300 1.300 0 0 1 347.620 215.044L350.820 215.044A1.300 1.300 0 0 1 352.120 216.344L352.120 243.744A1.300 1.300 0 0 1 350.820 245.044L347.070 245.044A1.300 1.300 0 0 1 346.070 244.574L328.630 223.562L328.630 243.744A1.300 1.300 0 0 1 327.330 245.044L324.130 245.044A1.300 1.300 0 0 1 322.830 243.744Z M400.330 230.044A16.450 15.300 0 1 0 433.230 230.044A16.450 15.300 0 1 0 400.330 230.044ZM406.480 230.044A10.300 10.250 0 1 0 427.080 230.044A10.300 10.250 0 1 0 406.480 230.044Z M481.830 216.344A1.300 1.300 0 0 1 483.130 215.044L486.330 215.044A1.300 1.300 0 0 1 487.630 216.344L487.630 240.244L504.590 240.244A1.300 1.300 0 0 1 505.890 241.544L505.890 243.744A1.300 1.300 0 0 1 504.590 245.044L483.130 245.044A1.300 1.300 0 0 1 481.830 243.744Z M550.830 230.044A16.450 15.300 0 1 0 583.730 230.044A16.450 15.300 0 1 0 550.830 230.044ZM556.980 230.044A10.300 10.250 0 1 0 577.580 230.044A10.300 10.250 0 1 0 556.980 230.044Z M643.280 216.344A1.300 1.300 0 0 1 644.580 215.044L653.587 215.044A1.300 1.300 0 0 1 654.887 216.337L654.980 234.394A11.700 11.100 0 0 1 631.580 234.394L637.730 234.394A5.550 6.300 0 0 0 648.830 234.394L648.830 219.844L644.580 219.844A1.300 1.300 0 0 1 643.280 218.544Z M705.830 216.344A1.300 1.300 0 0 1 707.130 215.044L720.490 215.044A1.300 1.300 0 0 1 721.790 216.344L721.790 218.544A1.300 1.300 0 0 1 720.490 219.844L716.710 219.844L716.710 240.244L720.490 240.244A1.300 1.300 0 0 1 721.790 241.544L721.790 243.744A1.300 1.300 0 0 1 720.490 245.044L707.130 245.044A1.300 1.300 0 0 1 705.830 243.744L705.830 241.544A1.300 1.300 0 0 1 707.130 240.244L710.910 240.244L710.910 219.844L707.130 219.844A1.300 1.300 0 0 1 705.830 218.544ZM710.910 208.294A1.400 1.400 0 0 1 712.310 206.894L715.410 206.894A1.400 1.400 0 0 1 716.810 208.294L716.810 210.344A1.400 1.400 0 0 1 715.410 211.744L712.310 211.744A1.400 1.400 0 0 1 710.910 210.344Z M694.651 30.594A14.200 14.200 0 1 0 723.051 30.594A14.200 14.200 0 1 0 694.651 30.594ZM696.951 30.594A11.900 11.900 0 1 0 720.751 30.594A11.900 11.900 0 1 0 696.951 30.594ZM704.151 23.994L708.651 23.994A3.900 3.900 0 0 1 712.551 27.894A3.900 3.900 0 0 1 708.651 31.794L710.203 31.794L713.362 36.889A0.200 0.200 0 0 1 713.192 37.194L710.662 37.194A0.200 0.200 0 0 1 710.492 37.099L707.203 31.794L706.501 31.794L706.501 37.194L704.151 37.194ZM706.501 26.344L708.651 26.344A1.550 1.550 0 0 1 710.201 27.894A1.550 1.550 0 0 1 708.651 29.444L706.501 29.444Z" />
+                </Panel>
+              </Viewbox>
+        </Button>
+      </Grid>
+
+      <!-- ============================================================ Alt bant / bottom band -->
+      <!-- Dar pencerede tarama çubuğu ve işlem çubuğu alt alta sarılır; hiçbir işlev kaybolmaz (P007B) -->
+      <WrapPanel x:Name="BottomBand" DockPanel.Dock="Bottom" Orientation="Horizontal" ItemSpacing="12" LineSpacing="10"
+                 HorizontalAlignment="Center" Margin="16,10,16,16">
+
+        <!-- Tarama çubuğu / scan dock -->
+        <Border x:Name="ScanDock" Classes="dock">
+          <Panel>
+            <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="6" IsVisible="{Binding !IsScanInProgress}">
+              <Button x:Name="ScannerPill" Classes="ws ghost" Height="40" MaxWidth="230"
+                      IsEnabled="{Binding CanPickScanner}" Command="{Binding ToggleScanSettingsCommand}"
+                      ToolTip.Tip="{Binding ScannerPillToolTip}" AutomationProperties.Name="{l:Tr Ws_PickScanner}"
+                      AutomationProperties.HelpText="{Binding ScannerPillToolTip}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Panel Width="8" Height="8" VerticalAlignment="Center">
+                    <Border Classes="dot" Background="{DynamicResource Bs.W.StatusIdle}" />
+                    <Border Classes="dot" Background="{DynamicResource Bs.W.StatusWarn}" IsVisible="{Binding IsScannerPillSearching}" />
+                    <Border Classes="dot" Background="{DynamicResource Bs.W.StatusOk}" IsVisible="{Binding IsScannerPillReady}" />
+                  </Panel>
+                  <TextBlock x:Name="ScannerPillText" Text="{Binding ScannerPillText}" FontWeight="SemiBold"
+                             VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <c:StrokeIcon Data="{StaticResource Icon.ChevronDown}" Width="14" Height="14" />
+                </StackPanel>
+              </Button>
+              <Border Classes="sep dockSep" />
+              <Button x:Name="ProfilePill" Classes="ws ghost" Height="40" Command="{Binding ToggleScanSettingsCommand}"
+                      ToolTip.Tip="{l:Tr Ws_PickProfile}" AutomationProperties.Name="{l:Tr Ws_PickProfile}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <c:StrokeIcon Data="{StaticResource Icon.FileScan}" Width="15" Height="15" />
+                  <TextBlock x:Name="ProfileChipText" Text="{Binding ProfileChipText}" VerticalAlignment="Center"
+                             MaxWidth="150" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding ProfileChipText}" />
+                  <c:StrokeIcon Data="{StaticResource Icon.ChevronDown}" Width="14" Height="14" />
+                </StackPanel>
+              </Button>
+              <Button x:Name="ScanButton" Classes="primary" Command="{Binding StartScanCommand}"
+                      ToolTip.Tip="{Binding ScanToolTip}" ToolTip.ShowOnDisabled="True"
+                      AutomationProperties.Name="{Binding ScanButtonText}"
+                      AutomationProperties.HelpText="{Binding ScanToolTip}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <c:StrokeIcon Data="{StaticResource Icon.Scan}" Width="19" Height="19" />
+                  <TextBlock x:Name="ScanButtonText" Text="{Binding ScanButtonText}" VerticalAlignment="Center" />
+                  <Border Classes="kbd onAccent">
+                    <TextBlock Text="{x:Static s:AppShortcuts.NewScanText}" />
+                  </Border>
+                </StackPanel>
+              </Button>
+              <Button x:Name="WorkspaceImportButton" Classes="ws ghost" Height="40"
+                      Command="{Binding ImportFilesCommand}" ToolTip.Tip="{l:Tr Import_Tip}" ToolTip.ShowOnDisabled="True"
+                      AutomationProperties.Name="{l:Tr Ws_ImportFiles}">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <c:StrokeIcon Data="{StaticResource Icon.Import}" Width="16" Height="16" />
+                  <TextBlock Text="{l:Tr Ws_ImportFiles}" VerticalAlignment="Center" />
+                  <Border Classes="kbd"><TextBlock Text="{x:Static s:AppShortcuts.ImportFilesText}" /></Border>
+                </StackPanel>
+              </Button>
+              <Button x:Name="ScanAutomationButton" Classes="ws ghost" Height="40" Padding="6,0"
+                      ToolTip.Tip="{l:Tr Automation_Title}" AutomationProperties.Name="{l:Tr Automation_Title}">
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                  <c:StrokeIcon Data="{StaticResource Icon.Sliders}" Width="16" Height="16" />
+                  <StackPanel VerticalAlignment="Center" Spacing="1">
+                    <TextBlock x:Name="SmartScanStatusText" Text="{Binding SmartScanSummary}" FontSize="11.5" />
+                    <TextBlock x:Name="AutosaveStatusText" Text="{Binding AutosaveSummary}" FontSize="11.5" />
+                  </StackPanel>
+                  <c:StrokeIcon Data="{StaticResource Icon.ChevronDown}" Width="12" Height="12" />
+                </StackPanel>
+                <Button.Flyout>
+                  <Flyout Placement="TopEdgeAlignedRight">
+                    <ScrollViewer MaxHeight="320" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                      <StackPanel x:Name="AutomationFlyoutContent" Width="306" Spacing="8">
+                        <TextBlock Text="{l:Tr Automation_Title}" FontWeight="Bold" FontSize="15" />
+                        <TextBlock Text="{l:Tr Automation_NoProfile}" TextWrapping="Wrap"
+                                   IsVisible="{Binding !HasSelectedProfile}" />
+                        <StackPanel IsVisible="{Binding HasSelectedProfile}" Spacing="6">
+                          <TextBlock Text="{Binding SelectedSavedProfile.Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                          <TextBlock Text="{Binding SmartScanSummary}" FontWeight="SemiBold" />
+                          <CheckBox x:Name="QuickDeskewBox" Content="{l:Tr Enhance_Deskew}"
+                                    IsChecked="{Binding SelectedAutomationRow.AutoDeskew, Mode=OneWay}"
+                                    Command="{Binding ToggleProfileAutoDeskewCommand}" CommandParameter="{Binding SelectedAutomationRow}" />
+                          <CheckBox x:Name="QuickCropBox" Content="{l:Tr Enhance_AutoCrop}"
+                                    IsChecked="{Binding SelectedAutomationRow.AutoCrop, Mode=OneWay}"
+                                    Command="{Binding ToggleProfileAutoCropCommand}" CommandParameter="{Binding SelectedAutomationRow}" />
+                          <CheckBox x:Name="QuickBlankBox" Content="{l:Tr Profile_AutoBlankDetect}"
+                                    IsChecked="{Binding SelectedAutomationRow.AutoBlankDetect, Mode=OneWay}"
+                                    Command="{Binding ToggleProfileAutoBlankDetectCommand}" CommandParameter="{Binding SelectedAutomationRow}" />
+                          <Separator />
+                          <TextBlock Text="{Binding AutosaveSummary}" FontWeight="SemiBold" />
+                          <CheckBox x:Name="QuickAutosaveBox" Content="{l:Tr Profile_Autosave_Enable}"
+                                    IsChecked="{Binding SelectedAutomationRow.IsAutosaveOn, Mode=OneWay}"
+                                    Command="{Binding ToggleProfileAutosaveCommand}" CommandParameter="{Binding SelectedAutomationRow}" />
+                          <TextBlock Text="{Binding AutosaveDestination}" TextWrapping="Wrap" FontSize="12"
+                                     ToolTip.Tip="{Binding AutosaveDestination}" />
+                          <WrapPanel ItemSpacing="6" LineSpacing="6">
+                            <Button Content="{l:Tr Profile_Autosave_PickFolder}" Command="{Binding ChangeProfileAutosaveFolderCommand}"
+                                    CommandParameter="{Binding SelectedAutomationRow}" />
+                            <Button Content="{Binding SelectedAutomationRow.AutosaveFormatText}" Command="{Binding CycleProfileAutosaveFormatCommand}"
+                                    CommandParameter="{Binding SelectedAutomationRow}" ToolTip.Tip="{l:Tr Profile_Autosave_FormatTip}" />
+                          </WrapPanel>
+                          <TextBlock Text="{l:Tr Automation_ApplyHint}" TextWrapping="Wrap" FontSize="12" />
+                          <Button x:Name="QuickApplyProfileButton" Content="{l:Tr Automation_Apply}"
+                                  Command="{Binding SelectProfileChipCommand}" CommandParameter="{Binding SelectedAutomationRow}" />
+                        </StackPanel>
+                      </StackPanel>
+                    </ScrollViewer>
+                  </Flyout>
+                </Button.Flyout>
+              </Button>
+              <Button x:Name="ShelfToggleButton" Classes="ws ghost round" Classes.on="{Binding IsThumbnailPanelVisible}"
+                      Command="{Binding ToggleThumbnailPanelCommand}"
+                      ToolTip.Tip="{l:Tr Ws_ShelfToggle}" AutomationProperties.Name="{l:Tr Ws_ShelfToggle}">
+                <c:StrokeIcon Data="{StaticResource Icon.PanelRight}" Width="17" Height="17" />
+              </Button>
+            </WrapPanel>
+
+            <!-- Tarama sürerken / while scanning -->
+            <StackPanel x:Name="ScanningPanel" Orientation="Horizontal" Spacing="10" IsVisible="{Binding IsScanInProgress}">
+              <StackPanel Width="300" Spacing="6" Margin="8,0" VerticalAlignment="Center">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock x:Name="ScanningTitleText" Text="{Binding ScanningTitle}" FontWeight="Bold" />
+                  <TextBlock x:Name="ScannedCountText" Grid.Column="1" Classes="muted" Text="{Binding ScannedCountText}"
+                             FontSize="12" />
+                </Grid>
+                <!-- Gerçek ilerleme yoksa belirsiz çubuk (sahte yüzde yok) / indeterminate unless real progress -->
+                <Panel Height="5">
+                  <ProgressBar IsVisible="{Binding HasRealProgress}" Minimum="0" Maximum="1"
+                               Value="{Binding ScanProgressValue}" Height="5" MinHeight="5" CornerRadius="3" />
+                  <!-- Hafif belirsiz çubuk: yalnızca dönüşüm animasyonu, yerleşim değişmez; yalnızca tarama sırasında -->
+                  <Border Classes="indet" IsVisible="{Binding !HasRealProgress}">
+                    <Border Classes="indetBar" Classes.run="{Binding IsScanInProgress}" />
+                  </Border>
+                </Panel>
+              </StackPanel>
+              <Button x:Name="CancelScanButton" Classes="ws" Height="40" CornerRadius="20"
+                      Command="{Binding CancelScanCommand}" ToolTip.Tip="{l:Tr Ws_CancelScanTip}"
+                      AutomationProperties.Name="{l:Tr Ws_Cancel}" Foreground="{DynamicResource Bs.W.StatusBad}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <c:StrokeIcon Data="{StaticResource Icon.Close}" />
+                  <TextBlock Text="{l:Tr Ws_Cancel}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                  <Border Classes="kbd"><TextBlock Text="Esc" /></Border>
+                </StackPanel>
+              </Button>
+            </StackPanel>
+          </Panel>
+        </Border>
+
+        <!-- Hızlı işlem çubuğu (yalnızca sayfa varken) / quick action bar (only with pages) -->
+        <Border x:Name="QuickBar" Classes="dock" Padding="14,7,7,7" IsVisible="{Binding HasPages}">
+          <WrapPanel Classes="quickRow" Orientation="Horizontal" LineSpacing="6">
+            <StackPanel MinWidth="96" MaxWidth="168" Spacing="1" Margin="0,0,4,0" VerticalAlignment="Center">
+              <TextBlock x:Name="QuickTitleText" Text="{Binding QuickTitle}" FontWeight="Bold"
+                         TextTrimming="CharacterEllipsis" />
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <Border Classes="dot" Width="7" Height="7" Background="{DynamicResource Bs.W.WarnDot}"
+                        IsVisible="{Binding IsDocumentDirty}" />
+                <TextBlock x:Name="QuickStateText" Classes="muted" Text="{Binding QuickState}" FontSize="11.5"
+                           TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+            </StackPanel>
+
+            <Button x:Name="ScopeButton" Classes="ws ghost" Height="36" Padding="10,0"
+                    ToolTip.Tip="{l:Tr Ws_ScopeTip}" AutomationProperties.Name="{l:Tr Ws_ScopeTip}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Classes="muted scopeLabel" Text="{l:Tr Ws_Scope}" FontSize="12" VerticalAlignment="Center" />
+                <c:StrokeIcon Classes="scopeIcon" Data="{StaticResource Icon.Layers}" Width="15" Height="15"
+                              Foreground="{DynamicResource Bs.W.Muted}" />
+                <TextBlock x:Name="ScopeText" Text="{Binding ScopeText}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <c:StrokeIcon Data="{StaticResource Icon.ChevronDown}" Width="13" Height="13" />
+              </StackPanel>
+              <Button.Flyout>
+                <MenuFlyout Placement="TopEdgeAlignedLeft">
+                  <MenuItem x:Name="ScopeAllItem" Header="{l:Tr Ws_ScopeAll}" ToggleType="Radio"
+                            IsChecked="{Binding IsScopeAll, Mode=OneWay}" Command="{Binding SetSaveScopeCommand}"
+                            CommandParameter="{x:Static doc:SaveScope.AllPages}" />
+                  <MenuItem x:Name="ScopeSelectedItem" Header="{Binding ScopeSelectedText}" ToggleType="Radio"
+                            IsChecked="{Binding IsScopeSelected, Mode=OneWay}" Command="{Binding SetSaveScopeCommand}"
+                            CommandParameter="{x:Static doc:SaveScope.SelectedPages}" />
+                  <MenuItem x:Name="ScopeGroupItem" Header="{Binding ScopeGroupText}" ToggleType="Radio"
+                            IsChecked="{Binding IsScopeGroup, Mode=OneWay}" Command="{Binding SetSaveScopeCommand}"
+                            CommandParameter="{x:Static doc:SaveScope.SelectedGroup}" />
+                  <Separator />
+                  <MenuItem Header="{l:Tr Ws_ScopeNote}" IsEnabled="False" />
+                </MenuFlyout>
+              </Button.Flyout>
+            </Button>
+
+            <Button x:Name="ProfileButton" Classes="ws ghost" Height="36" Padding="10,0"
+                    ToolTip.Tip="{Binding PdfProfileTip}" AutomationProperties.Name="{l:Tr Pdf_QualityTip}"
+                    AutomationProperties.HelpText="{Binding PdfProfileText}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock x:Name="ProfileText" Classes="profileExtra" Text="{Binding PdfProfileText}" FontWeight="SemiBold"
+                           VerticalAlignment="Center" />
+                <c:StrokeIcon Data="{StaticResource Icon.ChevronDown}" Width="13" Height="13" />
+              </StackPanel>
+              <Button.Flyout>
+                <MenuFlyout Placement="TopEdgeAlignedLeft">
+                  <MenuItem x:Name="ProfileSmallItem" Header="{l:Tr Pdf_Profile_SmallMenu}" ToolTip.Tip="{l:Tr Pdf_Profile_SmallNote}" ToggleType="Radio"
+                            IsChecked="{Binding IsProfileSmall, Mode=OneWay}" Command="{Binding SetPdfProfileCommand}"
+                            CommandParameter="{x:Static doc:PdfQualityProfile.Small}" />
+                  <MenuItem x:Name="ProfileBalancedItem" Header="{l:Tr Pdf_Profile_BalancedMenu}" ToolTip.Tip="{l:Tr Pdf_Profile_BalancedNote}" ToggleType="Radio"
+                            IsChecked="{Binding IsProfileBalanced, Mode=OneWay}" Command="{Binding SetPdfProfileCommand}"
+                            CommandParameter="{x:Static doc:PdfQualityProfile.Balanced}" />
+                  <MenuItem x:Name="ProfileHighItem" Header="{l:Tr Pdf_Profile_HighMenu}" ToolTip.Tip="{l:Tr Pdf_Profile_HighNote}" ToggleType="Radio"
+                            IsChecked="{Binding IsProfileHigh, Mode=OneWay}" Command="{Binding SetPdfProfileCommand}"
+                            CommandParameter="{x:Static doc:PdfQualityProfile.High}" />
+                  <Separator />
+                  <MenuItem x:Name="OcrToggleItem" Header="{Binding OcrToggleText}" ToggleType="CheckBox"
+                            IsEnabled="{Binding IsOcrAvailable}" IsChecked="{Binding IsOcrSettingOn, Mode=OneWay}"
+                            Command="{Binding ToggleOcrCommand}" />
+                  <MenuItem x:Name="OcrLangBothItem" Header="{l:Tr Ocr_Lang_Both}" ToggleType="Radio"
+                            IsEnabled="{Binding CanPickOcrBoth}" IsChecked="{Binding IsOcrLangBoth, Mode=OneWay}"
+                            Command="{Binding SetOcrLanguageCommand}"
+                            CommandParameter="{x:Static doc:OcrLanguage.TurkishEnglish}" />
+                  <MenuItem x:Name="OcrLangTurkishItem" Header="{l:Tr Ocr_Lang_Turkish}" ToggleType="Radio"
+                            IsEnabled="{Binding CanPickOcrTurkish}" IsChecked="{Binding IsOcrLangTurkish, Mode=OneWay}"
+                            Command="{Binding SetOcrLanguageCommand}" CommandParameter="{x:Static doc:OcrLanguage.Turkish}" />
+                  <MenuItem x:Name="OcrLangEnglishItem" Header="{l:Tr Ocr_Lang_English}" ToggleType="Radio"
+                            IsEnabled="{Binding CanPickOcrEnglish}" IsChecked="{Binding IsOcrLangEnglish, Mode=OneWay}"
+                            Command="{Binding SetOcrLanguageCommand}" CommandParameter="{x:Static doc:OcrLanguage.English}" />
+                  <Separator />
+                  <MenuItem Header="{Binding CurrentOcrLanguageText}" IsEnabled="False" />
+                  <MenuItem Header="{l:Tr Ocr_Pack_Title}" Command="{Binding OpenOcrLanguagesCommand}" />
+                </MenuFlyout>
+              </Button.Flyout>
+            </Button>
+
+            <Button x:Name="SavePdfButton" Classes="ink" Command="{Binding SavePdfCommand}"
+                    ToolTip.Tip="{Binding SavePdfAction.ToolTip}" ToolTip.ShowOnDisabled="True"
+                    AutomationProperties.Name="{l:Tr Ws_SavePdf}"
+                    AutomationProperties.HelpText="{Binding SavePdfAction.ToolTip}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <c:StrokeIcon Data="{StaticResource Icon.SavePdf}" Width="18" Height="18" />
+                <TextBlock Text="{l:Tr Ws_SavePdf}" VerticalAlignment="Center" />
+                <Border Classes="kbd onInk">
+                  <TextBlock Text="{x:Static s:AppShortcuts.SavePdfText}" />
+                </Border>
+              </StackPanel>
+            </Button>
+            <!-- Bölünmüş düğme: ana kısım kaydetme penceresini doğrudan açar (son biçim, varsayılan JPEG yüksek kalite);
+                 ok biçim/kalite menüsünü açar ve seçimi hatırlar (P007B). -->
+            <SplitButton x:Name="SaveImageButton" Classes="imgSplit" Height="40"
+                         IsEnabled="{Binding IsImageExportEnabled}" ToolTip.ShowOnDisabled="True"
+                         Command="{Binding SaveImagesCommand}" CommandParameter="{Binding ImageSaveKind}"
+                         ToolTip.Tip="{Binding SaveImageSplitTip}"
+                         AutomationProperties.Name="{l:Tr Ws_SaveImageTip}"
+                         AutomationProperties.HelpText="{Binding SaveImageSplitTip}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <c:StrokeIcon Data="{StaticResource Icon.SaveImage}" />
+                <TextBlock Text="{l:Tr Ws_SaveImage}" VerticalAlignment="Center" />
+              </StackPanel>
+              <SplitButton.Flyout>
+                <MenuFlyout Placement="TopEdgeAlignedLeft">
+                  <MenuItem x:Name="SaveJpegItem" Header="{l:Tr Img_JpegHigh}" ToggleType="Radio" IsChecked="{Binding IsImageJpeg, Mode=OneWay}"
+                            Command="{Binding SaveImagesCommand}" CommandParameter="jpeg" />
+                  <MenuItem x:Name="SaveJpegSmallItem" Header="{l:Tr Img_JpegSmall}" ToggleType="Radio" IsChecked="{Binding IsImageJpegSmall, Mode=OneWay}"
+                            Command="{Binding SaveImagesCommand}" CommandParameter="jpeg-small" />
+                  <MenuItem x:Name="SavePngItem" Header="{l:Tr Img_Png}" ToggleType="Radio" IsChecked="{Binding IsImagePng, Mode=OneWay}"
+                            Command="{Binding SaveImagesCommand}" CommandParameter="png" />
+                  <MenuItem x:Name="SaveTiffItem" Header="{l:Tr Img_Tiff}" ToggleType="Radio" IsChecked="{Binding IsImageTiff, Mode=OneWay}"
+                            Command="{Binding SaveImagesCommand}" CommandParameter="tiff" />
+                  <Separator />
+                  <MenuItem Header="{l:Tr Img_Note}" IsEnabled="False" />
+                </MenuFlyout>
+              </SplitButton.Flyout>
+            </SplitButton>
+            <Button x:Name="EmailButton" Classes="ws round"
+                    IsVisible="{Binding IsEmailSupported}" ToolTip.Tip="{Binding EmailToolTip}" ToolTip.ShowOnDisabled="True"
+                    AutomationProperties.Name="{l:Tr Email_Button}" AutomationProperties.HelpText="{Binding EmailToolTip}">
+              <c:StrokeIcon Data="{StaticResource Icon.Mail}" />
+              <Button.Flyout>
+                <MenuFlyout Placement="TopEdgeAlignedRight">
+                  <MenuItem x:Name="EmailLocalItem" Header="{Binding EmailLocalClientText}" Command="{Binding ShareByEmailCommand}"
+                            IsEnabled="{Binding HasEmailLocalClient}" />
+                  <Separator />
+                  <MenuItem Header="{l:Tr Email_Menu_WebHeading}" IsEnabled="False" />
+                  <MenuItem x:Name="EmailGmailItem" Header="Gmail" Command="{Binding ShareByWebmailCommand}" CommandParameter="gmail" />
+                  <MenuItem x:Name="EmailOutlookItem" Header="Outlook.com" Command="{Binding ShareByWebmailCommand}" CommandParameter="outlook" />
+                  <MenuItem x:Name="EmailYahooItem" Header="Yahoo Mail" Command="{Binding ShareByWebmailCommand}" CommandParameter="yahoo" />
+                  <MenuItem x:Name="EmailYandexItem" Header="Yandex Mail" Command="{Binding ShareByWebmailCommand}" CommandParameter="yandex" />
+                  <Separator />
+                  <MenuItem Header="{l:Tr Email_Menu_WebNote}" IsEnabled="False" />
+                </MenuFlyout>
+              </Button.Flyout>
+            </Button>
+            <Button x:Name="PrintButton" Classes="ws round" Command="{Binding PrintAction.Command}"
+                    ToolTip.Tip="{Binding PrintAction.ToolTip}" AutomationProperties.Name="{l:Tr Ws_Print}"
+                    AutomationProperties.HelpText="{Binding PrintAction.ToolTip}">
+              <c:StrokeIcon Data="{StaticResource Icon.Print}" />
+            </Button>
+          </WrapPanel>
+        </Border>
+        <Border x:Name="DocumentToolsDock" Classes="dock" IsVisible="{Binding HasPages}">
+          <WrapPanel Orientation="Horizontal" ItemSpacing="4" LineSpacing="4">
+            <Button x:Name="DocumentToolsButton" Classes="ws ghost" Height="36" Padding="9,0"
+                    ToolTip.Tip="{l:Tr Ws_Tools_Document}" AutomationProperties.Name="{l:Tr Ws_Tools_Document}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <c:StrokeIcon Data="{StaticResource Icon.Layers}" Width="15" Height="15" />
+                <TextBlock Text="{l:Tr Ws_Tools_Document}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <c:StrokeIcon Data="{StaticResource Icon.ChevronDown}" Width="12" Height="12" />
+              </StackPanel>
+              <Button.Flyout>
+                <MenuFlyout Placement="TopEdgeAlignedRight">
+                  <MenuItem x:Name="BlankPagesItem" Header="{l:Tr Blank_Menu}" Command="{Binding FindBlankPagesCommand}" />
+                  <MenuItem x:Name="ManualDuplexItem" Header="{l:Tr Duplex_Menu}" Command="{Binding OpenManualDuplexCommand}" />
+                </MenuFlyout>
+              </Button.Flyout>
+            </Button>
+            <Button x:Name="ImageToolsButton" Classes="ws ghost" Height="36" Padding="9,0"
+                    ToolTip.Tip="{l:Tr Ws_Tools_Image}" AutomationProperties.Name="{l:Tr Ws_Tools_Image}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <c:StrokeIcon Data="{StaticResource Icon.Sliders}" Width="15" Height="15" />
+                <TextBlock Text="{l:Tr Ws_Tools_Image}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <c:StrokeIcon Data="{StaticResource Icon.ChevronDown}" Width="12" Height="12" />
+              </StackPanel>
+              <Button.Flyout>
+                <MenuFlyout Placement="TopEdgeAlignedRight">
+                  <MenuItem x:Name="OpenSinglePageEditorItem" Header="{l:Tr Ws_EditSinglePage}" Command="{Binding OpenSinglePageEditorCommand}"
+                            ToolTip.Tip="{l:Tr Ws_EditSinglePageTip}" ToolTip.ShowOnDisabled="True" />
+                  <Separator />
+                  <MenuItem x:Name="EnhanceItem" Header="{l:Tr Enhance_Menu}" Command="{Binding OpenEnhanceCommand}" />
+                  <MenuItem x:Name="IdCardPdfItem" Header="{l:Tr Combine_Menu}" Command="{Binding OpenImageCombineCommand}"
+                            ToolTip.Tip="{l:Tr Ws_CombineTip}" ToolTip.ShowOnDisabled="True" />
+                </MenuFlyout>
+              </Button.Flyout>
+            </Button>
+            <Button x:Name="OcrToolsButton" Classes="ws ghost" Height="36" Padding="9,0"
+                    ToolTip.Tip="{l:Tr Ws_Tools_Ocr}" AutomationProperties.Name="{l:Tr Ws_Tools_Ocr}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <c:StrokeIcon Data="{StaticResource Icon.Ocr}" Width="15" Height="15" />
+                <TextBlock Text="{l:Tr Ws_Tools_Ocr}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <c:StrokeIcon Data="{StaticResource Icon.ChevronDown}" Width="12" Height="12" />
+              </StackPanel>
+              <Button.Flyout>
+                <MenuFlyout Placement="TopEdgeAlignedRight">
+                  <MenuItem Header="{Binding OcrAction.ToolTip}" Command="{Binding OcrAction.Command}" />
+                  <MenuItem x:Name="RecognizeTextItem" Header="{l:Tr Ws_More_RecognizeText}" Command="{Binding RecognizeTextCommand}" />
+                  <MenuItem x:Name="OpenTableItem" Header="{l:Tr Ws_More_Table}" Command="{Binding OpenTableCommand}" />
+                </MenuFlyout>
+              </Button.Flyout>
+            </Button>
+            <Button x:Name="PdfToolsButton" Classes="ws ghost" Height="36" Padding="9,0"
+                    ToolTip.Tip="{l:Tr Ws_Tools_Pdf}" AutomationProperties.Name="{l:Tr Ws_Tools_Pdf}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <c:StrokeIcon Data="{StaticResource Icon.FileOutput}" Width="15" Height="15" />
+                <TextBlock Text="{l:Tr Ws_Tools_Pdf}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <c:StrokeIcon Data="{StaticResource Icon.ChevronDown}" Width="12" Height="12" />
+              </StackPanel>
+              <Button.Flyout>
+                <MenuFlyout Placement="TopEdgeAlignedRight">
+                  <MenuItem Header="{Binding CompressAction.ToolTip}" Command="{Binding CompressAction.Command}" />
+                  <MenuItem x:Name="SplitPdfItem" Header="{Binding SplitPdfAction.ToolTip}" Command="{Binding SplitPdfAction.Command}" />
+                </MenuFlyout>
+              </Button.Flyout>
+            </Button>
+          </WrapPanel>
+        </Border>
+      </WrapPanel>
+
+      <!-- ============================================================ Önizleme | raf / preview | shelf -->
+      <Grid x:Name="MainGrid" ColumnDefinitions="*,Auto,300">
+
+        <!-- Önizleme / preview -->
+        <Grid x:Name="PreviewArea" RowDefinitions="50,*">
+          <!-- Tarama sonucu / hata bandı (gezinme hapının yerinde; belgeyi örtmez) / scan result banner -->
+          <Border x:Name="ScanMessageBanner" Classes="nav" Height="40" Padding="12,0,6,0" HorizontalAlignment="Center"
+                  VerticalAlignment="Center" IsVisible="{Binding HasScanMessage}" Classes.error="{Binding IsScanMessageError}">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto" ColumnSpacing="10">
+              <c:StrokeIcon Data="{StaticResource Icon.Info}" Width="16" Height="16" VerticalAlignment="Center"
+                            Foreground="{DynamicResource Bs.W.AccentText}" IsVisible="{Binding !IsScanMessageError}" />
+              <c:StrokeIcon Data="{StaticResource Icon.FileWarning}" Width="16" Height="16" VerticalAlignment="Center"
+                            Foreground="{DynamicResource Bs.W.StatusBad}" IsVisible="{Binding IsScanMessageError}" />
+              <TextBlock x:Name="ScanMessageTitle" Grid.Column="1" Text="{Binding ScanMessageTitle}" FontWeight="Bold"
+                         VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+              <TextBlock x:Name="ScanMessageBody" Grid.Column="2" Classes="muted" Text="{Binding ScanMessageBody}" FontSize="12"
+                         VerticalAlignment="Center" MaxWidth="520" TextTrimming="CharacterEllipsis"
+                         ToolTip.Tip="{Binding ScanMessageBody}" />
+              <Button x:Name="OpenOutputButton" Grid.Column="3" Classes="ws ghost" Padding="10,0" Command="{Binding OpenOutputCommand}"
+                      IsVisible="{Binding HasOutputActions}" AutomationProperties.Name="{l:Tr Out_Open}">
+                <TextBlock Text="{l:Tr Out_Open}" FontSize="12.5" FontWeight="SemiBold" />
+              </Button>
+              <Button x:Name="ShowOutputButton" Grid.Column="4" Classes="ws ghost" Padding="10,0" Command="{Binding ShowOutputInFolderCommand}"
+                      IsVisible="{Binding HasOutputActions}" AutomationProperties.Name="{l:Tr Out_ShowInFolder}">
+                <TextBlock Text="{l:Tr Out_ShowInFolder}" FontSize="12.5" FontWeight="SemiBold" />
+              </Button>
+              <Button Grid.Column="5" Classes="ws ghost" Padding="10,0" Command="{Binding DismissScanMessageCommand}"
+                      AutomationProperties.Name="{l:Tr Ws_Dismiss}">
+                <TextBlock Text="{l:Tr Ws_Dismiss}" FontSize="12.5" />
+              </Button>
+            </Grid>
+          </Border>
+
+          <!-- Kaydetme / içe aktarma / yazdırma sürüyor (gerçek ilerleme, İptal ve Esc) / document operation progress -->
+          <Border x:Name="BusyBanner" Classes="nav" Height="40" Padding="14,0,6,0" HorizontalAlignment="Center"
+                  VerticalAlignment="Center" IsVisible="{Binding IsBusy}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock x:Name="BusyText" Text="{Binding BusyText}" FontWeight="Bold" VerticalAlignment="Center" />
+              <TextBlock x:Name="BusyProgressText" Classes="muted" Text="{Binding BusyProgressText}" FontSize="12"
+                         VerticalAlignment="Center" />
+              <Button x:Name="CancelBusyButton" Classes="ws ghost" Padding="10,0" Command="{Binding CancelBusyCommand}"
+                      Foreground="{DynamicResource Bs.W.StatusBad}" AutomationProperties.Name="{l:Tr Ws_Cancel}">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <TextBlock Text="{l:Tr Ws_Cancel}" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+                  <Border Classes="kbd"><TextBlock Text="Esc" /></Border>
+                </StackPanel>
+              </Button>
+            </StackPanel>
+          </Border>
+          <Border x:Name="NavPill" Classes="nav" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Border.IsVisible>
+              <MultiBinding Converter="{x:Static BoolConverters.And}">
+                <Binding Path="HasPages" />
+                <Binding Path="!HasScanMessage" />
+              </MultiBinding>
+            </Border.IsVisible>
+            <StackPanel Orientation="Horizontal" Spacing="2">
+              <Button Classes="ws ghost" Padding="0" Width="28" Command="{Binding PreviousPageCommand}"
+                      ToolTip.Tip="{l:Tr Preview_PrevPage}" AutomationProperties.Name="{l:Tr Preview_PrevPage}">
+                <c:StrokeIcon Data="{StaticResource Icon.ChevronLeft}" Width="15" Height="15" />
+              </Button>
+              <StackPanel Orientation="Horizontal" Spacing="4" MinWidth="58" VerticalAlignment="Center"
+                          HorizontalAlignment="Center">
+                <TextBlock x:Name="PageNumberText" Text="{Binding CurrentPageNumberText}" FontWeight="Bold" />
+                <TextBlock Classes="muted" Text="{Binding PageTotalText}" />
+              </StackPanel>
+              <Button Classes="ws ghost" Padding="0" Width="28" Command="{Binding NextPageCommand}"
+                      ToolTip.Tip="{l:Tr Preview_NextPage}" AutomationProperties.Name="{l:Tr Preview_NextPage}">
+                <c:StrokeIcon Data="{StaticResource Icon.ChevronRight}" Width="15" Height="15" />
+              </Button>
+              <Border Classes="sep" Height="16" Margin="4,0" />
+              <Button Classes="ws ghost" Padding="0" Width="28" Command="{Binding ZoomOutCommand}"
+                      ToolTip.Tip="{l:Tr Zoom_Out}" AutomationProperties.Name="{l:Tr Zoom_Out}">
+                <c:StrokeIcon Data="{StaticResource Icon.ZoomOut}" Width="15" Height="15" />
+              </Button>
+              <Button Classes="ws ghost" Padding="4,0" MinWidth="44" Command="{Binding ActualSizeCommand}"
+                      ToolTip.Tip="{l:Tr Zoom_Actual}" AutomationProperties.Name="{l:Tr Zoom_Actual}">
+                <TextBlock x:Name="ZoomText" Text="{Binding ZoomText}" FontSize="12.5" />
+              </Button>
+              <Button Classes="ws ghost" Padding="0" Width="28" Command="{Binding ZoomInCommand}"
+                      ToolTip.Tip="{l:Tr Zoom_In}" AutomationProperties.Name="{l:Tr Zoom_In}">
+                <c:StrokeIcon Data="{StaticResource Icon.ZoomIn}" Width="15" Height="15" />
+              </Button>
+              <Border Classes="sep" Height="16" Margin="4,0" />
+              <Button x:Name="FitPageButton" Classes="ws ghost" Classes.on="{Binding IsFitPageMode}" Padding="10,0"
+                      Command="{Binding FitPageCommand}" ToolTip.Tip="{l:Tr Zoom_FitPage}"
+                      AutomationProperties.Name="{l:Tr Zoom_FitPage}">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <c:StrokeIcon Data="{StaticResource Icon.FitPage}" Width="14" Height="14" />
+                  <TextBlock Classes="fitLabel" Text="{l:Tr Ws_FitPage}" FontSize="12.5" VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+              <Button x:Name="FitWidthButton" Classes="ws ghost" Classes.on="{Binding IsFitWidthMode}" Padding="10,0"
+                      Command="{Binding FitWidthCommand}" ToolTip.Tip="{l:Tr Zoom_FitWidth}"
+                      AutomationProperties.Name="{l:Tr Zoom_FitWidth}">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <c:StrokeIcon Data="{StaticResource Icon.FitWidth}" Width="14" Height="14" />
+                  <TextBlock Classes="fitLabel" Text="{l:Tr Ws_FitWidth}" FontSize="12.5" VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+            </StackPanel>
+          </Border>
+
+          <Panel Grid.Row="1">
+            <!-- Boş durum: taramaya hazır / empty state -->
+            <Viewbox x:Name="EmptyState" IsVisible="{Binding !HasPages}" Stretch="Uniform" StretchDirection="DownOnly"
+                     Margin="28,0,28,8">
+              <Panel Width="420" Height="525">
+                <Rectangle Classes="emptyBed" />
+                <Border Classes="cropMark" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="14"
+                        BorderThickness="1.5,1.5,0,0" />
+                <Border Classes="cropMark" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="14"
+                        BorderThickness="0,1.5,1.5,0" />
+                <Border Classes="cropMark" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="14"
+                        BorderThickness="1.5,0,0,1.5" />
+                <Border Classes="cropMark" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="14"
+                        BorderThickness="0,0,1.5,1.5" />
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="12" Margin="28">
+                  <c:StrokeIcon Data="{StaticResource Icon.Scan}" Width="34" Height="34" StrokeWidth="1.8"
+                                Foreground="{DynamicResource Bs.W.AccentText}" HorizontalAlignment="Center" />
+                  <TextBlock x:Name="ReadyTitleText" Classes="h" Text="{Binding ReadyTitle}" FontSize="26"
+                             HorizontalAlignment="Center" />
+                  <TextBlock x:Name="ReadyBodyText" Classes="muted" Text="{Binding ReadyBody}" FontSize="14" LineHeight="21"
+                             MaxWidth="320" TextWrapping="Wrap" TextAlignment="Center" />
+                  <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" Margin="0,4,0,0">
+                    <Border Classes="kbd"><TextBlock Text="{x:Static s:AppShortcuts.NewScanText}" /></Border>
+                    <TextBlock Classes="muted" Text="{l:Tr Ws_ThenScan}" VerticalAlignment="Center" />
+                    <Border Classes="kbd"><TextBlock Text="{x:Static s:AppShortcuts.SavePdfText}" /></Border>
+                    <TextBlock Classes="muted" Text="{l:Tr Ws_ThenSave}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </StackPanel>
+              </Panel>
+            </Viewbox>
+
+            <!-- Sayfa önizlemesi / page preview -->
+            <ScrollViewer x:Name="PreviewScroll" IsVisible="{Binding HasPages}" Focusable="True"
+                          HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+              <Panel Margin="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Border Background="{DynamicResource Bs.W.Paper}" BoxShadow="{DynamicResource Bs.W.PaperShadow}">
+                  <!-- Tahribatsız döndürme / non-destructive rotation -->
+                  <LayoutTransformControl x:Name="PreviewRotation">
+                    <LayoutTransformControl.LayoutTransform>
+                      <RotateTransform Angle="{Binding PreviewRotation}" />
+                    </LayoutTransformControl.LayoutTransform>
+                    <Image x:Name="PreviewImage" Source="{Binding PreviewImage}" Stretch="Fill"
+                           Width="{Binding DisplayWidth}" Height="{Binding DisplayHeight}"
+                           RenderOptions.BitmapInterpolationMode="HighQuality" />
+                  </LayoutTransformControl>
+                </Border>
+                <Border Classes="cropMark" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-14,-14,0,0"
+                        BorderThickness="1.5,1.5,0,0" />
+                <Border Classes="cropMark" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-14,-14,0"
+                        BorderThickness="0,1.5,1.5,0" />
+                <Border Classes="cropMark" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-14,0,0,-14"
+                        BorderThickness="1.5,0,0,1.5" />
+                <Border Classes="cropMark" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-14,-14"
+                        BorderThickness="0,0,1.5,1.5" />
+              </Panel>
+            </ScrollViewer>
+
+            <!-- Tüm sayfalar ızgarası (sanallaştırılmış) / all-pages grid (virtualised) -->
+            <Border x:Name="GridOverlay" Classes="pop" IsVisible="{Binding IsGridVisible}" Margin="16,0,16,10"
+                    Padding="18,14,10,10">
+              <DockPanel>
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Margin="0,0,8,8">
+                  <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <TextBlock Classes="h" Text="{l:Tr Ws_AllPages}" FontSize="16" />
+                    <TextBlock Classes="muted" Text="{Binding PageTotalText}" FontSize="14" VerticalAlignment="Center" />
+                  </StackPanel>
+                  <TextBlock Grid.Column="1" Classes="note" Text="{l:Tr Ws_GridHint}" VerticalAlignment="Center" />
+                  <Button Grid.Column="2" Classes="ws ghost small" Command="{Binding ToggleGridCommand}"
+                          ToolTip.Tip="{l:Tr Ws_CloseGrid}" AutomationProperties.Name="{l:Tr Ws_CloseGrid}">
+                    <c:StrokeIcon Data="{StaticResource Icon.Close}" />
+                  </Button>
+                </Grid>
+                <Panel ClipToBounds="True">
+                <ItemsControl x:Name="GridList" ItemsSource="{Binding GridRows}">
+                  <ItemsControl.Template>
+                    <ControlTemplate TargetType="ItemsControl">
+                      <ScrollViewer Background="Transparent" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                        <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                      </ScrollViewer>
+                    </ControlTemplate>
+                  </ItemsControl.Template>
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <VirtualizingStackPanel />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ShelfPageRow">
+                      <ItemsControl ItemsSource="{Binding Cells}" ItemTemplate="{StaticResource CellTemplate}">
+                        <ItemsControl.ItemsPanel>
+                          <ItemsPanelTemplate>
+                            <UniformGrid x:DataType="vm:ShelfPageRow" Columns="{Binding Columns}" />
+                          </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                      </ItemsControl>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                  <Canvas IsHitTestVisible="False">
+                    <Border x:Name="GridSelectionBox" IsVisible="False" BorderThickness="1"
+                            Background="{DynamicResource Bs.W.Chip}" BorderBrush="{DynamicResource Bs.W.AccentText}" />
+                  </Canvas>
+                </Panel>
+              </DockPanel>
+            </Border>
+          </Panel>
+        </Grid>
+
+        <!-- Raf genişliği ayırıcısı / shelf resize grip -->
+        <GridSplitter Grid.Column="1" x:Name="ShelfSplitter" Classes="shelfSplitter"
+                      ResizeBehavior="PreviousAndNext" ResizeDirection="Columns"
+                      ToolTip.Tip="{l:Tr Ws_ShelfResize}" AutomationProperties.Name="{l:Tr Ws_ShelfResize}" />
+        <Border Grid.Column="1" x:Name="ShelfGripHost" Classes="grip" HorizontalAlignment="Center" VerticalAlignment="Center"
+                IsHitTestVisible="False" ZIndex="6" />
+
+        <!-- Sağ kenar: raf kapalıyken açma sekmesi (P007B) / right-edge tab to open the closed shelf -->
+        <Button x:Name="ShelfEdgeOpenButton" Grid.Column="2" Classes="ws edgeTab" HorizontalAlignment="Right"
+                VerticalAlignment="Center" Width="26" Height="76" Padding="0" Margin="0,0,0,0"
+                IsVisible="{Binding !IsThumbnailPanelVisible}" Command="{Binding ToggleThumbnailPanelCommand}"
+                ToolTip.Tip="{l:Tr Ws_ShelfEdgeOpen}" AutomationProperties.Name="{l:Tr Ws_ShelfEdgeOpen}">
+          <c:StrokeIcon Data="{StaticResource Icon.PanelRightClose}" Width="15" Height="15" />
+        </Button>
+
+        <!-- ============================================================ Belge rafı / document shelf -->
+        <Border x:Name="Shelf" Grid.Column="2" Classes="shelf">
+          <DockPanel>
+            <Grid DockPanel.Dock="Top" Height="50" Margin="16,0,8,0" ColumnDefinitions="*,Auto,Auto,Auto"
+                  ColumnSpacing="6">
+              <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" ClipToBounds="True">
+                <TextBlock Classes="h" Text="{l:Tr Ws_Shelf}" FontSize="15" TextTrimming="CharacterEllipsis" />
+                <TextBlock x:Name="ShelfCountText" Classes="muted" Text="{Binding ShelfCountText}" FontSize="12.5"
+                           VerticalAlignment="Center" />
+              </StackPanel>
+              <Border Grid.Column="1" Classes="seg" VerticalAlignment="Center" ToolTip.Tip="{l:Tr Ws_ThumbSize}">
+                <StackPanel Orientation="Horizontal">
+                  <Button x:Name="ThumbSmallButton" Content="S" Classes.on="{Binding IsThumbSmall}"
+                          Command="{Binding SetThumbnailSizeCommand}" CommandParameter="{x:Static doc:ShelfThumbnailSize.Small}"
+                          ToolTip.Tip="{l:Tr Ws_ThumbSmall}" AutomationProperties.Name="{l:Tr Ws_ThumbSmall}" />
+                  <Button x:Name="ThumbMediumButton" Content="M" Classes.on="{Binding IsThumbMedium}"
+                          Command="{Binding SetThumbnailSizeCommand}" CommandParameter="{x:Static doc:ShelfThumbnailSize.Medium}"
+                          ToolTip.Tip="{l:Tr Ws_ThumbMedium}" AutomationProperties.Name="{l:Tr Ws_ThumbMedium}" />
+                  <Button x:Name="ThumbLargeButton" Content="L" Classes.on="{Binding IsThumbLarge}"
+                          Command="{Binding SetThumbnailSizeCommand}" CommandParameter="{x:Static doc:ShelfThumbnailSize.Large}"
+                          ToolTip.Tip="{l:Tr Ws_ThumbLarge}" AutomationProperties.Name="{l:Tr Ws_ThumbLarge}" />
+                </StackPanel>
+              </Border>
+              <Button Grid.Column="2" x:Name="GridButton" Classes="ws ghost small" Classes.on="{Binding IsGridVisible}"
+                      Command="{Binding ToggleGridCommand}"
+                      ToolTip.Tip="{l:Tr Ws_AllPagesTip}" AutomationProperties.Name="{l:Tr Ws_AllPagesTip}">
+                <c:StrokeIcon Data="{StaticResource Icon.LayoutGrid}" Width="15" Height="15" />
+              </Button>
+              <Button Grid.Column="3" x:Name="ShelfCloseButton" Classes="ws ghost small"
+                      Command="{Binding ToggleThumbnailPanelCommand}"
+                      ToolTip.Tip="{l:Tr Ws_ShelfClose}" AutomationProperties.Name="{l:Tr Ws_ShelfClose}">
+                <c:StrokeIcon Data="{StaticResource Icon.PanelRightClose}" Width="15" Height="15" />
+              </Button>
+            </Grid>
+
+            <!-- Raf araçları (P007B): son taramayı seç, temizle / shelf tools -->
+            <Border x:Name="ShelfToolsBar" DockPanel.Dock="Bottom" Padding="12,6" BorderThickness="0,1,0,0"
+                    BorderBrush="{DynamicResource Bs.W.Hair}" IsVisible="{Binding HasPages}">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                <Button x:Name="SelectLastGroupButton" Classes="ws chipBtn" HorizontalAlignment="Left"
+                        Command="{Binding SelectLastGroupCommand}" ToolTip.Tip="{l:Tr Ws_SelectLastGroupTip}"
+                        AutomationProperties.Name="{l:Tr Ws_SelectLastGroupTip}">
+                  <TextBlock Text="{l:Tr Ws_SelectLastGroup}" TextTrimming="CharacterEllipsis" />
+                </Button>
+                <Button x:Name="ClearShelfButton" Grid.Column="1" Classes="ws chipBtn" Command="{Binding ClearShelfCommand}"
+                        ToolTip.Tip="{l:Tr Ws_ShelfClearTip}" AutomationProperties.Name="{l:Tr Ws_ShelfClearTip}">
+                  <StackPanel Orientation="Horizontal" Spacing="5">
+                    <c:StrokeIcon Data="{StaticResource Icon.Delete}" Width="13" Height="13" />
+                    <TextBlock Text="{l:Tr Ws_ShelfClear}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+              </Grid>
+            </Border>
+
+            <!-- Alt satır: sıralama ipucu ve "Git" / footer -->
+            <Border DockPanel.Dock="Bottom" Height="44" Padding="14,0" BorderThickness="0,1,0,0"
+                    BorderBrush="{DynamicResource Bs.W.Hair}" IsVisible="{Binding HasPages}">
+              <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6" VerticalAlignment="Center">
+                <TextBlock Classes="note" Text="{l:Tr Ws_DragHint}" ToolTip.Tip="{Binding DragHintToolTip}"
+                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Classes="note" Text="{l:Tr Ws_GoTo}" VerticalAlignment="Center" />
+                <TextBox Grid.Column="2" x:Name="GoToBox" Classes="goto" Text="{Binding GoToPageText}"
+                         ToolTip.Tip="{l:Tr Ws_GoToTip}" AutomationProperties.Name="{l:Tr Ws_GoToTip}">
+                  <TextBox.KeyBindings>
+                    <KeyBinding Gesture="Enter" Command="{Binding GoToPageCommand}" />
+                  </TextBox.KeyBindings>
+                </TextBox>
+              </Grid>
+            </Border>
+
+            <!-- Seçim araçları (bağlama duyarlı) / contextual selection tools -->
+            <Border x:Name="SelectionBar" DockPanel.Dock="Bottom" Classes="selectionBar" IsVisible="{Binding HasSelection}">
+              <StackPanel Spacing="6">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock x:Name="SelectionCountText" Text="{Binding SelectedCountText}" FontWeight="Bold"
+                             Foreground="{DynamicResource Bs.W.AccentText}" VerticalAlignment="Center" />
+                  <Button Grid.Column="1" Classes="ws ghost small" Width="26" Height="26"
+                          Command="{Binding ClearSelectionCommand}"
+                          ToolTip.Tip="{l:Tr Ws_ClearSelection}" AutomationProperties.Name="{l:Tr Ws_ClearSelection}">
+                    <c:StrokeIcon Data="{StaticResource Icon.Close}" Width="14" Height="14" />
+                  </Button>
+                </Grid>
+                <WrapPanel ItemSpacing="4" LineSpacing="4">
+                  <Button x:Name="EditPageButton" Classes="ws" Command="{Binding EditAction.Command}"
+                          CommandParameter="{x:Null}" ToolTip.Tip="{Binding EditAction.ToolTip}"
+                          AutomationProperties.Name="{Binding EditAction.Label}">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                      <c:StrokeIcon Data="{StaticResource Icon.Sliders}" Width="14" Height="14" />
+                      <TextBlock Text="{Binding EditAction.Label}" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                  <Button x:Name="RotateLeftButton" Classes="ws" Command="{Binding RotateLeftAction.Command}"
+                          ToolTip.Tip="{Binding RotateLeftAction.ToolTip}" AutomationProperties.Name="{Binding RotateLeftAction.Label}">
+                    <c:StrokeIcon Data="{StaticResource Icon.RotateCcw}" Width="14" Height="14" />
+                  </Button>
+                  <Button x:Name="RotateRightButton" Classes="ws" Command="{Binding RotateAction.Command}"
+                          ToolTip.Tip="{Binding RotateAction.ToolTip}" AutomationProperties.Name="{Binding RotateAction.Label}">
+                    <c:StrokeIcon Data="{StaticResource Icon.RotateCw}" Width="14" Height="14" />
+                  </Button>
+                  <Button x:Name="DeleteButton" Classes="ws" Command="{Binding DeleteAction.Command}"
+                          ToolTip.Tip="{Binding DeleteAction.ToolTip}" AutomationProperties.Name="{Binding DeleteAction.Label}">
+                    <c:StrokeIcon Data="{StaticResource Icon.Delete}" Width="14" Height="14" />
+                  </Button>
+                  <Button Classes="ws" Command="{Binding SplitOffAction.Command}" ToolTip.Tip="{Binding SplitOffAction.ToolTip}"
+                          AutomationProperties.Name="{Binding SplitOffAction.Label}">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                      <c:StrokeIcon Data="{StaticResource Icon.FileOutput}" Width="14" Height="14" />
+                      <TextBlock Text="{Binding SplitOffAction.Label}" VerticalAlignment="Center" />
+                      <Border Classes="phase" IsVisible="{Binding !SplitOffAction.IsImplemented}"><TextBlock Text="{Binding SplitOffAction.PlannedPhase}" /></Border>
+                    </StackPanel>
+                  </Button>
+                  <Button Classes="ws" Command="{Binding SeparatorAction.Command}" ToolTip.Tip="{Binding SeparatorAction.ToolTip}"
+                          AutomationProperties.Name="{Binding SeparatorAction.Label}">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                      <c:StrokeIcon Data="{StaticResource Icon.Separator}" Width="14" Height="14" />
+                      <TextBlock Text="{Binding SeparatorAction.Label}" VerticalAlignment="Center" />
+                      <Border Classes="phase" IsVisible="{Binding !SeparatorAction.IsImplemented}"><TextBlock Text="{Binding SeparatorAction.PlannedPhase}" /></Border>
+                    </StackPanel>
+                  </Button>
+                </WrapPanel>
+              </StackPanel>
+            </Border>
+
+            <Panel>
+              <!-- Boş raf / empty shelf -->
+              <StackPanel x:Name="ShelfEmpty" IsVisible="{Binding !HasPages}" VerticalAlignment="Center"
+                          HorizontalAlignment="Center" Spacing="10" Margin="26">
+                <Panel Width="80" Height="70" Opacity="0.5" HorizontalAlignment="Center">
+                  <Border Width="44" Height="62" CornerRadius="3" Background="{DynamicResource Bs.W.Paper}"
+                          BoxShadow="{DynamicResource Bs.W.ThumbShadow}" HorizontalAlignment="Left">
+                    <Border.RenderTransform><RotateTransform Angle="-6" /></Border.RenderTransform>
+                  </Border>
+                  <Border Width="44" Height="62" CornerRadius="3" Background="{DynamicResource Bs.W.Paper}"
+                          BoxShadow="{DynamicResource Bs.W.ThumbShadow}" HorizontalAlignment="Right">
+                    <Border.RenderTransform><RotateTransform Angle="5" /></Border.RenderTransform>
+                  </Border>
+                </Panel>
+                <TextBlock Text="{l:Tr Ws_ShelfEmptyTitle}" FontWeight="Bold" HorizontalAlignment="Center" />
+                <TextBlock Classes="note" Text="{l:Tr Ws_ShelfEmptyBody}" MaxWidth="230" TextWrapping="Wrap"
+                           TextAlignment="Center" />
+              </StackPanel>
+
+              <!-- Raf listesi (satır satır sanallaştırılmış) / shelf list, virtualised by row -->
+              <ItemsControl x:Name="ShelfList" ItemsSource="{Binding ShelfRows}" IsVisible="{Binding HasPages}"
+                            AutomationProperties.Name="{l:Tr Ws_Shelf}">
+                <ItemsControl.Template>
+                  <ControlTemplate TargetType="ItemsControl">
+                    <ScrollViewer Background="Transparent" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                      <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="10,0,10,8" />
+                    </ScrollViewer>
+                  </ControlTemplate>
+                </ItemsControl.Template>
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <VirtualizingStackPanel />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.DataTemplates>
+                  <DataTemplate DataType="vm:ShelfGroupRow">
+                    <Button Classes="groupHeader" Command="{Binding Group.ToggleCommand}"
+                            ToolTip.Tip="{l:Tr Ws_GroupToggle}" AutomationProperties.Name="{Binding Group.Title}">
+                      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                        <Panel Width="14" VerticalAlignment="Center">
+                          <c:StrokeIcon Data="{StaticResource Icon.ChevronDown}" Width="14" Height="14"
+                                        Foreground="{DynamicResource Bs.W.AccentText}" IsVisible="{Binding Group.IsExpanded}" />
+                          <c:StrokeIcon Data="{StaticResource Icon.ChevronRight}" Width="14" Height="14"
+                                        Foreground="{DynamicResource Bs.W.AccentText}" IsVisible="{Binding !Group.IsExpanded}" />
+                        </Panel>
+                        <TextBlock Grid.Column="1" Text="{Binding Group.Title}" FontWeight="Bold" FontSize="12.5"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="2" Classes="note" Text="{Binding Group.Summary}" VerticalAlignment="Center" />
+                      </Grid>
+                    </Button>
+                  </DataTemplate>
+                  <DataTemplate DataType="vm:ShelfPageRow">
+                    <ItemsControl ItemsSource="{Binding Cells}" ItemTemplate="{StaticResource CellTemplate}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <UniformGrid x:DataType="vm:ShelfPageRow" Columns="{Binding Columns}" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                  </DataTemplate>
+                </ItemsControl.DataTemplates>
+              </ItemsControl>
+              <Canvas IsHitTestVisible="False" ClipToBounds="True">
+                <Border x:Name="ShelfSelectionBox" IsVisible="False" BorderThickness="1"
+                        Background="{DynamicResource Bs.W.Chip}" BorderBrush="{DynamicResource Bs.W.AccentText}" />
+              </Canvas>
+            </Panel>
+          </DockPanel>
+        </Border>
+      </Grid>
+    </DockPanel>
+
+    <!-- ============================================================ Tarama ayarları kartı (F6) / scan settings card -->
+    <Border x:Name="ScanSettingsCard" Classes="pop" IsVisible="{Binding IsScanSettingsOpen}" Width="470"
+            Padding="18" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="16,0,0,84" MaxHeight="600">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="13">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+          <TextBlock Classes="h" Text="{l:Tr Ws_ScanSettings}" FontSize="16" VerticalAlignment="Center" />
+          <Border Grid.Column="1" Classes="kbd"><TextBlock Text="{x:Static s:AppShortcuts.ScanSettingsText}" /></Border>
+          <Button Grid.Column="2" Classes="ws ghost small" Command="{Binding ToggleScanSettingsCommand}"
+                  ToolTip.Tip="{l:Tr Ws_CloseCard}" AutomationProperties.Name="{l:Tr Ws_CloseCard}">
+            <c:StrokeIcon Data="{StaticResource Icon.Close}" />
+          </Button>
+        </Grid>
+
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6" RowDefinitions="Auto,Auto">
+          <TextBlock Classes="lbl" Text="{l:Tr Ws_Scanner}" />
+          <ComboBox x:Name="DeviceCombo" Grid.Row="1" Classes="wsField" ItemsSource="{Binding ScanPanel.Devices}"
+                    SelectedItem="{Binding ScanPanel.SelectedDevice}"
+                    IsEnabled="{Binding CanPickScanner}"
+                    PlaceholderText="{Binding ScannerPillText}" ToolTip.Tip="{Binding ScannerPillToolTip}"
+                    AutomationProperties.Name="{l:Tr Ws_Scanner}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="core:ScanDeviceInfo">
+                <TextBlock Text="{Binding DisplayName}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <Button Grid.Row="1" Grid.Column="1" Classes="ws round" Width="36" Height="36"
+                  Command="{Binding RefreshScannersCommand}" ToolTip.Tip="{Binding RefreshToolTip}"
+                  AutomationProperties.Name="{l:Tr Ws_RefreshTip}">
+            <c:StrokeIcon Data="{StaticResource Icon.RefreshCw}" Width="15" Height="15" />
+          </Button>
+        </Grid>
+
+        <StackPanel>
+          <TextBlock Classes="lbl" Text="{l:Tr Ws_Profiles}" />
+          <ItemsControl ItemsSource="{Binding Welcome.Profiles}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel ItemSpacing="6" LineSpacing="6" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:QuickProfileItemViewModel">
+                <Button Classes="chip" Classes.on="{Binding IsSelected}" Command="{Binding SelectCommand}"
+                        ToolTip.Tip="{Binding ToolTip}" AutomationProperties.Name="{Binding Label}">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <c:StrokeIcon Data="{StaticResource Icon.Check}" Width="13" Height="13" IsVisible="{Binding IsSelected}" />
+                    <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+
+        <!-- P005 / OI-28: kayıtlı tarama profillerim / my saved scan profiles -->
+        <StackPanel x:Name="SavedProfilesPanel" Spacing="6">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+            <TextBlock Classes="lbl" Text="{l:Tr Profile_Mine}" VerticalAlignment="Center" />
+            <Button x:Name="NewProfileButton" Grid.Column="1" Classes="ws ghost chipBtn" Padding="10,0"
+                    Command="{Binding NewProfileCommand}" ToolTip.Tip="{l:Tr Profile_SaveCurrentTip}"
+                    AutomationProperties.Name="{l:Tr Profile_SaveCurrent}">
+              <TextBlock Text="{l:Tr Profile_SaveCurrent}" FontSize="12.5" FontWeight="SemiBold" />
+            </Button>
+          </Grid>
+          <ComboBox x:Name="SavedProfileCombo" Classes="wsField" ItemsSource="{Binding SavedProfiles}"
+                    SelectedItem="{Binding SelectedSavedProfile}" PlaceholderText="{l:Tr Profile_Pick}"
+                    IsEnabled="{Binding HasSavedProfiles}" AutomationProperties.Name="{l:Tr Profile_Mine}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="core:ScanProfile">
+                <TextBlock Text="{Binding Name}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <TextBlock Classes="note" Text="{Binding SelectedProfileStatus}" FontSize="12" IsVisible="{Binding HasSelectedProfile}" />
+          <WrapPanel ItemSpacing="6" LineSpacing="6" IsVisible="{Binding HasSelectedProfile}">
+            <Button x:Name="UpdateProfileButton" Classes="ws ghost chipBtn" Padding="10,0" Command="{Binding UpdateProfileCommand}"
+                    ToolTip.Tip="{l:Tr Profile_UpdateTip}" AutomationProperties.Name="{l:Tr Profile_Update}">
+              <TextBlock Text="{l:Tr Profile_Update}" FontSize="12.5" />
+            </Button>
+            <Button x:Name="RenameProfileButton" Classes="ws ghost chipBtn" Padding="10,0" Command="{Binding RenameProfileCommand}"
+                    AutomationProperties.Name="{l:Tr Profile_Rename}">
+              <TextBlock Text="{l:Tr Profile_Rename}" FontSize="12.5" />
+            </Button>
+            <Button x:Name="DeleteProfileButton" Classes="ws ghost chipBtn" Padding="10,0" Command="{Binding DeleteProfileCommand}"
+                    IsVisible="{Binding !IsProfileDeleteArmed}" AutomationProperties.Name="{l:Tr Profile_Delete}">
+              <TextBlock Text="{l:Tr Profile_Delete}" FontSize="12.5" />
+            </Button>
+          </WrapPanel>
+          <WrapPanel x:Name="ProfileDeleteRow" ItemSpacing="6" LineSpacing="6" IsVisible="{Binding IsProfileDeleteArmed}">
+            <TextBlock Text="{l:Tr Profile_DeleteAsk}" FontSize="12.5" VerticalAlignment="Center" />
+            <Button x:Name="ConfirmDeleteProfileButton" Classes="ws chipBtn" Padding="10,0" Command="{Binding ConfirmDeleteProfileCommand}"
+                    AutomationProperties.Name="{l:Tr Profile_DeleteYes}">
+              <TextBlock Text="{l:Tr Profile_DeleteYes}" FontSize="12.5" FontWeight="SemiBold" />
+            </Button>
+            <Button x:Name="CancelDeleteProfileButton" Classes="ws ghost chipBtn" Padding="10,0" Command="{Binding CancelDeleteProfileCommand}"
+                    AutomationProperties.Name="{l:Tr Profile_DeleteNo}">
+              <TextBlock Text="{l:Tr Profile_DeleteNo}" FontSize="12.5" />
+            </Button>
+          </WrapPanel>
+          <StackPanel x:Name="ProfileNameEditor" Spacing="4" IsVisible="{Binding IsProfileNameEditing}">
+            <TextBox x:Name="ProfileNameBox" Text="{Binding ProfileNameText}" MaxLength="40"
+                     PlaceholderText="{l:Tr Profile_NamePlaceholder}" AutomationProperties.Name="{l:Tr Profile_Name}" />
+            <TextBlock x:Name="ProfileNameErrorText" Text="{Binding ProfileNameError}" FontSize="12"
+                       Foreground="{DynamicResource Bs.W.StatusBad}" IsVisible="{Binding ProfileNameError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Button x:Name="ProfileNameOkButton" Classes="ws chipBtn" Padding="12,0" Command="{Binding CommitProfileNameCommand}"
+                      AutomationProperties.Name="{l:Tr Profile_Ok}">
+                <TextBlock Text="{l:Tr Profile_Ok}" FontSize="12.5" FontWeight="SemiBold" />
+              </Button>
+              <Button x:Name="ProfileNameCancelButton" Classes="ws ghost chipBtn" Padding="12,0" Command="{Binding CancelProfileNameCommand}"
+                      AutomationProperties.Name="{l:Tr Profile_Cancel}">
+                <TextBlock Text="{l:Tr Profile_Cancel}" FontSize="12.5" />
+              </Button>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+
+        <StackPanel>
+            <TextBlock Classes="lbl" Text="{l:Tr Ws_Source}" />
+            <ListBox Classes="wsSeg" ItemsSource="{Binding ScanPanel.PaperSources}"
+                     SelectedItem="{Binding ScanPanel.SelectedPaperSource}" AutomationProperties.Name="{l:Tr Ws_Source}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:OptionItem">
+                  <TextBlock Text="{Binding Display}" ToolTip.Tip="{Binding ToolTip}" TextTrimming="CharacterEllipsis" />
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+        <StackPanel>
+            <TextBlock Classes="lbl" Text="{l:Tr Ws_Color}" />
+            <ListBox Classes="wsSeg" ItemsSource="{Binding ScanPanel.ColorModes}"
+                     SelectedItem="{Binding ScanPanel.SelectedColorMode}" AutomationProperties.Name="{l:Tr Ws_Color}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:OptionItem">
+                  <TextBlock Text="{Binding Display}" TextTrimming="CharacterEllipsis" />
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+          <StackPanel>
+            <TextBlock Classes="lbl" Text="{l:Tr Ws_Dpi}" />
+            <ComboBox Classes="wsField opt" ItemsSource="{Binding ScanPanel.DpiOptions}"
+                      SelectedItem="{Binding ScanPanel.SelectedDpi}" AutomationProperties.Name="{l:Tr Ws_Dpi}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:OptionItem">
+                  <TextBlock Text="{Binding Display}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+          </StackPanel>
+          <StackPanel Grid.Column="1">
+            <TextBlock Classes="lbl" Text="{l:Tr Ws_Paper}" />
+            <ComboBox Classes="wsField opt" ItemsSource="{Binding ScanPanel.PaperSizes}"
+                      SelectedItem="{Binding ScanPanel.SelectedPaperSize}" AutomationProperties.Name="{l:Tr Ws_Paper}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:OptionItem">
+                  <TextBlock Text="{Binding Display}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+          </StackPanel>
+        </Grid>
+
+
+        <StackPanel Spacing="4" IsVisible="{Binding ScanPanel.IsCustomDpi}">
+          <TextBlock Classes="lbl" Text="{l:Tr Scan_CustomDpi}" />
+          <NumericUpDown Minimum="50" Maximum="2400" Increment="1" FormatString="0"
+                         Value="{Binding ScanPanel.CustomDpi}" AutomationProperties.Name="{l:Tr Scan_CustomDpi}" />
+        </StackPanel>
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8" IsVisible="{Binding ScanPanel.IsCustomPaper}">
+          <StackPanel>
+            <TextBlock Classes="lbl" Text="{l:Tr Scan_WidthMm}" />
+            <NumericUpDown Minimum="10" Maximum="1000" Increment="1" Value="{Binding ScanPanel.CustomWidthMm}"
+                           AutomationProperties.Name="{l:Tr Scan_WidthMm}" />
+          </StackPanel>
+          <StackPanel Grid.Column="1">
+            <TextBlock Classes="lbl" Text="{l:Tr Scan_HeightMm}" />
+            <NumericUpDown Minimum="10" Maximum="1000" Increment="1" Value="{Binding ScanPanel.CustomHeightMm}"
+                           AutomationProperties.Name="{l:Tr Scan_HeightMm}" />
+          </StackPanel>
+        </Grid>
+        <Grid ColumnDefinitions="*,*,36" RowDefinitions="Auto,Auto" ColumnSpacing="6">
+          <TextBlock Text="{l:Tr Enhance_Brightness}" VerticalAlignment="Center" />
+          <Slider Grid.Column="1" Minimum="-100" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding ScanPanel.ScanBrightness}" AutomationProperties.Name="{l:Tr Enhance_Brightness}" />
+          <TextBlock Grid.Column="2" Text="{Binding ScanPanel.ScanBrightness, StringFormat='{}{0:0}'}" VerticalAlignment="Center" />
+          <TextBlock Grid.Row="1" Text="{l:Tr Enhance_Contrast}" VerticalAlignment="Center" />
+          <Slider Grid.Row="1" Grid.Column="1" Minimum="-100" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding ScanPanel.ScanContrast}" AutomationProperties.Name="{l:Tr Enhance_Contrast}" />
+          <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding ScanPanel.ScanContrast, StringFormat='{}{0:0}'}" VerticalAlignment="Center" />
+        </Grid>
+        <CheckBox Content="{l:Tr Scan_SoftwareTone}" IsChecked="{Binding ScanPanel.SoftwareTone}" />
+        <TextBlock Classes="note" Text="{l:Tr Automation_QuickAccessHint}" TextWrapping="Wrap" />
+        <TextBlock Classes="note" Text="{l:Tr Ws_Remember}" TextWrapping="Wrap" />
+      </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Panel>
+</UserControl>

@@ -1,0 +1,78 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BilgeScan.App.ViewModels"
+        xmlns:v="using:BilgeScan.App.Views"
+        xmlns:l="using:BilgeScan.App.Localization"
+        xmlns:c="using:BilgeScan.App.Controls"
+        x:Class="BilgeScan.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/BilgeScan.ico"
+        Title="{l:Tr App_Title}"
+        Width="1280" Height="720"
+        MinWidth="760" MinHeight="460"
+        WindowStartupLocation="CenterScreen">
+
+  <!-- F2–F9, Esc, PageUp/PageDown merkezi tablodan (AppShortcuts) kod arkasında bağlanır.
+       F2–F9, Esc, PageUp/PageDown are bound in code-behind from the central AppShortcuts table. -->
+  <Window.KeyBindings>
+    <KeyBinding Gesture="Ctrl+OemPlus" Command="{Binding ZoomInCommand}" />
+    <KeyBinding Gesture="Ctrl+Add" Command="{Binding ZoomInCommand}" />
+    <KeyBinding Gesture="Ctrl+OemMinus" Command="{Binding ZoomOutCommand}" />
+    <KeyBinding Gesture="Ctrl+Subtract" Command="{Binding ZoomOutCommand}" />
+    <KeyBinding Gesture="Ctrl+D0" Command="{Binding FitPageCommand}" />
+    <KeyBinding Gesture="Ctrl+NumPad0" Command="{Binding FitPageCommand}" />
+    <KeyBinding Gesture="Ctrl+D1" Command="{Binding ActualSizeCommand}" />
+    <KeyBinding Gesture="Ctrl+D2" Command="{Binding FitWidthCommand}" />
+    <KeyBinding Gesture="Ctrl+OemComma" Command="{Binding OpenSettingsCommand}" />
+    <KeyBinding Gesture="F1" Command="{Binding OpenAboutCommand}" />
+  </Window.KeyBindings>
+
+  <Panel>
+    <!-- Stüdyo Çalışma Alanı / studio workspace -->
+    <c:LazyViewHost x:Name="WorkspaceHost" ViewType="{x:Type v:WorkspaceView}" IsVisible="{Binding !IsWelcomeVisible}" />
+
+    <!-- Karşılama ekranı / welcome screen -->
+    <v:WelcomeView x:Name="Welcome" IsVisible="{Binding IsWelcomeVisible}" />
+
+    <!-- İletişim kutuları katmanı / dialog overlay -->
+    <!-- Non-modal update offer: no focus stealing, no automatic download.
+         Dialogs and the focus editor remain above the card. -->
+    <Border x:Name="UpdateOfferCard" IsVisible="{Binding ShowUpdateOfferCard}"
+            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12,64,20,12"
+            Width="330" Padding="14" CornerRadius="12" BorderThickness="1"
+            Background="{DynamicResource Bs.MenuSurface}" BorderBrush="{DynamicResource Bs.MenuBorder}"
+            BoxShadow="0 4 14 0 #1A000000">
+      <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="11" RowSpacing="10">
+        <Border Width="34" Height="34" CornerRadius="9" Background="{DynamicResource Bs.MenuHover}"
+                VerticalAlignment="Top">
+          <c:StrokeIcon Data="{StaticResource Icon.FileOutput}" Width="18" Height="18"
+                        Foreground="{DynamicResource Bs.WarningText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+        <StackPanel Grid.Column="1" Spacing="5">
+          <TextBlock Text="{l:Tr Update_Indicator_Available}" FontSize="14" FontWeight="SemiBold"
+                     Foreground="{DynamicResource Bs.MenuInk}" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding UpdateStatusText}" FontSize="12.5" TextWrapping="Wrap"
+                     Foreground="{DynamicResource Bs.MenuInk}" Opacity="0.8" />
+        </StackPanel>
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
+          <Button x:Name="UpdateOfferLaterButton" CornerRadius="8" Padding="10,6" MinHeight="32" FontSize="12.5"
+                  Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Bs.MenuInk}"
+                  Content="{l:Tr Settings_Later}" Command="{Binding DismissUpdateForSessionCommand}" />
+          <Button x:Name="UpdateOfferReviewButton" CornerRadius="8" Padding="10,6" MinHeight="32" FontSize="12.5" FontWeight="SemiBold"
+                  Background="{DynamicResource Bs.MenuInk}" Foreground="{DynamicResource Bs.MenuSurface}" BorderThickness="0"
+                  Content="{l:Tr Update_Review}" Command="{Binding OpenUpdateSettingsCommand}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Panel x:Name="DialogOverlayPanel" IsVisible="{Binding IsAnyDialogOpen}">
+      <Border x:Name="DialogBackdrop" Background="{DynamicResource Bs.Overlay}" />
+      <v:SettingsDialogView IsVisible="{Binding IsSettingsOpen}" />
+      <c:LazyViewHost ViewType="{x:Type v:AboutDialogView}" IsVisible="{Binding IsAboutOpen}" />
+      <c:LazyViewHost ViewType="{x:Type v:SupportDialogView}" IsVisible="{Binding IsSupportOpen}" />
+      <c:LazyViewHost x:Name="ConfirmDialogHost" ViewType="{x:Type v:ConfirmDialogView}" IsVisible="{Binding IsConfirmOpen}" />
+    </Panel>
+
+    <!-- Büyük odak düzenleyici: diyalog katmanının üstünde, tam pencere / focus editor above the dialogs -->
+    <c:LazyViewHost x:Name="EditorHost" ViewType="{x:Type v:PageEditorView}" IsVisible="{Binding IsEditorOpen}" />
+  </Panel>
+</Window>

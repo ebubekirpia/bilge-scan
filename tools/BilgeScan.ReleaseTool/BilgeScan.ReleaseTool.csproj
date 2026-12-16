@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    P008A yayın aracı (dağıtılmaz): imza anahtarı üretimi, güncelleme manifesti oluşturma/imzalama/doğrulama.
+    Özel anahtar parola korumalı PKCS#8 dosyasıdır; depoya, buluta veya uygulamaya girmez.
+    Release tool (not shipped): key generation, manifest build/sign/verify. Private key never enters the repo or the app.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>BilgeScan.ReleaseTool</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\BilgeScan.Core\BilgeScan.Core.csproj" />
+  </ItemGroup>
+</Project>

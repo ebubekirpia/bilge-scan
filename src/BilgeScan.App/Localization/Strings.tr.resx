@@ -1,0 +1,973 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OTOMATİK ÜRETİLMİŞTİR — tools/i18n/strings.tsv dosyasını düzenleyin.
+     AUTO-GENERATED — edit tools/i18n/strings.tsv instead. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Title" xml:space="preserve"><value>Bilge Scan</value></data>
+  <data name="Toolbar_Scan" xml:space="preserve"><value>Tara</value></data>
+  <data name="Toolbar_Import" xml:space="preserve"><value>İçe aktar</value></data>
+  <data name="Toolbar_SavePdf" xml:space="preserve"><value>PDF kaydet</value></data>
+  <data name="Toolbar_SaveImage" xml:space="preserve"><value>Görüntü olarak kaydet</value></data>
+  <data name="Toolbar_Rotate" xml:space="preserve"><value>Döndür</value></data>
+  <data name="Toolbar_Crop" xml:space="preserve"><value>Kırp</value></data>
+  <data name="Toolbar_Enhance" xml:space="preserve"><value>Görüntü iyileştir</value></data>
+  <data name="Toolbar_Ocr" xml:space="preserve"><value>OCR</value></data>
+  <data name="Toolbar_Delete" xml:space="preserve"><value>Sil</value></data>
+  <data name="Toolbar_Undo" xml:space="preserve"><value>Geri al</value></data>
+  <data name="Toolbar_Redo" xml:space="preserve"><value>İleri al</value></data>
+  <data name="Toolbar_Support" xml:space="preserve"><value>Destek Ol</value></data>
+  <data name="Toolbar_Settings" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="Toolbar_About" xml:space="preserve"><value>Hakkında</value></data>
+  <data name="Tip_Scan" xml:space="preserve"><value>Seçili tarayıcıyla sayfa tara (Ctrl+Enter)</value></data>
+  <data name="Tip_Import" xml:space="preserve"><value>PDF veya görüntü dosyalarını içe aktar (Ctrl+O)</value></data>
+  <data name="Tip_SavePdf" xml:space="preserve"><value>Sayfaları PDF belgesi olarak kaydet (Ctrl+S)</value></data>
+  <data name="Tip_SaveImage" xml:space="preserve"><value>Sayfaları JPEG, PNG veya TIFF olarak kaydet (Ctrl+Shift+S)</value></data>
+  <data name="Tip_Rotate" xml:space="preserve"><value>Seçili sayfaları saat yönünde 90° döndür (Ctrl+R)</value></data>
+  <data name="Tip_Crop" xml:space="preserve"><value>Geçerli sayfayı kırp</value></data>
+  <data name="Tip_Enhance" xml:space="preserve"><value>Parlaklık, kontrast ve temizleme ayarları</value></data>
+  <data name="Tip_Ocr" xml:space="preserve"><value>Aranabilir PDF için metin tanıma</value></data>
+  <data name="Tip_Delete" xml:space="preserve"><value>Seçili sayfaları sil (Delete)</value></data>
+  <data name="Tip_Undo" xml:space="preserve"><value>Geri al (Ctrl+Z)</value></data>
+  <data name="Tip_Redo" xml:space="preserve"><value>İleri al (Ctrl+Y)</value></data>
+  <data name="Tip_Support" xml:space="preserve"><value>Bilge Scan'e gönüllü destek olun</value></data>
+  <data name="Tip_Settings" xml:space="preserve"><value>Ayarlar (Ctrl+,)</value></data>
+  <data name="Tip_About" xml:space="preserve"><value>Bilge Scan hakkında (F1)</value></data>
+  <data name="NotAvailable_Format" xml:space="preserve"><value>{0} — henüz kullanılamıyor ({1} aşamasında gelecek).</value></data>
+  <data name="Banner_DevPreview" xml:space="preserve"><value>Geliştirme önizlemesi (P001): Arayüz hazır; tarama ve belge işlemleri henüz etkin değil.</value></data>
+  <data name="Banner_Dismiss" xml:space="preserve"><value>Kapat</value></data>
+  <data name="Pages_Title" xml:space="preserve"><value>Sayfalar</value></data>
+  <data name="Pages_Empty_Title" xml:space="preserve"><value>Henüz sayfa yok</value></data>
+  <data name="Pages_Empty_Body" xml:space="preserve"><value>Taranan veya içe aktarılan sayfalar burada görünecek.</value></data>
+  <data name="Pages_Toggle" xml:space="preserve"><value>Sayfalar panelini göster veya gizle (Ctrl+B)</value></data>
+  <data name="Page_Number_Format" xml:space="preserve"><value>Sayfa {0}</value></data>
+  <data name="Preview_Empty_Title" xml:space="preserve"><value>Belgeniz burada görünecek</value></data>
+  <data name="Preview_Empty_Body" xml:space="preserve"><value>Sağdaki panelden tarayıcıyı ve ayarları seçip Tara'ya basın. Tarama bir sonraki geliştirme aşamasında (P002) etkinleşecek.</value></data>
+  <data name="Zoom_In" xml:space="preserve"><value>Yakınlaştır (Ctrl++)</value></data>
+  <data name="Zoom_Out" xml:space="preserve"><value>Uzaklaştır (Ctrl+-)</value></data>
+  <data name="Zoom_FitPage" xml:space="preserve"><value>Sayfaya sığdır (Ctrl+0)</value></data>
+  <data name="Zoom_FitWidth" xml:space="preserve"><value>Genişliğe sığdır (Ctrl+2)</value></data>
+  <data name="Zoom_Actual" xml:space="preserve"><value>Gerçek boyut (Ctrl+1)</value></data>
+  <data name="Preview_PrevPage" xml:space="preserve"><value>Önceki sayfa (Page Up)</value></data>
+  <data name="Preview_NextPage" xml:space="preserve"><value>Sonraki sayfa (Page Down)</value></data>
+  <data name="Demo_Badge" xml:space="preserve"><value>DEMO VERİ — gerçek tarama değil</value></data>
+  <data name="Scan_Title" xml:space="preserve"><value>Tarama</value></data>
+  <data name="Scan_Toggle" xml:space="preserve"><value>Tarama panelini göster veya gizle (Ctrl+Alt+B)</value></data>
+  <data name="Scan_Scanner" xml:space="preserve"><value>Tarayıcı</value></data>
+  <data name="Scan_NoScanner" xml:space="preserve"><value>Tarayıcı bulunamadı</value></data>
+  <data name="Scan_DetectionPending" xml:space="preserve"><value>Tarayıcı algılama P002 aşamasında etkinleşecek.</value></data>
+  <data name="Scan_Refresh" xml:space="preserve"><value>Tarayıcı listesini yenile</value></data>
+  <data name="Scan_Profile" xml:space="preserve"><value>Tarama profili</value></data>
+  <data name="Profile_Default" xml:space="preserve"><value>Varsayılan</value></data>
+  <data name="Scan_ProfilesPending" xml:space="preserve"><value>Kayıtlı profiller P003 aşamasında gelecek.</value></data>
+  <data name="Scan_Driver" xml:space="preserve"><value>Bağlantı türü</value></data>
+  <data name="Driver_Wia" xml:space="preserve"><value>WIA</value></data>
+  <data name="Driver_Twain" xml:space="preserve"><value>TWAIN</value></data>
+  <data name="Driver_Escl" xml:space="preserve"><value>Ağ (eSCL / AirScan)</value></data>
+  <data name="Driver_Apple" xml:space="preserve"><value>Image Capture</value></data>
+  <data name="Driver_Sane" xml:space="preserve"><value>SANE</value></data>
+  <data name="Scan_Source" xml:space="preserve"><value>Kağıt kaynağı</value></data>
+  <data name="Source_Flatbed" xml:space="preserve"><value>Tarayıcı camı</value></data>
+  <data name="Source_Feeder" xml:space="preserve"><value>Besleyici (ADF)</value></data>
+  <data name="Source_Duplex" xml:space="preserve"><value>Çift taraflı</value></data>
+  <data name="Tip_Source_Flatbed" xml:space="preserve"><value>Tarayıcı camı</value></data>
+  <data name="Tip_Source_Feeder" xml:space="preserve"><value>Otomatik belge besleyici, tek taraf</value></data>
+  <data name="Tip_Source_Duplex" xml:space="preserve"><value>Otomatik belge besleyici, çift taraf</value></data>
+  <data name="Scan_Resolution" xml:space="preserve"><value>Çözünürlük</value></data>
+  <data name="Dpi_Format" xml:space="preserve"><value>{0} DPI</value></data>
+  <data name="Scan_ColorMode" xml:space="preserve"><value>Renk modu</value></data>
+  <data name="Color_Color" xml:space="preserve"><value>Renkli</value></data>
+  <data name="Color_Grayscale" xml:space="preserve"><value>Gri tonlama</value></data>
+  <data name="Color_BlackAndWhite" xml:space="preserve"><value>Siyah beyaz</value></data>
+  <data name="Scan_PaperSize" xml:space="preserve"><value>Kağıt boyutu</value></data>
+  <data name="PaperSize_A4" xml:space="preserve"><value>A4 (210 × 297 mm)</value></data>
+  <data name="PaperSize_A5" xml:space="preserve"><value>A5 (148 × 210 mm)</value></data>
+  <data name="PaperSize_A3" xml:space="preserve"><value>A3 (297 × 420 mm)</value></data>
+  <data name="PaperSize_Letter" xml:space="preserve"><value>Letter (8,5 × 11 inç)</value></data>
+  <data name="PaperSize_Legal" xml:space="preserve"><value>Legal (8,5 × 14 inç)</value></data>
+  <data name="PaperSize_Custom" xml:space="preserve"><value>&#214;zel &#246;l&#231;&#252;</value></data>
+  <data name="Scan_CustomDpi" xml:space="preserve"><value>&#214;zel DPI</value></data>
+  <data name="Scan_WidthMm" xml:space="preserve"><value>Geni&#351;lik (mm)</value></data>
+  <data name="Scan_HeightMm" xml:space="preserve"><value>Y&#252;kseklik (mm)</value></data>
+  <data name="Scan_SoftwareTone" xml:space="preserve"><value>Parlakl&#305;k ve kontrast&#305; yaz&#305;l&#305;mla uygula</value></data>
+  <data name="Scan_Start" xml:space="preserve"><value>Taramayı başlat</value></data>
+  <data name="Scan_StartPending" xml:space="preserve"><value>Tarama P002 aşamasında etkinleşecek.</value></data>
+  <data name="Status_Ready" xml:space="preserve"><value>Hazır</value></data>
+  <data name="Status_Preview" xml:space="preserve"><value>Geliştirme önizlemesi — tarama etkin değil</value></data>
+  <data name="Status_DemoLoaded" xml:space="preserve"><value>Arayüz incelemesi için demo sayfalar yüklendi (gerçek tarama değil)</value></data>
+  <data name="Status_Pages_Format" xml:space="preserve"><value>{0} sayfa</value></data>
+  <data name="Status_Selected_Format" xml:space="preserve"><value>Seçili: {0}</value></data>
+  <data name="Status_NoSelection" xml:space="preserve"><value>Seçim yok</value></data>
+  <data name="Status_Zoom" xml:space="preserve"><value>Yakınlaştırma</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="Settings_Category_Nav" xml:space="preserve"><value>Ayar kategorileri</value></data>
+  <data name="Settings_Category_General" xml:space="preserve"><value>Genel</value></data>
+  <data name="Settings_Category_ScanProfiles" xml:space="preserve"><value>Tarama / Profiller</value></data>
+  <data name="Settings_Category_Ocr" xml:space="preserve"><value>OCR ve dil paketleri</value></data>
+  <data name="Settings_OcrCurrentLanguage" xml:space="preserve"><value>Ge&#231;erli OCR dili</value></data>
+  <data name="Settings_Category_Appearance" xml:space="preserve"><value>Görünüm</value></data>
+  <data name="Settings_Category_Shortcuts" xml:space="preserve"><value>Kısayollar</value></data>
+  <data name="Settings_Category_SecurityUpdate" xml:space="preserve"><value>Güvenlik / Güncelleme</value></data>
+  <data name="Settings_Appearance" xml:space="preserve"><value>Görünüm</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Tema</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Sistem</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Açık</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Koyu</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Dil</value></data>
+  <data name="Language_System" xml:space="preserve"><value>Sistem dili</value></data>
+  <data name="Language_Turkish" xml:space="preserve"><value>Türkçe</value></data>
+  <data name="Language_English" xml:space="preserve"><value>English</value></data>
+  <data name="Settings_Privacy" xml:space="preserve"><value>Gizlilik</value></data>
+  <data name="Settings_UsageStats" xml:space="preserve"><value>Anonim kullanım istatistikleri: Kapalı</value></data>
+  <data name="Settings_UsageStatsBody" xml:space="preserve"><value>Bilge Scan şu anda hiçbir veri göndermez. İsteğe bağlı ve açık onayla çalışan bir seçenek P008 aşamasında planlanmaktadır. Belgeleriniz izniniz olmadan bilgisayarınızdan çıkmaz.</value></data>
+  <data name="Settings_Storage" xml:space="preserve"><value>Depolama</value></data>
+  <data name="Settings_DataFolder" xml:space="preserve"><value>Ayarların saklandığı yer:</value></data>
+  <data name="Dialog_Close" xml:space="preserve"><value>Kapat</value></data>
+  <data name="About_Title" xml:space="preserve"><value>Bilge Scan hakkında</value></data>
+  <data name="About_Tagline" xml:space="preserve"><value>Ücretsiz ve açık kaynaklı belge tarama ve PDF yazılımı.</value></data>
+  <data name="About_Version" xml:space="preserve"><value>Sürüm</value></data>
+  <data name="About_Developer" xml:space="preserve"><value>Geliştirici</value></data>
+  <data name="About_License" xml:space="preserve"><value>Lisans</value></data>
+  <data name="About_LicenseValue" xml:space="preserve"><value>MIT Lisansı</value></data>
+  <data name="About_Runtime" xml:space="preserve"><value>Çalışma ortamı</value></data>
+  <data name="About_Scanning" xml:space="preserve"><value>Tarama altyapısı</value></data>
+  <data name="About_Naps2Note" xml:space="preserve"><value>Bilge Scan, NAPS2.Sdk kütüphanesini kullanan bağımsız bir projedir; NAPS2 projesiyle bağlantılı değildir.</value></data>
+  <data name="About_Source" xml:space="preserve"><value>NAPS2.Sdk kaynak kodu (LGPL):</value></data>
+  <data name="About_ThirdParty" xml:space="preserve"><value>Üçüncü taraf bildirimleri</value></data>
+  <data name="About_ThirdPartyMissing" xml:space="preserve"><value>Bildirim dosyası uygulamanın yanında bulunamadı.</value></data>
+  <data name="Support_Title" xml:space="preserve"><value>Bilge Scan'e destek olun</value></data>
+  <data name="Support_Body" xml:space="preserve"><value>Bilge Scan tamamen ücretsiz, reklamsız ve açık kaynaklı bir yazılımdır. Uygulamamızı faydalı bulduysanız gönüllü desteğinizle gelişimine katkıda bulunabilirsiniz.</value></data>
+  <data name="Support_NoFeatureLoss" xml:space="preserve"><value>Bağış yapsanız da yapmasanız da tüm özellikler herkese açıktır.</value></data>
+  <data name="Support_ChannelsPending" xml:space="preserve"><value>Bağış kanalları hazırlanıyor; henüz etkin değil.</value></data>
+  <data name="Support_OtherWays" xml:space="preserve"><value>Hata bildirerek, öneride bulunarak veya Bilge Scan'i başkalarına önererek de destek olabilirsiniz.</value></data>
+  <data name="Welcome_Greeting_Morning" xml:space="preserve"><value>Günaydın</value></data>
+  <data name="Welcome_Greeting_Afternoon" xml:space="preserve"><value>İyi günler</value></data>
+  <data name="Welcome_Greeting_Evening" xml:space="preserve"><value>İyi akşamlar</value></data>
+  <data name="Welcome_Greeting_Night" xml:space="preserve"><value>İyi geceler</value></data>
+  <data name="Welcome_Greeting_Name_Format" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Welcome_Slogan1" xml:space="preserve"><value>Kolayca tara.</value></data>
+  <data name="Welcome_Slogan2" xml:space="preserve"><value>Özgürce paylaş.</value></data>
+  <data name="Welcome_Subtitle" xml:space="preserve"><value>Belgelerinizi tarayın, düzenleyin ve paylaşın. Her şey bilgisayarınızda kalır.</value></data>
+  <data name="Welcome_NewScan" xml:space="preserve"><value>Yeni tarama</value></data>
+  <data name="Welcome_NewScan_OpensWorkspace" xml:space="preserve"><value>Tarama alanını açar</value></data>
+  <data name="Welcome_StartScan" xml:space="preserve"><value>Taramayı başlat</value></data>
+  <data name="Welcome_Import" xml:space="preserve"><value>Dosya içe aktar</value></data>
+  <data name="Welcome_Import_Formats" xml:space="preserve"><value>PDF, JPEG, PNG, TIFF, WebP, HEIC</value></data>
+  <data name="Welcome_Refresh" xml:space="preserve"><value>Yenile</value></data>
+  <data name="Welcome_Refresh_Tip" xml:space="preserve"><value>Tarayıcı listesini yenile</value></data>
+  <data name="Welcome_QuickProfile" xml:space="preserve"><value>Hızlı profil</value></data>
+  <data name="Welcome_Profile_Document" xml:space="preserve"><value>Belge · 300 DPI</value></data>
+  <data name="Welcome_Profile_Photo" xml:space="preserve"><value>Fotoğraf · 600 DPI</value></data>
+  <data name="Welcome_Profile_Duplex" xml:space="preserve"><value>Çift taraflı</value></data>
+  <data name="Welcome_Duplex_Unknown" xml:space="preserve"><value>Tarayıcı özellikleri henüz doğrulanmadı.</value></data>
+  <data name="Welcome_Duplex_Unsupported" xml:space="preserve"><value>Çift taraflı: bu tarayıcı desteklemiyor.</value></data>
+  <data name="Welcome_Duplex_Supported" xml:space="preserve"><value>Çift taraflı: bu tarayıcı destekliyor.</value></data>
+  <data name="Welcome_Drop_Title" xml:space="preserve"><value>Dosyaları buraya bırakın</value></data>
+  <data name="Welcome_Drop_Pending" xml:space="preserve"><value>PDF, JPEG, PNG, TIFF, WebP, HEIC</value></data>
+  <data name="Welcome_Drop_PendingDetail" xml:space="preserve"><value>PDF, JPEG, PNG veya TIFF — kaynak dosyalara dokunulmaz.</value></data>
+  <data name="Welcome_Footer_FreeOpenSource" xml:space="preserve"><value>Ücretsiz ve açık kaynak</value></data>
+  <data name="Welcome_Footer_PiaTip" xml:space="preserve"><value>piateknoloji.net adresini internet tarayıcınızda açar</value></data>
+  <data name="Welcome_Footer_Version_Format" xml:space="preserve"><value>Sürüm {0}</value></data>
+  <data name="Scanner_NotAvailable" xml:space="preserve"><value>Bu sistemde tarama kullanılamıyor</value></data>
+  <data name="Scanner_Searching" xml:space="preserve"><value>Tarayıcı aranıyor…</value></data>
+  <data name="Scanner_Ready" xml:space="preserve"><value>Hazır</value></data>
+  <data name="Scanner_Ready_Format" xml:space="preserve"><value>{0} hazır</value></data>
+  <data name="Scanner_NotFound" xml:space="preserve"><value>Tarayıcı bulunamadı</value></data>
+  <data name="Scanner_NotFound_Hint" xml:space="preserve"><value>Tarayıcıyı bağlayıp {kbd:RefreshScanners} ile yenileyin</value></data>
+  <data name="Scanner_Busy" xml:space="preserve"><value>Meşgul</value></data>
+  <data name="Scanner_Busy_Hint" xml:space="preserve"><value>Tarayıcı başka bir işlemde</value></data>
+  <data name="Scanner_Scanning" xml:space="preserve"><value>Taranıyor</value></data>
+  <data name="Scanner_Scanning_Format" xml:space="preserve"><value>Sayfa {0} · {1:P0}</value></data>
+  <data name="Scanner_Scanning_Hint" xml:space="preserve"><value>Tarama devam ediyor</value></data>
+  <data name="Onboarding_Title" xml:space="preserve"><value>Tanışalım mı?</value></data>
+  <data name="Onboarding_Question" xml:space="preserve"><value>Size nasıl hitap etmemizi istersiniz?</value></data>
+  <data name="Onboarding_NamePlaceholder" xml:space="preserve"><value>Adınız (isteğe bağlı)</value></data>
+  <data name="Onboarding_Privacy" xml:space="preserve"><value>Hesap gerekmez. Adınız yalnızca bu bilgisayarda saklanır; Ayarlar'dan değiştirebilir veya kaldırabilirsiniz.</value></data>
+  <data name="Onboarding_Start" xml:space="preserve"><value>Başlayalım</value></data>
+  <data name="Onboarding_Skip" xml:space="preserve"><value>Şimdilik atla</value></data>
+  <data name="Settings_Personal" xml:space="preserve"><value>Kişiselleştirme</value></data>
+  <data name="Settings_DisplayName" xml:space="preserve"><value>Size nasıl hitap edelim?</value></data>
+  <data name="Settings_DisplayName_Save" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="Settings_DisplayName_Remove" xml:space="preserve"><value>Adı kaldır</value></data>
+  <data name="Settings_DisplayName_Hint" xml:space="preserve"><value>Yalnızca karşılamada kullanılır ve yalnızca bu bilgisayarda saklanır.</value></data>
+  <data name="Ws_Untitled" xml:space="preserve"><value>Adsız belge</value></data>
+  <data name="Ws_NoPages" xml:space="preserve"><value>henüz sayfa yok</value></data>
+  <data name="Ws_NotSaved" xml:space="preserve"><value>kaydedilmedi</value></data>
+  <data name="Ws_Saved" xml:space="preserve"><value>kaydedildi</value></data>
+  <data name="Ws_DocSub_Format" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Ws_HomeTip" xml:space="preserve"><value>Karşılama ekranına dön ({kbd:Home}) — belge açık kalır</value></data>
+  <data name="Ws_HomeBusyTip" xml:space="preserve"><value>Tarama sürerken karşılamaya dönülemez; bitmesini bekleyin veya iptal edin (Esc)</value></data>
+  <data name="Ws_ReadyTitle" xml:space="preserve"><value>Taramaya hazır</value></data>
+  <data name="Ws_ReadyBody" xml:space="preserve"><value>Belgeyi cama yerleştirin ve Tara’ya basın.</value></data>
+  <data name="Ws_ThenScan" xml:space="preserve"><value>tara</value></data>
+  <data name="Ws_ThenSave" xml:space="preserve"><value>PDF olarak kaydet</value></data>
+  <data name="Ws_FitPage" xml:space="preserve"><value>Sığdır</value></data>
+  <data name="Ws_FitWidth" xml:space="preserve"><value>Genişlik</value></data>
+  <data name="Ws_Shelf" xml:space="preserve"><value>Belge rafı</value></data>
+  <data name="Ws_ShelfToggle" xml:space="preserve"><value>Belge rafı ({kbd:Shelf})</value></data>
+  <data name="Ws_ShelfClose" xml:space="preserve"><value>Rafı kapat ({kbd:Shelf})</value></data>
+  <data name="Ws_ShelfResize" xml:space="preserve"><value>Rafın genişliğini ayarlamak için sürükleyin</value></data>
+  <data name="Ws_ThumbSize" xml:space="preserve"><value>Küçük resim boyutu</value></data>
+  <data name="Ws_ThumbSmall" xml:space="preserve"><value>Küçük</value></data>
+  <data name="Ws_ThumbMedium" xml:space="preserve"><value>Orta</value></data>
+  <data name="Ws_ThumbLarge" xml:space="preserve"><value>Büyük</value></data>
+  <data name="Ws_AllPages" xml:space="preserve"><value>Tüm sayfalar</value></data>
+  <data name="Ws_AllPagesTip" xml:space="preserve"><value>Tüm sayfaları ızgarada göster</value></data>
+  <data name="Ws_GridHint" xml:space="preserve"><value>Açmak için tıklayın · Ctrl/Shift+tık seçer · sürükleyerek sıralayın</value></data>
+  <data name="Ws_CloseGrid" xml:space="preserve"><value>Izgarayı kapat (Esc)</value></data>
+  <data name="Ws_GroupTitle_Format" xml:space="preserve"><value>Tarama {0}</value></data>
+  <data name="Ws_GroupSum_Format" xml:space="preserve"><value>{0} sayfa</value></data>
+  <data name="Ws_GroupToggle" xml:space="preserve"><value>Bu tarama grubunu aç veya kapat</value></data>
+  <data name="Ws_DragHint" xml:space="preserve"><value>Sürükleyerek seç / sırala</value></data>
+  <data name="Ws_GoTo" xml:space="preserve"><value>Git</value></data>
+  <data name="Ws_GoToTip" xml:space="preserve"><value>Sayfa numarasına git (Enter)</value></data>
+  <data name="Ws_ShelfEmptyTitle" xml:space="preserve"><value>Raf boş</value></data>
+  <data name="Ws_ShelfEmptyBody" xml:space="preserve"><value>Her tarama rafa ayrı bir grup olarak eklenir. Gruplar tek belgedir.</value></data>
+  <data name="Ws_Selected_Format" xml:space="preserve"><value>{0} sayfa seçili</value></data>
+  <data name="Ws_ClearSelection" xml:space="preserve"><value>Seçimi kaldır (Esc)</value></data>
+  <data name="Ws_Rotate" xml:space="preserve"><value>Döndür</value></data>
+  <data name="Ws_Delete" xml:space="preserve"><value>Sil</value></data>
+  <data name="Ws_SplitOff" xml:space="preserve"><value>Ayrı belge</value></data>
+  <data name="Ws_SplitOffTip" xml:space="preserve"><value>Seçili sayfaları ayrı belge yap</value></data>
+  <data name="Ws_Separator" xml:space="preserve"><value>Ayraç</value></data>
+  <data name="Ws_SeparatorTip" xml:space="preserve"><value>Seçimden sonra PDF ayracı ekle veya kaldır</value></data>
+  <data name="Ws_PickScanner" xml:space="preserve"><value>Tarayıcı seç</value></data>
+  <data name="Ws_NoScanner" xml:space="preserve"><value>Tarayıcı yok</value></data>
+  <data name="Ws_PickProfile" xml:space="preserve"><value>Profil seç ({kbd:ScanSettings})</value></data>
+  <data name="Ws_Profile_Document" xml:space="preserve"><value>Belge</value></data>
+  <data name="Ws_Profile_Photo" xml:space="preserve"><value>Fotoğraf</value></data>
+  <data name="Ws_Profile_Custom" xml:space="preserve"><value>Özel</value></data>
+  <data name="Ws_ProfileChip_Format" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Ws_Scan" xml:space="preserve"><value>Tara</value></data>
+  <data name="Ws_AddPages" xml:space="preserve"><value>Sayfa tara</value></data>
+  <data name="Ws_ScanTip" xml:space="preserve"><value>Sayfa tara ({kbd:Scan})</value></data>
+  <data name="Ws_ScanSettings" xml:space="preserve"><value>Tarama ayarları</value></data>
+  <data name="Ws_ScanSettingsTip" xml:space="preserve"><value>Tarama ayarları ({kbd:ScanSettings})</value></data>
+  <data name="Ws_Advanced" xml:space="preserve"><value>Gelişmiş ayarlar</value></data>
+  <data name="Ws_AdvancedSum" xml:space="preserve"><value>Parlaklık · kontrast · boş sayfa</value></data>
+  <data name="Ws_Remember" xml:space="preserve"><value>Seçimleriniz bir sonraki tarama için hatırlanır.</value></data>
+  <data name="Ws_Scope" xml:space="preserve"><value>Kapsam</value></data>
+  <data name="Ws_ScopeTip" xml:space="preserve"><value>Kaydetme kapsamı</value></data>
+  <data name="Ws_ScopeAll" xml:space="preserve"><value>Tüm sayfalar</value></data>
+  <data name="Ws_ScopeSelected" xml:space="preserve"><value>Seçili sayfalar</value></data>
+  <data name="Ws_ScopeGroup_Format" xml:space="preserve"><value>Seçili tarama grubu ({0})</value></data>
+  <data name="Ws_ScopeShortAll" xml:space="preserve"><value>Tümü</value></data>
+  <data name="Ws_ScopeShortSelected_Format" xml:space="preserve"><value>Seçili ({0})</value></data>
+  <data name="Ws_SavePdf" xml:space="preserve"><value>PDF olarak kaydet</value></data>
+  <data name="Ws_SavePdfTip" xml:space="preserve"><value>PDF olarak kaydet ({kbd:SavePdf} veya Ctrl+S)</value></data>
+  <data name="Ws_SaveImage" xml:space="preserve"><value>Resim</value></data>
+  <data name="Ws_SaveImageTip" xml:space="preserve"><value>Resim olarak kaydet (JPEG, PNG, TIFF)</value></data>
+  <data name="Ws_Print" xml:space="preserve"><value>Yazdır</value></data>
+  <data name="Ws_More" xml:space="preserve"><value>Diğer işlemler</value></data>
+  <data name="Ws_More_Ocr" xml:space="preserve"><value>Metin tanıma (OCR)</value></data>
+  <data name="Ws_More_Compress" xml:space="preserve"><value>PDF sıkıştır</value></data>
+  <data name="Ws_More_Split" xml:space="preserve"><value>PDF böl</value></data>
+  <data name="Ws_Pages_Format" xml:space="preserve"><value>{0} sayfa</value></data>
+  <data name="Ws_PagesSel_Format" xml:space="preserve"><value>{0} sayfa · {1} seçili</value></data>
+  <data name="Ws_DemoState" xml:space="preserve"><value>Demo sayfalar — gerçek tarama değil</value></data>
+  <data name="Welcome_Continue" xml:space="preserve"><value>Belgeye devam et</value></data>
+  <data name="Welcome_Continue_Format" xml:space="preserve"><value>{0} · {1} sayfa · kaydedilmedi</value></data>
+  <data name="Welcome_ContinueBtn" xml:space="preserve"><value>Devam et</value></data>
+  <data name="Confirm_Title" xml:space="preserve"><value>Kaydedilmemiş belge var</value></data>
+  <data name="Confirm_Body_Format" xml:space="preserve"><value>“{0}” ({1} sayfa) henüz kaydedilmedi. Yeni bir taramaya başlamadan önce ne yapmak istersiniz?</value></data>
+  <data name="Confirm_SaveThenNew" xml:space="preserve"><value>PDF olarak kaydet, sonra yeni belge</value></data>
+  <data name="Confirm_Continue" xml:space="preserve"><value>Belgeye devam et</value></data>
+  <data name="Confirm_Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="Confirm_Discard" xml:space="preserve"><value>Kaydetmeden kapat…</value></data>
+  <data name="Confirm_Note" xml:space="preserve"><value>“Kaydetmeden kapat” ayrıca onay ister. Bilge Scan belgeyi hiçbir zaman sessizce silmez.</value></data>
+  <data name="Discard_Title" xml:space="preserve"><value>Kaydetmeden kapatılsın mı?</value></data>
+  <data name="Discard_Body_Format" xml:space="preserve"><value>“{1}” belgesinin {0} sayfası Bilge Scan’den kaldırılacak. Bu işlem geri alınamaz.</value></data>
+  <data name="Discard_Confirm" xml:space="preserve"><value>Evet, kaydetmeden kapat</value></data>
+  <data name="Discard_Back" xml:space="preserve"><value>Geri dön</value></data>
+  <data name="Stat_Unsaved" xml:space="preserve"><value>Kaydedilmedi</value></data>
+  <data name="Stat_Saved" xml:space="preserve"><value>Kaydedildi</value></data>
+  <data name="Format_Jpeg" xml:space="preserve"><value>JPEG — küçük dosya</value></data>
+  <data name="Format_Png" xml:space="preserve"><value>PNG — kayıpsız</value></data>
+  <data name="Format_Tiff" xml:space="preserve"><value>TIFF — çok sayfalı arşiv</value></data>
+  <data name="Ws_ImageMenuTitle" xml:space="preserve"><value>Resim olarak kaydet</value></data>
+  <data name="Ws_ScopeNote" xml:space="preserve"><value>Belgenin yalnızca bir bölümünü kaydetmek tüm belgeyi kaydedilmiş saymaz.</value></data>
+  <data name="Ws_Scanning" xml:space="preserve"><value>Taranıyor…</value></data>
+  <data name="Ws_Cancelling" xml:space="preserve"><value>İptal ediliyor…</value></data>
+  <data name="Ws_CancellingBody" xml:space="preserve"><value>Tarayıcının durması birkaç saniye sürebilir. Mevcut sayfalar korunur.</value></data>
+  <data name="Ws_ScanningBody_Format" xml:space="preserve"><value>{0} taranıyor. Sayfa hazır olduğunda burada görünecek.</value></data>
+  <data name="Scan_Cancelled" xml:space="preserve"><value>Tarama iptal edildi</value></data>
+  <data name="Ws_ScanningCount_Format" xml:space="preserve"><value>{0} sayfa alındı</value></data>
+  <data name="Ws_Cancel" xml:space="preserve"><value>İptal</value></data>
+  <data name="Ws_Source" xml:space="preserve"><value>Kaynak</value></data>
+  <data name="Ws_Sides" xml:space="preserve"><value>Taraf</value></data>
+  <data name="Ws_Dpi" xml:space="preserve"><value>Çözünürlük</value></data>
+  <data name="Ws_Color" xml:space="preserve"><value>Renk</value></data>
+  <data name="Ws_Paper" xml:space="preserve"><value>Kâğıt boyutu</value></data>
+  <data name="Ws_Scanner" xml:space="preserve"><value>Tarayıcı</value></data>
+  <data name="Ws_Connection" xml:space="preserve"><value>Bağlantı</value></data>
+  <data name="Ws_Profiles" xml:space="preserve"><value>Profiller</value></data>
+  <data name="Ws_CloseCard" xml:space="preserve"><value>Kapat ({kbd:ScanSettings})</value></data>
+  <data name="Ws_PageCell_Format" xml:space="preserve"><value>Sayfa {0}</value></data>
+  <data name="Ws_PageCellSelected_Format" xml:space="preserve"><value>Sayfa {0}, seçili</value></data>
+  <data name="Scanner_ScanningPage_Format" xml:space="preserve"><value>Sayfa {0}</value></data>
+  <data name="Scanner_Starts_Format" xml:space="preserve"><value>{0} ile tara</value></data>
+  <data name="Ws_Searching" xml:space="preserve"><value>Tarayıcı aranıyor…</value></data>
+  <data name="Ws_NotFoundTitle" xml:space="preserve"><value>Tarayıcı bulunamadı</value></data>
+  <data name="Ws_NotFoundBody" xml:space="preserve"><value>Tarayıcının açık ve bağlı olduğunu kontrol edin, ardından {kbd:RefreshScanners} ile yenileyin.</value></data>
+  <data name="Ws_NotAvailableBody" xml:space="preserve"><value>Bu sistemde tarama henüz kullanılamıyor.</value></data>
+  <data name="Ws_ReadyDeviceGlass_Format" xml:space="preserve"><value>{0} hazır. Belgeyi cama yerleştirin.</value></data>
+  <data name="Ws_ReadyDeviceFeeder_Format" xml:space="preserve"><value>{0} hazır. Belgeleri besleyiciye yerleştirin.</value></data>
+  <data name="Ws_ReadyDevice_Format" xml:space="preserve"><value>{0} hazır. Belgeyi cama veya besleyiciye yerleştirin.</value></data>
+  <data name="Ws_ScanNoDeviceTip" xml:space="preserve"><value>Tarayıcı yok — {kbd:RefreshScanners} ile yenileyin</value></data>
+  <data name="Ws_ScanBusyTip" xml:space="preserve"><value>Tarama zaten sürüyor</value></data>
+  <data name="Ws_RefreshTip" xml:space="preserve"><value>Tarayıcıları yenile ({kbd:RefreshScanners})</value></data>
+  <data name="Ws_ScannedCount_Format" xml:space="preserve"><value>{0} sayfa alındı</value></data>
+  <data name="Ws_CancelScanTip" xml:space="preserve"><value>Taramayı iptal et (Esc) — alınan sayfalar korunur</value></data>
+  <data name="Ws_Dismiss" xml:space="preserve"><value>Kapat</value></data>
+  <data name="Ws_Unsupported" xml:space="preserve"><value>Bu tarayıcı desteklemiyor</value></data>
+  <data name="Scan_Done_Format" xml:space="preserve"><value>Tarama tamamlandı — {0} sayfa eklendi</value></data>
+  <data name="Scan_Cancelled_Format" xml:space="preserve"><value>Tarama iptal edildi — {0} sayfa korundu</value></data>
+  <data name="Scan_NoPages" xml:space="preserve"><value>Hiç sayfa alınmadı</value></data>
+  <data name="Scan_NoPages_Body" xml:space="preserve"><value>Belgenin yerinde olduğunu kontrol edip yeniden deneyin.</value></data>
+  <data name="ScanErr_NoDevicesFound" xml:space="preserve"><value>Tarayıcı bulunamadı</value></data>
+  <data name="ScanErr_DeviceOffline" xml:space="preserve"><value>Tarayıcı kapalı veya bağlantısı kesildi</value></data>
+  <data name="ScanErr_FeederEmpty" xml:space="preserve"><value>Besleyici boş</value></data>
+  <data name="ScanErr_PaperJam" xml:space="preserve"><value>Kâğıt sıkıştı</value></data>
+  <data name="ScanErr_DeviceBusy" xml:space="preserve"><value>Tarayıcı meşgul</value></data>
+  <data name="ScanErr_CoverOpen" xml:space="preserve"><value>Tarayıcı kapağı açık</value></data>
+  <data name="ScanErr_Cancelled" xml:space="preserve"><value>Tarama iptal edildi</value></data>
+  <data name="ScanErr_DriverError" xml:space="preserve"><value>Tarayıcı sürücüsü hatası</value></data>
+  <data name="ScanErr_UnsupportedSetting" xml:space="preserve"><value>Tarayıcı bu ayarları desteklemiyor</value></data>
+  <data name="ScanErr_StorageError" xml:space="preserve"><value>Taranan sayfa diske yazılamadı</value></data>
+  <data name="ScanErr_Unknown" xml:space="preserve"><value>Tarama başarısız oldu</value></data>
+  <data name="ScanErr_Kept_Format" xml:space="preserve"><value>Hatadan önce taranan {0} sayfa korundu.</value></data>
+  <data name="ScanErr_CheckOrder" xml:space="preserve"><value>Kâğıt sırasını kontrol edin, kalan sayfaları yeniden yerleştirip Sayfa ekle’ye basın.</value></data>
+  <data name="ScanErr_Retry" xml:space="preserve"><value>Tarayıcıyı kontrol edip yeniden deneyin.</value></data>
+  <data name="Exit_Title" xml:space="preserve"><value>Bilge Scan kapatılsın mı?</value></data>
+  <data name="Exit_Body_Format" xml:space="preserve"><value>“{1}” belgesinde kaydedilmemiş {0} sayfa var. Kaydetmeden kapatırsanız bu sayfalar silinir.</value></data>
+  <data name="Exit_Confirm" xml:space="preserve"><value>Kapat ve sayfaları sil</value></data>
+  <data name="Exit_Back" xml:space="preserve"><value>Çalışmaya devam et</value></data>
+  <data name="Edit_RotateLeft" xml:space="preserve"><value>Sola döndür</value></data>
+  <data name="Edit_RotateRight" xml:space="preserve"><value>Sağa döndür</value></data>
+  <data name="Edit_Rotate180" xml:space="preserve"><value>180° döndür</value></data>
+  <data name="Edit_RotateRightTip" xml:space="preserve"><value>Sağa 90° döndür ({kbd:RotateRight})</value></data>
+  <data name="Edit_RotateLeftTip" xml:space="preserve"><value>Sola 90° döndür ({kbd:RotateLeft})</value></data>
+  <data name="Edit_DeleteTip" xml:space="preserve"><value>Seçili sayfaları sil (Delete)</value></data>
+  <data name="Edit_Delete" xml:space="preserve"><value>Sil</value></data>
+  <data name="Edit_MoveToStart" xml:space="preserve"><value>Başa taşı</value></data>
+  <data name="Edit_MoveToEnd" xml:space="preserve"><value>Sona taşı</value></data>
+  <data name="Edit_ReverseSelection" xml:space="preserve"><value>Se&#231;ili sayfalar&#305; ters s&#305;rala</value></data>
+  <data name="Edit_ReverseAll" xml:space="preserve"><value>T&#252;m sayfalar&#305; ters s&#305;rala</value></data>
+  <data name="Edit_MoveBackward" xml:space="preserve"><value>Bir öne taşı</value></data>
+  <data name="Edit_MoveForward" xml:space="preserve"><value>Bir geriye taşı</value></data>
+  <data name="Edit_Undo" xml:space="preserve"><value>Geri al</value></data>
+  <data name="Edit_Redo" xml:space="preserve"><value>Yinele</value></data>
+  <data name="Edit_SelectAll" xml:space="preserve"><value>Tümünü seç</value></data>
+  <data name="Edit_Deleted_Format" xml:space="preserve"><value>{0} sayfa silindi</value></data>
+  <data name="Edit_RestoreOriginal" xml:space="preserve"><value>Özgünü geri yükle (otomatik düzeltmeyi geri al)</value></data>
+  <data name="Edit_RestoreOriginal_Done_Format" xml:space="preserve"><value>{0} sayfanın özgünü geri yüklendi</value></data>
+  <data name="Edit_UndoHint" xml:space="preserve"><value>Geri almak için {kbd:Undo}</value></data>
+  <data name="Edit_Failed" xml:space="preserve"><value>İşlem uygulanamadı</value></data>
+  <data name="Edit_Failed_Body" xml:space="preserve"><value>Belge değiştirilmedi.</value></data>
+  <data name="Edit_DragHintTip" xml:space="preserve"><value>Boş alandan sürükleyerek görünen sayfaları seçin; sayfadan sürükleyerek sıralayın. Ctrl seçime ekler. Sağ tık ile işlemleri açın.</value></data>
+  <data name="Doc_DefaultName_Format" xml:space="preserve"><value>Belge {0:yyyy-MM-dd HH.mm}</value></data>
+  <data name="Doc_PartName_Format" xml:space="preserve"><value>{0} - ayrı</value></data>
+  <data name="Save_PdfTitle" xml:space="preserve"><value>PDF olarak kaydet</value></data>
+  <data name="Save_SplitOffTitle" xml:space="preserve"><value>Ayrı belge olarak kaydet</value></data>
+  <data name="Save_SplitTitle" xml:space="preserve"><value>Ayraçlara göre PDF böl — ilk dosyanın adı</value></data>
+  <data name="Save_ImageTitle" xml:space="preserve"><value>Resim olarak kaydet</value></data>
+  <data name="Busy_SavingPdf" xml:space="preserve"><value>PDF kaydediliyor…</value></data>
+  <data name="Busy_SavingImages" xml:space="preserve"><value>Resimler kaydediliyor…</value></data>
+  <data name="Busy_Printing" xml:space="preserve"><value>Yazdırılıyor…</value></data>
+  <data name="Busy_Importing" xml:space="preserve"><value>Dosyalar içe aktarılıyor…</value></data>
+  <data name="Busy_Progress_Format" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Saved_Pdf_Format" xml:space="preserve"><value>PDF kaydedildi ({0} sayfa)</value></data>
+  <data name="Saved_Split_Format" xml:space="preserve"><value>Belge {0} PDF dosyasına bölündü</value></data>
+  <data name="Saved_Images_Format" xml:space="preserve"><value>{0} resim dosyası kaydedildi</value></data>
+  <data name="Save_Cancelled" xml:space="preserve"><value>Kaydetme iptal edildi</value></data>
+  <data name="Save_Failed" xml:space="preserve"><value>Kaydedilemedi</value></data>
+  <data name="Save_Kept" xml:space="preserve"><value>Belgeniz değişmedi; sayfalar Bilge Scan’de duruyor.</value></data>
+  <data name="Export_Err_DiskFull" xml:space="preserve"><value>Diskte yeterli boş alan yok.</value></data>
+  <data name="Export_Err_AccessDenied" xml:space="preserve"><value>Bu konuma yazma izniniz yok.</value></data>
+  <data name="Export_Err_PathNotFound" xml:space="preserve"><value>Kayıt klasörü bulunamadı.</value></data>
+  <data name="Export_Err_FileInUse" xml:space="preserve"><value>Hedef dosya başka bir uygulamada açık.</value></data>
+  <data name="Export_Err_SourceMissing" xml:space="preserve"><value>Sayfa dosyalarından biri bulunamadı.</value></data>
+  <data name="Export_Err_InvalidOutput" xml:space="preserve"><value>Oluşan dosya doğrulanamadı; mevcut dosyaya dokunulmadı.</value></data>
+  <data name="Export_Err_Unknown" xml:space="preserve"><value>Beklenmeyen bir hata oluştu.</value></data>
+  <data name="Overwrite_Title" xml:space="preserve"><value>Dosyaların üzerine yazılsın mı?</value></data>
+  <data name="Overwrite_Body_Format" xml:space="preserve"><value>Bu klasörde aynı adlı {0} dosya var: {1}. Üzerine yazılırsa eski dosyalar değiştirilir.</value></data>
+  <data name="Overwrite_Confirm" xml:space="preserve"><value>Üzerine yaz</value></data>
+  <data name="Overwrite_Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="Out_Open" xml:space="preserve"><value>Aç</value></data>
+  <data name="Out_ShowInFolder" xml:space="preserve"><value>Klasörde göster</value></data>
+  <data name="Img_JpegHigh" xml:space="preserve"><value>JPEG (yüksek kalite)</value></data>
+  <data name="Img_JpegSmall" xml:space="preserve"><value>JPEG (küçük dosya)</value></data>
+  <data name="Img_Png" xml:space="preserve"><value>PNG (kayıpsız)</value></data>
+  <data name="Img_Tiff" xml:space="preserve"><value>TIFF (çok sayfalı, kayıpsız)</value></data>
+  <data name="Img_Note" xml:space="preserve"><value>Her sayfa ayrı dosya: Belge-001, Belge-002…</value></data>
+  <data name="Ws_PrintTip" xml:space="preserve"><value>Yazdır</value></data>
+  <data name="Ws_More_SplitTip" xml:space="preserve"><value>Ayraçlara göre PDF böl</value></data>
+  <data name="Ws_SeparatorMark" xml:space="preserve"><value>Ayraç: PDF bölünürken bu sayfadan sonra yeni dosya başlar</value></data>
+  <data name="Ws_ImportGroupTitle_Format" xml:space="preserve"><value>{1}</value></data>
+  <data name="Print_Title" xml:space="preserve"><value>Yazdır</value></data>
+  <data name="Print_Printer" xml:space="preserve"><value>Yazıcı</value></data>
+  <data name="Print_Scope_Format" xml:space="preserve"><value>{0} · {1} sayfa</value></data>
+  <data name="Print_Note" xml:space="preserve"><value>Sayfalar kâğıda sığacak biçimde ölçeklenir ve yönü sayfaya göre seçilir.</value></data>
+  <data name="Print_Confirm" xml:space="preserve"><value>Yazdır</value></data>
+  <data name="Print_Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="Print_NoPrinter" xml:space="preserve"><value>Yüklü yazıcı bulunamadı.</value></data>
+  <data name="Printed_Format" xml:space="preserve"><value>{0} sayfa yazıcıya gönderildi</value></data>
+  <data name="Print_Cancelled" xml:space="preserve"><value>Yazdırma iptal edildi</value></data>
+  <data name="Print_Failed" xml:space="preserve"><value>Yazdırılamadı</value></data>
+  <data name="Print_Failed_Body" xml:space="preserve"><value>Yazıcıya ulaşılamadı. Belgeniz değişmedi.</value></data>
+  <data name="Import_Title" xml:space="preserve"><value>Dosya içe aktar</value></data>
+  <data name="Import_Tip" xml:space="preserve"><value>PDF, JPEG, PNG veya TIFF dosyalarını içe aktar ({kbd:ImportFiles} veya Ctrl+O)</value></data>
+  <data name="Imported_Format" xml:space="preserve"><value>{0} sayfa içe aktarıldı</value></data>
+  <data name="Imported_Partial_Format" xml:space="preserve"><value>{0} sayfa içe aktarıldı, {1} dosya aktarılamadı</value></data>
+  <data name="Import_Failed_Format" xml:space="preserve"><value>İçe aktarılamadı ({1} dosya)</value></data>
+  <data name="Import_FileError_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Import_Err_NotFound" xml:space="preserve"><value>dosya bulunamadı</value></data>
+  <data name="Import_Err_Unsupported" xml:space="preserve"><value>desteklenmeyen dosya türü</value></data>
+  <data name="Import_Err_Corrupt" xml:space="preserve"><value>dosya bozuk veya okunamıyor</value></data>
+  <data name="Import_Err_PasswordProtected" xml:space="preserve"><value>parola korumalı PDF</value></data>
+  <data name="Import_Err_TooLarge" xml:space="preserve"><value>dosya çok büyük</value></data>
+  <data name="Import_Err_StorageError" xml:space="preserve"><value>geçici alana yazılamadı</value></data>
+  <data name="Import_Err_Unknown" xml:space="preserve"><value>içe aktarma yarıda kaldı</value></data>
+  <data name="Import_Err_HeicDecodeFailed" xml:space="preserve"><value>HEIC a&#231;&#305;lamad&#305;; Windows HEIF/HEVC uzant&#305;lar&#305;n&#305; ve dosyay&#305; kontrol edin</value></data>
+  <data name="Clipboard_Empty" xml:space="preserve"><value>Panoda g&#246;r&#252;nt&#252; yok</value></data>
+  <data name="Clipboard_Failed" xml:space="preserve"><value>Panodaki g&#246;r&#252;nt&#252; aktar&#305;lamad&#305;</value></data>
+  <data name="Clipboard_Source" xml:space="preserve"><value>Pano</value></data>
+  <data name="PageSplit_Title" xml:space="preserve"><value>Sayfay&#305; ikiye b&#246;l</value></data>
+  <data name="PageSplit_Hint" xml:space="preserve"><value>B&#246;lme y&#246;n&#252;n&#252; ve &#231;izginin konumunu se&#231;in.</value></data>
+  <data name="PageSplit_Vertical" xml:space="preserve"><value>Dikey b&#246;l (sol / sa&#287;)</value></data>
+  <data name="PageSplit_Position" xml:space="preserve"><value>B&#246;lme konumu</value></data>
+  <data name="PageSplit_Apply" xml:space="preserve"><value>&#304;kiye b&#246;l</value></data>
+  <data name="PageSplit_Busy" xml:space="preserve"><value>Sayfa b&#246;l&#252;n&#252;yor</value></data>
+  <data name="PageSplit_Failed" xml:space="preserve"><value>Sayfa b&#246;l&#252;nemedi</value></data>
+  <data name="PageSplit_Done" xml:space="preserve"><value>Sayfa ikiye b&#246;l&#252;nd&#252;</value></data>
+  <data name="PasswordPrompt_Title" xml:space="preserve"><value>Parola korumalı PDF</value></data>
+  <data name="PasswordPrompt_WrongHint" xml:space="preserve"><value>Parola yanlış. Tekrar deneyin.</value></data>
+  <data name="PasswordPrompt_Note" xml:space="preserve"><value>Parola yalnızca bu dosyayı açar. İçe aktarılan sayfalar düzenlenebilir yerel kopyalardır; sıradan bir PDF/resim kaydı otomatik olarak şifrelenmez.</value></data>
+  <data name="PasswordPrompt_Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="PasswordPrompt_Confirm" xml:space="preserve"><value>Dene</value></data>
+  <data name="Exit_SaveAndExit" xml:space="preserve"><value>PDF olarak kaydet ve kapat</value></data>
+  <data name="Edit_Separator" xml:space="preserve"><value>Ayraç ekle / kaldır</value></data>
+  <data name="Edit_SplitOff" xml:space="preserve"><value>Ayrı belge olarak kaydet…</value></data>
+  <data name="Print_ScopeSelected" xml:space="preserve"><value>Seçili sayfalar</value></data>
+  <data name="Pdf_Quality" xml:space="preserve"><value>Kalite</value></data>
+  <data name="Pdf_QualityTip" xml:space="preserve"><value>PDF kalitesi (hatırlanır)</value></data>
+  <data name="Pdf_Profile_Small" xml:space="preserve"><value>Küçük dosya</value></data>
+  <data name="Pdf_Profile_Balanced" xml:space="preserve"><value>Dengeli</value></data>
+  <data name="Pdf_Profile_High" xml:space="preserve"><value>Yüksek kalite</value></data>
+  <data name="Pdf_Profile_SmallNote" xml:space="preserve"><value>En çok 150 DPI · daha küçük dosya, küçük yazı zayıflayabilir</value></data>
+  <data name="Pdf_Profile_BalancedNote" xml:space="preserve"><value>En çok 200 DPI · okunaklı ve derli toplu (önerilen)</value></data>
+  <data name="Pdf_Profile_HighNote" xml:space="preserve"><value>Taramayı olduğu gibi korur</value></data>
+  <data name="Pdf_Profile_SmallMenu" xml:space="preserve"><value>Küçük dosya · en çok 150 DPI</value></data>
+  <data name="Pdf_Profile_BalancedMenu" xml:space="preserve"><value>Dengeli · en çok 200 DPI</value></data>
+  <data name="Pdf_Profile_HighMenu" xml:space="preserve"><value>Yüksek kalite · özgün çözünürlük</value></data>
+  <data name="Saved_PdfSizes_Format" xml:space="preserve"><value>PDF kaydedildi ({0} sayfa)</value></data>
+  <data name="Saved_PdfSizes_Body" xml:space="preserve"><value>{0} → {1} (%{2} küçüldü) · {3}</value></data>
+  <data name="Saved_PdfSize_Body" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Ws_More_CompressTip" xml:space="preserve"><value>Var olan bir PDF'i seçili kalite profiliyle küçült (özgün dosya korunur)</value></data>
+  <data name="Compress_PickTitle" xml:space="preserve"><value>Sıkıştırılacak PDF'i seçin</value></data>
+  <data name="Compress_SaveTitle" xml:space="preserve"><value>Sıkıştırılmış PDF'i kaydet</value></data>
+  <data name="Compress_NameSuffix" xml:space="preserve"><value> (küçük)</value></data>
+  <data name="Busy_Compressing" xml:space="preserve"><value>PDF sıkıştırılıyor…</value></data>
+  <data name="Compress_Done" xml:space="preserve"><value>PDF sıkıştırıldı</value></data>
+  <data name="Compress_NoGain_Title" xml:space="preserve"><value>Sıkıştırma kazanç sağlamadı</value></data>
+  <data name="Compress_NoGain_Body" xml:space="preserve"><value>Bu PDF zaten küçük veya ağırlıklı metin ({0}); yeni dosya oluşturulmadı, özgün dosya değişmedi.</value></data>
+  <data name="Compress_SameFile_Title" xml:space="preserve"><value>Başka bir ad seçin</value></data>
+  <data name="Compress_SameFile_Body" xml:space="preserve"><value>Özgün dosyanın üzerine yazılmaz.</value></data>
+  <data name="Busy_SavingPdfOcr" xml:space="preserve"><value>Aranabilir PDF hazırlanıyor (metin tanınıyor)…</value></data>
+  <data name="Ocr_Toggle" xml:space="preserve"><value>Aranabilir PDF (OCR)</value></data>
+  <data name="Ocr_ToggleMissing" xml:space="preserve"><value>Aranabilir PDF (OCR) — bileşen bulunamadı</value></data>
+  <data name="Ocr_Lang_Both" xml:space="preserve"><value>OCR dili: Türkçe + İngilizce</value></data>
+  <data name="Ocr_Lang_Turkish" xml:space="preserve"><value>OCR dili: Türkçe</value></data>
+  <data name="Ocr_Lang_English" xml:space="preserve"><value>OCR dili: İngilizce</value></data>
+  <data name="Ocr_Lang_German" xml:space="preserve"><value>Almanca</value></data>
+  <data name="Ocr_Lang_French" xml:space="preserve"><value>Frans&#305;zca</value></data>
+  <data name="Ocr_Lang_Spanish" xml:space="preserve"><value>&#304;spanyolca</value></data>
+  <data name="Ocr_Lang_Italian" xml:space="preserve"><value>&#304;talyanca</value></data>
+  <data name="Ocr_Lang_Russian" xml:space="preserve"><value>Rus&#231;a</value></data>
+  <data name="Ocr_Lang_Arabic" xml:space="preserve"><value>Arap&#231;a</value></data>
+  <data name="Ocr_Pack_Title" xml:space="preserve"><value>Di&#287;er OCR dilleri</value></data>
+  <data name="Ocr_Pack_Hint" xml:space="preserve"><value>Dil paketleri resm&#238; Tesseract kayna&#287;&#305;ndan iste&#287;e ba&#287;l&#305; indirilir. Belge verisi g&#246;nderilmez.</value></data>
+  <data name="Ocr_Pack_Installed" xml:space="preserve"><value>Dil paketi kurulu.</value></data>
+  <data name="Ocr_Pack_Missing" xml:space="preserve"><value>Dil paketi hen&#252;z kurulu de&#287;il (internet gerekir).</value></data>
+  <data name="Ocr_Pack_Select" xml:space="preserve"><value>Se&#231;</value></data>
+  <data name="Ocr_Pack_Install" xml:space="preserve"><value>&#304;ndir ve se&#231;</value></data>
+  <data name="Ocr_Pack_Busy" xml:space="preserve"><value>Dil paketi do&#287;rulan&#305;yor</value></data>
+  <data name="Ocr_Pack_Failed" xml:space="preserve"><value>Dil paketi indirilemedi veya do&#287;rulanamad&#305;</value></data>
+  <data name="Ocr_Pack_Selected" xml:space="preserve"><value>OCR dili: {0}</value></data>
+  <data name="Barcode_Title" xml:space="preserve"><value>Barkod ve QR tan&#305;</value></data>
+  <data name="Barcode_Busy" xml:space="preserve"><value>Barkodlar okunuyor</value></data>
+  <data name="Barcode_Page" xml:space="preserve"><value>Sayfa {0}</value></data>
+  <data name="Barcode_Status" xml:space="preserve"><value>{2} sayfa: {0} kod bulundu, {1} sayfa okunamad&#305;.</value></data>
+  <data name="Barcode_Failed" xml:space="preserve"><value>Barkod tan&#305;ma ba&#351;ar&#305;s&#305;z</value></data>
+  <data name="Barcode_Safety" xml:space="preserve"><value>Kod i&#231;erikleri yaln&#305;zca metindir; ba&#287;lant&#305;lar otomatik a&#231;&#305;lmaz.</value></data>
+  <data name="Ws_More_OcrTip" xml:space="preserve"><value>Bu kaydı aranabilir PDF olarak yap (metin bu bilgisayarda tanınır, hiçbir yere gönderilmez)</value></data>
+  <data name="Saved_Ocr_Done" xml:space="preserve"><value>{0} sayfada metin tanındı</value></data>
+  <data name="Saved_Resampled" xml:space="preserve"><value>{0} sayfanın çözünürlüğü {1} DPI'a düşürüldü</value></data>
+  <data name="Saved_Ocr_Partial" xml:space="preserve"><value>{0}/{1} sayfada metin tanındı; diğerleri metinsiz kaydedildi</value></data>
+  <data name="Export_Err_OcrUnavailable" xml:space="preserve"><value>Metin tanıma bileşeni veya seçilen dil verisi bulunamadı.</value></data>
+  <data name="Export_Err_OcrMixedDocument" xml:space="preserve"><value>Belge kaydedilmedi: bazı sayfalar mevcut PDF içeriği korunarak OCR ile işlenemiyor. OCR kapalı olarak kaydedebilirsiniz.</value></data>
+  <data name="Saved_Ocr_Preserved" xml:space="preserve"><value>{0} PDF sayfası değiştirilmeden korundu; bu sayfalarda metin kapsamı doğrulanmadı</value></data>
+  <data name="Ws_More_RecognizeText" xml:space="preserve"><value>Metni tanı (TXT / Word)…</value></data>
+  <data name="Busy_RecognizingText" xml:space="preserve"><value>Metin tanınıyor…</value></data>
+  <data name="RecognizeText_Title" xml:space="preserve"><value>Tanınan metin</value></data>
+  <data name="RecognizeText_Copy" xml:space="preserve"><value>Kopyala</value></data>
+  <data name="RecognizeText_SaveTxt" xml:space="preserve"><value>TXT olarak kaydet…</value></data>
+  <data name="RecognizeText_Close" xml:space="preserve"><value>Kapat</value></data>
+  <data name="RecognizeText_Status_Recognized_Format" xml:space="preserve"><value>{0} sayfada metin tanındı</value></data>
+  <data name="RecognizeText_Status_Blank_Format" xml:space="preserve"><value>{0} boş</value></data>
+  <data name="RecognizeText_Status_Failed_Format" xml:space="preserve"><value>{0} tanınamadı</value></data>
+  <data name="RecognizeText_Status_SkippedVector_Format" xml:space="preserve"><value>{0} atlandı (içe aktarılmış metin/vektör PDF sayfası; kurulu kütüphanelerle var olan metin çıkarılamadı)</value></data>
+  <data name="RecognizeText_NoText" xml:space="preserve"><value>Hiç metin bulunamadı.</value></data>
+  <data name="RecognizeText_Cancelled" xml:space="preserve"><value>Metin tanıma iptal edildi; hiçbir şey değişmedi.</value></data>
+  <data name="RecognizeText_Failed" xml:space="preserve"><value>Metin tanıma başarısız</value></data>
+  <data name="RecognizeText_Saved_Format" xml:space="preserve"><value>{0} olarak kaydedildi</value></data>
+  <data name="Save_TxtTitle" xml:space="preserve"><value>Metin olarak kaydet</value></data>
+  <data name="Enhance_Menu" xml:space="preserve"><value>Görüntüyü iyileştir…</value></data>
+  <data name="Enhance_Title" xml:space="preserve"><value>Görüntüyü iyileştir</value></data>
+  <data name="Enhance_Scope_Selected" xml:space="preserve"><value>{0} sayfaya uygulanır</value></data>
+  <data name="Enhance_Scope_All" xml:space="preserve"><value>Tüm belgeye uygulanır ({0} sayfa)</value></data>
+  <data name="Enhance_WholeDocument" xml:space="preserve"><value>Tüm belgeye uygula</value></data>
+  <data name="Enhance_Mode" xml:space="preserve"><value>Renk</value></data>
+  <data name="Enhance_ModeKeep" xml:space="preserve"><value>Özgün</value></data>
+  <data name="Enhance_ModeGray" xml:space="preserve"><value>Gri tonlama</value></data>
+  <data name="Enhance_ModeBw" xml:space="preserve"><value>Siyah-beyaz</value></data>
+  <data name="Enhance_Brightness" xml:space="preserve"><value>Parlaklık</value></data>
+  <data name="Enhance_Contrast" xml:space="preserve"><value>Kontrast</value></data>
+  <data name="Enhance_Crop" xml:space="preserve"><value>Kenarlardan kırp</value></data>
+  <data name="Enhance_Deskew" xml:space="preserve"><value>Eğriliği düzelt</value></data>
+  <data name="Enhance_AutoCrop" xml:space="preserve"><value>Tarayıcı zeminini (koyu kenarları) otomatik kırp</value></data>
+  <data name="Enhance_Note" xml:space="preserve"><value>Özgün dosyalarınız değişmez; sonuç yeni sayfa olur ve {kbd:Undo} ile geri alınır. Her şey bu bilgisayarda yapılır.</value></data>
+  <data name="Enhance_Reset" xml:space="preserve"><value>Sıfırla</value></data>
+  <data name="Enhance_Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="Enhance_Apply" xml:space="preserve"><value>Uygula</value></data>
+  <data name="Busy_Enhancing" xml:space="preserve"><value>Sayfalar iyileştiriliyor…</value></data>
+  <data name="Busy_FindingBlank" xml:space="preserve"><value>Boş sayfalar aranıyor…</value></data>
+  <data name="Enhance_Done_Format" xml:space="preserve"><value>{0} sayfa iyileştirildi</value></data>
+  <data name="Enhance_Cancelled" xml:space="preserve"><value>İyileştirme iptal edildi</value></data>
+  <data name="Enhance_Kept" xml:space="preserve"><value>Hiçbir sayfa değişmedi.</value></data>
+  <data name="Enhance_Failed" xml:space="preserve"><value>İyileştirme tamamlanamadı</value></data>
+  <data name="Enhance_FailedBody" xml:space="preserve"><value>Bir sayfa işlenemedi; hiçbir sayfa değişmedi.</value></data>
+  <data name="Enhance_NothingTitle" xml:space="preserve"><value>İyileştirilecek sayfa yok</value></data>
+  <data name="Enhance_VectorOnly" xml:space="preserve"><value>İçe aktarılmış PDF sayfaları (vektör) iyileştirilemez; olduğu gibi korunur.</value></data>
+  <data name="Enhance_SkippedVector" xml:space="preserve"><value>{0} içe aktarılmış PDF sayfası atlandı.</value></data>
+  <data name="Enhance_SkippedSkew" xml:space="preserve"><value>{0} yan çevrilmiş sayfada eğrilik düzeltilmedi.</value></data>
+  <data name="Enhance_NoSkew" xml:space="preserve"><value>Belirgin bir eğrilik bulunamadı.</value></data>
+  <data name="Blank_Menu" xml:space="preserve"><value>Boş sayfaları bul</value></data>
+  <data name="Blank_Title" xml:space="preserve"><value>Boş sayfalar bulundu</value></data>
+  <data name="Blank_Body_Format" xml:space="preserve"><value>{0} boş sayfa bulundu: sayfa {1}.</value></data>
+  <data name="Blank_Note" xml:space="preserve"><value>Boş sayfalar kendiliğinden silinmez. Silerseniz {kbd:Undo} ile geri alabilirsiniz.</value></data>
+  <data name="Blank_Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="Blank_Select" xml:space="preserve"><value>Seç</value></data>
+  <data name="Blank_Delete" xml:space="preserve"><value>Sil</value></data>
+  <data name="Blank_NoneTitle" xml:space="preserve"><value>Boş sayfa bulunamadı</value></data>
+  <data name="Blank_NoneBody" xml:space="preserve"><value>Tüm sayfalarda içerik var.</value></data>
+  <data name="Blank_Cancelled" xml:space="preserve"><value>Arama iptal edildi</value></data>
+  <data name="Profile_AutoBlankDetect" xml:space="preserve"><value>Boş sayfaları otomatik işaretle</value></data>
+  <data name="Profile_AutoHint" xml:space="preserve"><value>Yalnızca bu profille taranan yeni sayfalar için geçerlidir. Özgün tarama hiçbir zaman üzerine yazılmaz; {kbd:Undo} ile geri getirilir.</value></data>
+  <data name="Page_BlankCandidateTip" xml:space="preserve"><value>Olası boş sayfa — kaydetmeden önce gözden geçirin. Hiçbir şey silinmedi.</value></data>
+  <data name="Profile_AutoEnhanceFailed_Format" xml:space="preserve"><value>{0} sayfa otomatik işlenemedi; taranmış haliyle kaldı.</value></data>
+  <data name="Profile_AutoEnhanceUnavailable" xml:space="preserve"><value>Otomatik işleme şu anda kullanılamıyor; sayfalar taranmış haliyle kaldı.</value></data>
+  <data name="Profile_Mine" xml:space="preserve"><value>Profillerim</value></data>
+  <data name="Profile_SaveCurrent" xml:space="preserve"><value>Şu anki ayarları kaydet</value></data>
+  <data name="Profile_SaveCurrentTip" xml:space="preserve"><value>Tarayıcı, kaynak, DPI, renk, kâğıt, PDF kalitesi ve OCR seçimini profil olarak kaydet</value></data>
+  <data name="Profile_Pick" xml:space="preserve"><value>Kayıtlı profil seç</value></data>
+  <data name="Profile_NoneSelected" xml:space="preserve"><value>Profil seçili değil</value></data>
+  <data name="Profile_Matches" xml:space="preserve"><value>Ayarlar bu profille aynı</value></data>
+  <data name="Profile_Modified" xml:space="preserve"><value>Ayarlar profilden farklı (profil değişmedi)</value></data>
+  <data name="Profile_Update" xml:space="preserve"><value>Güncelle</value></data>
+  <data name="Profile_UpdateTip" xml:space="preserve"><value>Seçili profili şu anki ayarlarla değiştir</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>Adı değiştir</value></data>
+  <data name="Profile_Delete" xml:space="preserve"><value>Sil</value></data>
+  <data name="Profile_DeleteAsk" xml:space="preserve"><value>Bu profil silinsin mi?</value></data>
+  <data name="Profile_DeleteYes" xml:space="preserve"><value>Evet, sil</value></data>
+  <data name="Profile_DeleteNo" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>Profil adı</value></data>
+  <data name="Profile_NamePlaceholder" xml:space="preserve"><value>Örn. Fatura</value></data>
+  <data name="Profile_Ok" xml:space="preserve"><value>Tamam</value></data>
+  <data name="Profile_Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="Profile_SuggestedName" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="Profile_Updated_Format" xml:space="preserve"><value>“{0}” güncellendi</value></data>
+  <data name="Profile_NameError_Empty" xml:space="preserve"><value>Bir ad yazın.</value></data>
+  <data name="Profile_NameError_TooLong" xml:space="preserve"><value>Ad en çok 40 karakter olabilir.</value></data>
+  <data name="Profile_NameError_Duplicate" xml:space="preserve"><value>Bu adda bir profil zaten var.</value></data>
+  <data name="Profile_DeviceMissing" xml:space="preserve"><value>Profildeki tarayıcı bulunamadı</value></data>
+  <data name="Profile_DeviceMissingBody" xml:space="preserve"><value>Diğer ayarlar uygulandı; seçili tarayıcı kullanılacak.</value></data>
+  <data name="Settings_Startup" xml:space="preserve"><value>Açılış</value></data>
+  <data name="Startup_Welcome" xml:space="preserve"><value>Karşılama ekranı</value></data>
+  <data name="Startup_Workspace" xml:space="preserve"><value>Doğrudan çalışma alanı</value></data>
+  <data name="Settings_StartupHint" xml:space="preserve"><value>Uygulama açılırken ne gösterileceğini seçin; her açılışta sorulmaz.</value></data>
+  <data name="Recovery_Title" xml:space="preserve"><value>Kapanmadan kalan belge bulundu</value></data>
+  <data name="Recovery_Body_Format" xml:space="preserve"><value>Önceki oturumdan {0} sayfalık kaydedilmemiş bir belge var ({1}). Kurtarırsanız sayfalar kaldığı yerden açılır. Siz onaylamadan hiçbir şey silinmez.</value></data>
+  <data name="Recovery_DeleteBody_Format" xml:space="preserve"><value>Bu {0} sayfalık belge kalıcı olarak silinecek ve geri getirilemez. Emin misiniz?</value></data>
+  <data name="Recovery_Restore" xml:space="preserve"><value>Kurtar</value></data>
+  <data name="Recovery_Delete" xml:space="preserve"><value>Sil…</value></data>
+  <data name="Recovery_DeleteConfirm" xml:space="preserve"><value>Evet, kalıcı olarak sil</value></data>
+  <data name="Recovery_Later" xml:space="preserve"><value>Şimdi değil</value></data>
+  <data name="Recovery_GroupLabel" xml:space="preserve"><value>Kurtarılan sayfalar</value></data>
+  <data name="Recovery_Done_Format" xml:space="preserve"><value>{0} sayfa kurtarıldı</value></data>
+  <data name="Recovery_Skipped_Format" xml:space="preserve"><value>{0} dosya okunamadığı için atlandı; dosyalar silinmedi.</value></data>
+  <data name="Recovery_Failed" xml:space="preserve"><value>Belge kurtarılamadı</value></data>
+  <data name="Recovery_Failed_Body" xml:space="preserve"><value>Dosyalar taşınamadı. Hiçbir şey silinmedi; bir sonraki açılışta yeniden denenebilir.</value></data>
+  <data name="Export_Err_OutOfMemory" xml:space="preserve"><value>Belge, bu bilgisayarın belleği için fazla büyük. Vektör (metin) PDF sayfaları içeren çok sayfalı belgeyi iki parçaya bölerek kaydedin. Hiçbir dosya değiştirilmedi.</value></data>
+  <data name="Shortcut_Action_Scan" xml:space="preserve"><value>Tara / sayfa ekle</value></data>
+  <data name="Shortcut_Action_ImportFiles" xml:space="preserve"><value>Dosya içe aktar</value></data>
+  <data name="Shortcut_Action_RefreshScanners" xml:space="preserve"><value>Tarayıcıları yenile</value></data>
+  <data name="Shortcut_Action_ScanSettings" xml:space="preserve"><value>Tarama ayarları</value></data>
+  <data name="Shortcut_Action_Shelf" xml:space="preserve"><value>Belge rafı</value></data>
+  <data name="Shortcut_Action_SavePdf" xml:space="preserve"><value>PDF olarak kaydet</value></data>
+  <data name="Shortcut_Action_Home" xml:space="preserve"><value>Karşılama ekranına dön</value></data>
+  <data name="Shortcut_Action_PreviousPage" xml:space="preserve"><value>Önceki sayfa</value></data>
+  <data name="Shortcut_Action_NextPage" xml:space="preserve"><value>Sonraki sayfa</value></data>
+  <data name="Shortcut_Action_Undo" xml:space="preserve"><value>Geri al</value></data>
+  <data name="Shortcut_Action_Redo" xml:space="preserve"><value>Yinele</value></data>
+  <data name="Shortcut_Action_DeletePages" xml:space="preserve"><value>Seçili sayfaları sil</value></data>
+  <data name="Shortcut_Action_SelectAll" xml:space="preserve"><value>Tüm sayfaları seç</value></data>
+  <data name="Shortcut_Action_RotateRight" xml:space="preserve"><value>Sağa 90° döndür</value></data>
+  <data name="Shortcut_Action_RotateLeft" xml:space="preserve"><value>Sola 90° döndür</value></data>
+  <data name="Settings_Shortcuts" xml:space="preserve"><value>Klavye kısayolları</value></data>
+  <data name="Settings_ShortcutsHint" xml:space="preserve"><value>Kısayollar yalnızca Bilge Scan açıkken ve odaktayken çalışır; başka programların sistem genelindeki kısayollarıyla çakışma denetlenemez. Ctrl+S ve Ctrl+O ek kısayolları her zaman çalışır.</value></data>
+  <data name="Shortcut_Change" xml:space="preserve"><value>Değiştir</value></data>
+  <data name="Shortcut_Reset" xml:space="preserve"><value>Sıfırla</value></data>
+  <data name="Shortcut_ResetAll" xml:space="preserve"><value>Tümünü varsayılana döndür</value></data>
+  <data name="Shortcut_Press" xml:space="preserve"><value>Yeni tuşa basın… (Esc: vazgeç)</value></data>
+  <data name="Shortcut_Conflict" xml:space="preserve"><value>Bu kısayol zaten “{0}” için kullanılıyor.</value></data>
+  <data name="Shortcut_Reserved" xml:space="preserve"><value>Bu kısayol uygulamada veya Windows’ta sabit bir işleme ayrılmış.</value></data>
+  <data name="Shortcut_KeyNotAllowed" xml:space="preserve"><value>Bu tuş yazma ve gezinme için ayrılmış; başka bir tuş deneyin.</value></data>
+  <data name="Shortcut_NeedsModifier" xml:space="preserve"><value>Harf, rakam ve noktalama tuşları için Ctrl veya Alt ile birlikte basın.</value></data>
+  <data name="Shortcut_Changed" xml:space="preserve"><value>“{0}” kısayolu {1} olarak değişti.</value></data>
+  <data name="Shortcut_WasReset" xml:space="preserve"><value>“{0}” varsayılana döndü ({1}).</value></data>
+  <data name="Loss_Title" xml:space="preserve"><value>Bu PDF’in bazı özellikleri korunamayacak</value></data>
+  <data name="Loss_Body_Format" xml:space="preserve"><value>Yeni PDF’e şunlar aktarılamıyor:
+{0}
+Sayfaların görünümü ve metni korunur; özgün dosyanız değişmez. Yine de kaydetmek ister misiniz?</value></data>
+  <data name="Loss_Cancel" xml:space="preserve"><value>Vazgeç (kaydetme)</value></data>
+  <data name="Loss_Accept" xml:space="preserve"><value>Yine de kaydet</value></data>
+  <data name="Loss_Forms" xml:space="preserve"><value>Form alanları: doldurulmuş değerler görünür kalır, ama alanlar artık doldurulamaz</value></data>
+  <data name="Loss_Bookmarks" xml:space="preserve"><value>Yer imleri (içindekiler)</value></data>
+  <data name="Loss_Links" xml:space="preserve"><value>Belge içi bağlantılar (web bağlantıları korunur)</value></data>
+  <data name="Loss_Signature" xml:space="preserve"><value>Dijital imza: belge yeniden yazıldığı için imza geçersiz olur</value></data>
+  <data name="Loss_Active" xml:space="preserve"><value>Gömülü dosyalar, betikler veya açılış eylemleri</value></data>
+  <data name="Loss_Unknown" xml:space="preserve"><value>Dosya tam incelenemedi (çok büyük, şifreli veya okunamıyor): form, yer imi ve bağlantıların korunacağı doğrulanamıyor</value></data>
+  <data name="Settings_Profiles" xml:space="preserve"><value>Tarama profilleri</value></data>
+  <data name="Settings_ProfilesEmpty" xml:space="preserve"><value>Henüz kayıtlı profil yok. Geçerli tarama ayarlarından bir profil oluşturabilirsiniz.</value></data>
+  <data name="Settings_Profiles_Add" xml:space="preserve"><value>Geçerli ayarlardan yeni profil</value></data>
+  <data name="Settings_ProfilesHint" xml:space="preserve"><value>Profil kısayolu, profilin kendi tarayıcısı bağlı ve hazırsa taramayı doğrudan başlatır; tarayıcı yoksa uyarır ve başka bir cihazla tarama yapmaz. Profiller tarayıcı bağlı olmadan da yönetilebilir.</value></data>
+  <data name="Profile_Favorite" xml:space="preserve"><value>Favori</value></data>
+  <data name="Profile_Duplicate" xml:space="preserve"><value>Çoğalt</value></data>
+  <data name="Profile_Autosave_Enable" xml:space="preserve"><value>Bu taramadan sonra otomatik kaydet</value></data>
+  <data name="Profile_Autosave_NoFolder" xml:space="preserve"><value>Klasör seçilmedi</value></data>
+  <data name="Profile_Autosave_PickFolder" xml:space="preserve"><value>Klasör seç…</value></data>
+  <data name="Profile_Autosave_NeedsFolder" xml:space="preserve"><value>Önce bir klasör seçin; klasör seçilmeden otomatik kaydetme kapalı kalır.</value></data>
+  <data name="Profile_Autosave_FormatTip" xml:space="preserve"><value>Otomatik kayıt biçimi (değiştirmek için tıklayın)</value></data>
+  <data name="Settings_ProfilesAutosaveHint" xml:space="preserve"><value>Otomatik kaydetme yalnızca az önce tamamlanan taramanın sayfalarını yazar; eski veya içe aktarılan sayfalara ve var olan bir dosyaya asla dokunmaz. Varsayılan olarak kapalıdır ve yalnızca tarama tamamen başarılı bittiğinde çalışır — iptal, hata veya sıfır sayfada çalışmaz.</value></data>
+  <data name="Busy_Autosaving" xml:space="preserve"><value>Otomatik kaydediliyor…</value></data>
+  <data name="Autosave_Done_Format" xml:space="preserve"><value>{0}: otomatik kaydedildi</value></data>
+  <data name="Autosave_Failed_Format" xml:space="preserve"><value>{0}: otomatik kayıt başarısız</value></data>
+  <data name="Autosave_NoExporter" xml:space="preserve"><value>Şu anda dışa aktarma motoru kullanılamıyor.</value></data>
+  <data name="Autosave_Partial_Format" xml:space="preserve"><value>{0}: {2} dosyadan yalnızca {1} tanesi otomatik kaydedildi</value></data>
+  <data name="Autosave_Partial_Body_Format" xml:space="preserve"><value>{0} dosya kaydedilemedi. Sayfalar hâlâ belgenizde — kalanını elle kaydedin.</value></data>
+  <data name="Autosave_Cancelled_Format" xml:space="preserve"><value>{0}: otomatik kayıt, kaydedilmeden önce iptal edildi</value></data>
+  <data name="Autosave_Done_Count_Format" xml:space="preserve"><value>{0} dosya otomatik olarak şuraya kaydedildi: {1}</value></data>
+  <data name="Autosave_SkippedBlankReview" xml:space="preserve"><value>Boş sayfa önerisi açıkken otomatik kayıt atlandı; gözden geçirdikten sonra elle kaydedin.</value></data>
+  <data name="Profile_Autosave_TemplateLabel" xml:space="preserve"><value>Dosya adı şablonu</value></data>
+  <data name="Profile_Autosave_TemplateTip" xml:space="preserve"><value>Belirteçler: {tarih} = tarih, {saat} = saat, {sayac} = sayaç</value></data>
+  <data name="Profile_Autosave_TemplatePreview_Format" xml:space="preserve"><value>Önizleme: {0}</value></data>
+  <data name="Profile_Autosave_TemplateApply" xml:space="preserve"><value>Uygula</value></data>
+  <data name="Profile_Autosave_TemplateCancel" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="Profile_DeleteConfirm" xml:space="preserve"><value>Silinsin mi? Evet</value></data>
+  <data name="Profile_CopyName_Format" xml:space="preserve"><value>{0} (kopya)</value></data>
+  <data name="Profile_Scan_NoService" xml:space="preserve"><value>Tarayıcı hizmeti kullanılamıyor</value></data>
+  <data name="Profile_Scan_NoServiceBody" xml:space="preserve"><value>Bu sistemde tarayıcı algılanamıyor; tarama başlatılmadı.</value></data>
+  <data name="Profile_Scan_Detecting" xml:space="preserve"><value>Tarayıcılar aranıyor</value></data>
+  <data name="Profile_Scan_DetectingBody" xml:space="preserve"><value>Arama bitince kısayola yeniden basın.</value></data>
+  <data name="Profile_Scan_NoDevice_Format" xml:space="preserve"><value>“{0}” profilinde tarayıcı kayıtlı değil</value></data>
+  <data name="Profile_Scan_NoDeviceBody" xml:space="preserve"><value>Tarama başlatılmadı. Profili bir tarayıcı seçiliyken yeniden kaydedin.</value></data>
+  <data name="Profile_Scan_Unavailable_Format" xml:space="preserve"><value>“{0}” profilinin tarayıcısı bağlı değil</value></data>
+  <data name="Profile_Scan_UnavailableBody" xml:space="preserve"><value>Tarama başlatılmadı; başka bir cihaz kullanılmadı. Tarayıcıyı bağlayıp listeyi yenileyin.</value></data>
+  <data name="Ws_ShelfClear" xml:space="preserve"><value>Temizle</value></data>
+  <data name="Ws_ShelfClearTip" xml:space="preserve"><value>Tüm sayfaları raftan kaldır (Ctrl+Z ile geri alınır)</value></data>
+  <data name="Ws_SelectLastGroup" xml:space="preserve"><value>Son taramayı seç</value></data>
+  <data name="Ws_SelectLastGroupTip" xml:space="preserve"><value>Son taranan grubun sayfalarını seç</value></data>
+  <data name="Ws_ShelfEdgeOpen" xml:space="preserve"><value>Belge rafını aç ({kbd:Shelf})</value></data>
+  <data name="Clear_Title" xml:space="preserve"><value>Raf temizlensin mi?</value></data>
+  <data name="Clear_Body_Saved_Format" xml:space="preserve"><value>{0} sayfa raftan kaldırılacak. Belge kaydedilmiş. Kaydettiğiniz dosyalara dokunulmaz; Ctrl+Z ile geri alabilirsiniz.</value></data>
+  <data name="Clear_Body_Dirty_Format" xml:space="preserve"><value>{0} sayfa raftan kaldırılacak. Belgede kaydedilmemiş değişiklikler var; önce kaydetmeyi düşünebilirsiniz. Kayıtlı dosyalara dokunulmaz; Ctrl+Z ile geri alabilirsiniz.</value></data>
+  <data name="Clear_Confirm" xml:space="preserve"><value>Temizle</value></data>
+  <data name="Clear_Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="Welcome_DeviceSwitch_Tip" xml:space="preserve"><value>Tarayıcıyı değiştir</value></data>
+  <data name="Welcome_ColorMode" xml:space="preserve"><value>Renk</value></data>
+  <data name="Welcome_SavedProfiles" xml:space="preserve"><value>Profillerim</value></data>
+  <data name="Welcome_QuickNotSaved" xml:space="preserve"><value>Hızlı değişiklik yalnızca bu tarama içindir; kayıtlı profil değişmez.</value></data>
+  <data name="Welcome_DocStudio" xml:space="preserve"><value>Dosya Aktarımı</value></data>
+  <data name="Welcome_ScanSettings" xml:space="preserve"><value>Tarama Ayarları</value></data>
+  <data name="Tool_PdfToolsHeading" xml:space="preserve"><value>PDF Araçları</value></data>
+  <data name="Tool_Merge" xml:space="preserve"><value>Birleştir</value></data>
+  <data name="Tool_Merge_Tip" xml:space="preserve"><value>Birden çok PDF'i tek belgede birleştir</value></data>
+  <data name="Tool_Split" xml:space="preserve"><value>Böl</value></data>
+  <data name="Tool_Split_Tip" xml:space="preserve"><value>Bir PDF'i ayraçlardan ayrı dosyalara böl</value></data>
+  <data name="Tool_Compress" xml:space="preserve"><value>Sıkıştır</value></data>
+  <data name="Tool_Compress_Tip" xml:space="preserve"><value>PDF dosyasını küçült; özgün dosya değişmez</value></data>
+  <data name="Tool_Images" xml:space="preserve"><value>Resimlerden PDF</value></data>
+  <data name="Tool_Images_Tip" xml:space="preserve"><value>Resimleri tek PDF'te topla</value></data>
+  <data name="Tool_Pages" xml:space="preserve"><value>Sayfaları düzenle</value></data>
+  <data name="Tool_Pages_Tip" xml:space="preserve"><value>Bir dosyayı sayfa düzenleyicide aç (döndür, kırp, iyileştir)</value></data>
+  <data name="Tool_Pages_Pick" xml:space="preserve"><value>Düzenlenecek dosyayı seçin</value></data>
+  <data name="Tool_Ocr" xml:space="preserve"><value>Metin tanıma</value></data>
+  <data name="Tool_Ocr_Tip" xml:space="preserve"><value>Bir dosya aç ve aranabilir PDF (OCR) seçeneklerini göster</value></data>
+  <data name="Tool_Ocr_Pick" xml:space="preserve"><value>Metin tanıma için bir dosya seçin</value></data>
+  <data name="Tool_Merge_Pick" xml:space="preserve"><value>Birleştirilecek PDF'leri seçin</value></data>
+  <data name="Tool_Merge_NeedTwo" xml:space="preserve"><value>En az iki PDF seçin</value></data>
+  <data name="Tool_Merge_NeedTwoBody" xml:space="preserve"><value>Birleştirmek için birden çok PDF dosyası seçmelisiniz.</value></data>
+  <data name="Tool_Merge_Next" xml:space="preserve"><value>PDF'ler rafa eklendi</value></data>
+  <data name="Tool_Merge_NextBody" xml:space="preserve"><value>Sırayı düzenleyin, sonra PDF olarak kaydedin; tek birleşik dosya oluşur.</value></data>
+  <data name="Tool_Split_Pick" xml:space="preserve"><value>Bölünecek PDF'i seçin</value></data>
+  <data name="Tool_Split_Next" xml:space="preserve"><value>PDF rafa eklendi</value></data>
+  <data name="Tool_Split_NextBody" xml:space="preserve"><value>Bölünecek sayfalardan sonra Ayraç ekleyin, sonra PDF'leri bölün.</value></data>
+  <data name="Tool_Images_Pick" xml:space="preserve"><value>PDF'e çevrilecek resimleri seçin</value></data>
+  <data name="Tool_Images_Next" xml:space="preserve"><value>Resimler rafa eklendi</value></data>
+  <data name="Tool_Images_NextBody" xml:space="preserve"><value>Sırayı düzenleyin, sonra PDF olarak kaydedin.</value></data>
+  <data name="Editor_Title_Format" xml:space="preserve"><value>Sayfa {0} düzenleniyor</value></data>
+  <data name="Editor_Redo" xml:space="preserve"><value>Yinele</value></data>
+  <data name="Editor_ZoomIn" xml:space="preserve"><value>Yakınlaştır</value></data>
+  <data name="Editor_ZoomOut" xml:space="preserve"><value>Uzaklaştır</value></data>
+  <data name="Editor_Fit" xml:space="preserve"><value>Sığdır</value></data>
+  <data name="Editor_Compare" xml:space="preserve"><value>Özgün</value></data>
+  <data name="Editor_Compare_Tip" xml:space="preserve"><value>Basılı tutarken özgün sayfayı gösterir</value></data>
+  <data name="Editor_Auto" xml:space="preserve"><value>Otomatik iyileştir</value></data>
+  <data name="Editor_Auto_Tip" xml:space="preserve"><value>Eğriliği düzeltir, tarayıcı zeminini kırpar, kontrastı hafifçe artırır</value></data>
+  <data name="Editor_DetectDocument" xml:space="preserve"><value>Belgeyi algıla / perspektif</value></data>
+  <data name="Editor_DocumentFound" xml:space="preserve"><value>Belge sınırları bulundu. Dört köşeyi kontrol edin.</value></data>
+  <data name="Editor_DocumentManual" xml:space="preserve"><value>Sınırlar kesin bulunamadı. Dört köşeyi elle ayarlayın.</value></data>
+  <data name="Ws_EditSinglePage" xml:space="preserve"><value>Sayfayı düzenle…</value></data>
+  <data name="Ws_EditSinglePageTip" xml:space="preserve"><value>Tek sayfa seçin.</value></data>
+  <data name="Editor_DocumentConfirm" xml:space="preserve"><value>Seçimi tamamla</value></data>
+  <data name="Editor_DocumentReedit" xml:space="preserve"><value>Köşeleri yeniden düzenle</value></data>
+  <data name="Editor_DocumentPreviewFailed" xml:space="preserve"><value>Önizleme oluşturulamadı. Köşeleri kontrol edip tekrar deneyin.</value></data>
+  <data name="Editor_DocumentPreview" xml:space="preserve"><value>Köşeler / düzeltilmiş önizleme</value></data>
+  <data name="Editor_DocumentReset" xml:space="preserve"><value>Perspektifi sıfırla</value></data>
+  <data name="Editor_Geometry" xml:space="preserve"><value>Kadraj</value></data>
+  <data name="Editor_Crop" xml:space="preserve"><value>Kırp</value></data>
+  <data name="Editor_Crop_Hint" xml:space="preserve"><value>Çerçevenin köşelerini veya kenarlarını sürükleyin; içinden tutup taşıyın.</value></data>
+  <data name="Editor_CropReset" xml:space="preserve"><value>Kırpmayı kaldır</value></data>
+  <data name="Editor_AutoCrop" xml:space="preserve"><value>Koyu kenarları otomatik kırp</value></data>
+  <data name="Editor_FreeAngle" xml:space="preserve"><value>Hassas d&#246;nd&#252;rme</value></data>
+  <data name="Editor_VectorNote" xml:space="preserve"><value>İçe aktarılmış PDF sayfası: yalnızca döndürülebilir; içeriği olduğu gibi korunur.</value></data>
+  <data name="Editor_Rendering" xml:space="preserve"><value>Önizleme hazırlanıyor…</value></data>
+  <data name="Editor_Open_Tip" xml:space="preserve"><value>Sayfayı düzenle (çift tık)</value></data>
+  <data name="Editor_Open" xml:space="preserve"><value>Düzenle</value></data>
+  <data name="Img_SplitTip_Format" xml:space="preserve"><value>Resim olarak kaydet: {0}. Biçimi okla değiştirin.</value></data>
+  <data name="Email_Button" xml:space="preserve"><value>E-posta ile gönder</value></data>
+  <data name="Email_NoClient" xml:space="preserve"><value>Uyumlu e-posta uygulaması bulunamadı</value></data>
+  <data name="Email_NoClientBody" xml:space="preserve"><value>Varsayılan e-posta uygulamanız dosya eklemeyi bu yolla desteklemiyor. PDF'yi kaydedip e-postaya kendiniz ekleyebilirsiniz.</value></data>
+  <data name="Email_Opened" xml:space="preserve"><value>E-posta penceresi hazırlandı</value></data>
+  <data name="Email_OpenedBody" xml:space="preserve"><value>PDF yeni iletiye eklendi. Alıcıyı seçip göndermeyi e-posta uygulamanızda siz tamamlarsınız; Bilge Scan hiçbir şey göndermedi.</value></data>
+  <data name="Email_Aborted" xml:space="preserve"><value>E-posta gönderilmedi</value></data>
+  <data name="Email_AbortedBody" xml:space="preserve"><value>İleti penceresi gönderilmeden kapatıldı. Belgeniz değişmedi.</value></data>
+  <data name="Email_NotSupported" xml:space="preserve"><value>E-posta uygulaması isteği kabul etmedi</value></data>
+  <data name="Email_NotSupportedBody" xml:space="preserve"><value>Varsayılan e-posta uygulamanız dosya ekli ileti açmayı desteklemiyor. PDF'yi kaydedip kendiniz ekleyebilirsiniz.</value></data>
+  <data name="Email_Failed" xml:space="preserve"><value>E-posta penceresi açılamadı</value></data>
+  <data name="Email_FailedBody" xml:space="preserve"><value>Bir sorun oluştu. PDF'yi kaydedip e-postaya kendiniz ekleyebilirsiniz; belgeniz değişmedi.</value></data>
+  <data name="Busy_PreparingEmail" xml:space="preserve"><value>E-posta için PDF hazırlanıyor…</value></data>
+  <data name="Email_Button_Tip" xml:space="preserve"><value>E-posta ile gönder: yüklü e-posta uygulamanız veya Gmail, Outlook.com, Yahoo Mail, Yandex Mail</value></data>
+  <data name="Email_Menu_Local_Format" xml:space="preserve"><value>Yüklü uygulama: {0} (PDF ekli yeni ileti)</value></data>
+  <data name="Email_Menu_None" xml:space="preserve"><value>Yüklü uyumlu e-posta uygulaması bulunamadı</value></data>
+  <data name="Email_Menu_WebHeading" xml:space="preserve"><value>Web posta (tarayıcıda açılır)</value></data>
+  <data name="Email_Menu_WebNote" xml:space="preserve"><value>Web postaya PDF otomatik eklenemez: sayfa açılır, PDF klasörde seçili gösterilir; iletiye sürükleyin.</value></data>
+  <data name="Email_Web_Opened_Format" xml:space="preserve"><value>{0} sayfası açıldı</value></data>
+  <data name="Email_Web_OpenedBody" xml:space="preserve"><value>PDF otomatik eklenemez. Açılan klasörde PDF seçili: dosyayı yeni iletinin üzerine sürükleyin. Bilge Scan hiçbir şey göndermedi; belgeniz değişmedi.</value></data>
+  <data name="Email_Web_Failed" xml:space="preserve"><value>Web posta sayfası açılamadı</value></data>
+  <data name="Email_Web_FailedBody" xml:space="preserve"><value>Tarayıcı veya dosya yöneticisi başlatılamadı. PDF'yi kaydedip e-postaya kendiniz ekleyebilirsiniz; belgeniz değişmedi.</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>Güncellemeler</value></data>
+  <data name="Settings_AutoUpdate" xml:space="preserve"><value>Güncellemeleri otomatik denetle</value></data>
+  <data name="Settings_BetaChannel" xml:space="preserve"><value>Beta sürümlerini al</value></data>
+  <data name="Settings_InstallOnExit" xml:space="preserve"><value>İndirilen güncellemeyi uygulamayı kapattığımda kur</value></data>
+  <data name="Settings_UpdateNow" xml:space="preserve"><value>Şimdi denetle</value></data>
+  <data name="Settings_RestartUpdate" xml:space="preserve"><value>Yeniden başlat ve güncelle</value></data>
+  <data name="Settings_UpdatesHint" xml:space="preserve"><value>Denetim yalnızca küçük, imzalı bir açıklamayı okur — güncellemenin kendisini asla — kimlik veya kullanım bilgisi göndermez; internet yoksa uygulama aynen çalışır. "İndir" demeden hiçbir şey indirilmez; indirme her zaman önce boyutu gösterir — kısıtlı/ölçülü internette işe yarar. Güncellemeler PİA Teknoloji imzasıyla doğrulanır; uygulama hiçbir zaman zorla kapatılmaz.</value></data>
+  <data name="Settings_RestartBlocked" xml:space="preserve"><value>Yeniden başlatmadan önce süren işlemin bitmesini bekleyin ve belgenizi kaydedin.</value></data>
+  <data name="Update_Unsupported" xml:space="preserve"><value>Bu kopya otomatik güncellenmez (kurulum programı veya taşınabilir paketle kurulmamış).</value></data>
+  <data name="Update_NoKey" xml:space="preserve"><value>Otomatik güncelleme bu derlemede etkin değil (yayın anahtarı yapılandırılmamış).</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Güncellemeler denetleniyor…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Bilge Scan güncel ({0}).</value></data>
+  <data name="Update_Current" xml:space="preserve"><value>Kullanılan sürüm: {0}.</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>{0} sürümü indiriliyor… %{1}</value></data>
+  <data name="Update_ReadyOnExit" xml:space="preserve"><value>{0} sürümü hazır; uygulamayı kapattığınızda kurulacak.</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>{0} sürümü hazır; kurmak için yeniden başlatın.</value></data>
+  <data name="Update_Offline" xml:space="preserve"><value>Güncelleme sunucusuna ulaşılamadı. Uygulama etkilenmez; daha sonra yeniden denenir.</value></data>
+  <data name="Update_Rejected" xml:space="preserve"><value>Güncelleme doğrulanamadı ve reddedildi (imza veya bütünlük uyuşmazlığı). Kurulu sürüm değişmedi.</value></data>
+  <data name="Update_NoSpace" xml:space="preserve"><value>Güncelleme için diskte yeterli boş alan yok. Kurulu sürüm değişmedi.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>Güncelleme tamamlanamadı. Kurulu sürüm değişmedi; daha sonra yeniden denenir.</value></data>
+  <data name="Update_OfferChanged" xml:space="preserve"><value>Güncelleme teklifi değişti. İndirme başlamadı; yeniden denetleyip onaylayın.</value></data>
+  <data name="Update_Cancelled" xml:space="preserve"><value>İndirme durduruldu. Hiçbir şey kurulmadı; kurulu sürüm değişmedi.</value></data>
+  <data name="Update_Available_Delta" xml:space="preserve"><value>{0} sürümü mevcut (indirilecek: {1}). "İndir" demeden hiçbir şey indirilmez.</value></data>
+  <data name="Update_Available_Full" xml:space="preserve"><value>{0} sürümü mevcut (tam paket, {1}). "İndir" demeden hiçbir şey indirilmez.</value></data>
+  <data name="Update_FullFallbackBlocked" xml:space="preserve"><value>Küçük güncelleme uygulanamadı; tam paket ({0}) indirilmeden önce ayrı onay gerekiyor.</value></data>
+  <data name="Update_FullFallbackBlockedHint" xml:space="preserve"><value>Tam paket henüz indirilmedi. Küçük paketin verileri indirilmiş olabilir. Onay verirseniz gösterilen tam paket boyutu kadar ek veri indirilebilir.</value></data>
+  <data name="Update_SecurityFlag" xml:space="preserve"><value>Güvenlik güncellemesi</value></data>
+  <data name="Automation_Off" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="Automation_Pending" xml:space="preserve"><value>Bekliyor</value></data>
+  <data name="Automation_Ready" xml:space="preserve"><value>Hazır</value></data>
+  <data name="Automation_SmartSummary" xml:space="preserve"><value>Akıllı: {0}</value></data>
+  <data name="Automation_SaveSummary" xml:space="preserve"><value>Oto. kayıt: {0}</value></data>
+  <data name="Automation_Title" xml:space="preserve"><value>Akıllı tarama ve otomatik kaydetme</value></data>
+  <data name="Automation_NoProfile" xml:space="preserve"><value>Önce tarama profili seçin veya profil düğmesinden mevcut ayarları profil olarak kaydedin.</value></data>
+  <data name="Automation_ApplyHint" xml:space="preserve"><value>Otomatik kaydetme bekliyorsa bu profili yeniden uygulayın. Yalnızca başarıyla tamamlanan yeni tarama kaydedilir.</value></data>
+  <data name="Automation_Apply" xml:space="preserve"><value>Profili uygula</value></data>
+  <data name="Automation_QuickAccessHint" xml:space="preserve"><value>Akıllı tarama ve otomatik kaydetme, tarama çubuğundaki durum düğmesinden yönetilir.</value></data>
+  <data name="Ws_ImportFiles" xml:space="preserve"><value>Dosya ekle</value></data>
+  <data name="Ws_Tools_Document" xml:space="preserve"><value>Belge</value></data>
+  <data name="Ws_Tools_Image" xml:space="preserve"><value>Görüntü</value></data>
+  <data name="Ws_Tools_Ocr" xml:space="preserve"><value>OCR</value></data>
+  <data name="Ws_Tools_Pdf" xml:space="preserve"><value>PDF</value></data>
+  <data name="Ws_CombineTip" xml:space="preserve"><value>Birleştirmek için iki görüntü seçin.</value></data>
+  <data name="Update_Review" xml:space="preserve"><value>Güncellemeyi incele</value></data>
+  <data name="Update_Indicator_Available" xml:space="preserve"><value>Güncelleme var</value></data>
+  <data name="Update_Indicator_Ready" xml:space="preserve"><value>{0} güncellemesi hazır</value></data>
+  <data name="Update_Indicator_FullFallbackBlocked" xml:space="preserve"><value>Güncelleme onayınızı bekliyor</value></data>
+  <data name="Settings_DownloadUpdate" xml:space="preserve"><value>İndir</value></data>
+  <data name="Settings_DownloadFullPackage" xml:space="preserve"><value>Onayla ve tam paketi indir</value></data>
+  <data name="Settings_Later" xml:space="preserve"><value>Sonra</value></data>
+  <data name="Settings_CancelDownload" xml:space="preserve"><value>İndirmeyi durdur</value></data>
+  <data name="Feedback_Title" xml:space="preserve"><value>Geri bildirim</value></data>
+  <data name="Feedback_Send" xml:space="preserve"><value>Geri bildirim gönder</value></data>
+  <data name="Feedback_Hint" xml:space="preserve"><value>Üyelik gerekmez. E-posta taslağına yalnızca uygulama ve Windows sürümü yazılır; belge, tarama, OCR metni veya kişisel dosya eklemeyin.</value></data>
+  <data name="Feedback_Subject" xml:space="preserve"><value>Bilge Scan {0} geri bildirim</value></data>
+  <data name="Feedback_Body" xml:space="preserve"><value>Merhaba,
+
+Ne yapmaya çalışıyordum:
+
+Ne oldu:
+
+Ne bekliyordum:
+
+(Lütfen belge, tarama veya kişisel dosya eklemeyin.)
+
+Bilge Scan sürümü: {0}
+Windows: {1}
+</value></data>
+  <data name="ShellImport_Unavailable" xml:space="preserve"><value>Dosya açma hizmeti kullanılamıyor.</value></data>
+  <data name="OpenWith_Title" xml:space="preserve"><value>Windows ile birlikte aç</value></data>
+  <data name="OpenWith_Hint" xml:space="preserve"><value>BİLGE Scan'i isteğe bağlı belge açıcı olarak ekleyin. Varsayılan uygulamalarınız değişmez.</value></data>
+  <data name="OpenWith_Register" xml:space="preserve"><value>BİLGE Scan'i ekle</value></data>
+  <data name="OpenWith_Remove" xml:space="preserve"><value>Kaydı kaldır</value></data>
+  <data name="OpenWith_Registered" xml:space="preserve"><value>BİLGE Scan birlikte aç menüsüne eklendi.</value></data>
+  <data name="OpenWith_Removed" xml:space="preserve"><value>BİLGE Scan kaydı kaldırıldı.</value></data>
+  <data name="OpenWith_Failed" xml:space="preserve"><value>Kayıt değiştirilemedi. Varsayılan uygulamalarınız değişmedi.</value></data>
+  <data name="Duplex_Menu" xml:space="preserve"><value>Elle çift taraflı birleştirme…</value></data>
+  <data name="Duplex_Title" xml:space="preserve"><value>Elle çift taraflı birleştirme</value></data>
+  <data name="Duplex_Note" xml:space="preserve"><value>Tek taraflı ADF için: önce ön yüzleri, sonra arka yüzleri ayrı grup veya seçim olarak tarayın. Bu araç onları ön, arka, ön, arka… sırasıyla serpiştirir. Hiçbir şey kopyalanmaz, rasterize edilmez veya silinmez; {kbd:Undo} tüm adımı geri alır.</value></data>
+  <data name="Duplex_FrontLabel" xml:space="preserve"><value>Ön yüzler</value></data>
+  <data name="Duplex_BackLabel" xml:space="preserve"><value>Arka yüzler</value></data>
+  <data name="Duplex_SelectionOption_Format" xml:space="preserve"><value>Geçerli seçim ({0} sayfa)</value></data>
+  <data name="Duplex_ReverseBackOrder" xml:space="preserve"><value>Arka yüzler ters sırayla çıktı (ADF çift taraflı geçişte yaygındır)</value></data>
+  <data name="Duplex_RotateBack" xml:space="preserve"><value>Arka yüzleri 180° döndür</value></data>
+  <data name="Duplex_PreviewTitle" xml:space="preserve"><value>Önizleme</value></data>
+  <data name="Duplex_PreviewFront_Format" xml:space="preserve"><value>{0} · ön</value></data>
+  <data name="Duplex_PreviewBack_Format" xml:space="preserve"><value>{0} · arka</value></data>
+  <data name="Duplex_PreviewBackRotated_Format" xml:space="preserve"><value>{0} · arka · 180°</value></data>
+  <data name="Duplex_SameSource" xml:space="preserve"><value>Ön ve arka için iki farklı kaynak seçin.</value></data>
+  <data name="Duplex_Overlap" xml:space="preserve"><value>Ön ve arka aynı sayfaları içeremez.</value></data>
+  <data name="Duplex_Empty" xml:space="preserve"><value>En az bir sayfalı bir kaynak seçin.</value></data>
+  <data name="Duplex_MismatchCount_Format" xml:space="preserve"><value>{0} ön sayfa, {1} arka sayfa — sayılar eşit olmalı. Kaynakları veya seçimi elle düzeltin.</value></data>
+  <data name="Duplex_Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="Duplex_Apply" xml:space="preserve"><value>Uygula</value></data>
+  <data name="Duplex_Done_Format" xml:space="preserve"><value>{0} sayfa birleştirildi</value></data>
+  <data name="Editor_BackgroundCleanup" xml:space="preserve"><value>Açık arka planı temizle</value></data>
+  <data name="Editor_BackgroundCleanupHint" xml:space="preserve"><value>Açık gri kâğıt gölgelerini ve lekeleri hafifletir. Soluk yazıları uygulamadan önce özgünüyle karşılaştırın.</value></data>
+  <data name="IdCard_Menu" xml:space="preserve"><value>Kimlik: seçili iki görseli tek A4 PDF yap</value></data>
+  <data name="IdCard_SaveTitle_Format" xml:space="preserve"><value>Kimlik: üstte sayfa {0}, altta sayfa {1} (yeni A4 PDF)</value></data>
+  <data name="IdCard_DefaultName" xml:space="preserve"><value>Kimlik</value></data>
+  <data name="IdCard_NewFile" xml:space="preserve"><value>Yeni bir dosya adı seçin. Var olan dosyanın üzerine yazılmaz.</value></data>
+  <data name="IdCard_Saved" xml:space="preserve"><value>Kimlik tek A4 sayfaya kaydedildi</value></data>
+  <data name="RecognizeText_SaveWord" xml:space="preserve"><value>Word (DOCX)</value></data>
+  <data name="Save_DocxTitle" xml:space="preserve"><value>Düzenlenebilir Word belgesini kaydet</value></data>
+  <data name="RecognizeText_WordHint" xml:space="preserve"><value>Aktarmadan önce metni kontrol edin. Word özgün görünümü değil, düzenlenebilir metni korur. Düzenlenen metin sayfalara doğal olarak yayılır.</value></data>
+  <data name="Combine_Menu" xml:space="preserve"><value>Görüntü birleştir…</value></data>
+  <data name="Combine_Hint" xml:space="preserve"><value>Seçili iki görüntü belge sırasıyla birleşir. Alt alta yerleşim için kutuyu boş bırakın.</value></data>
+  <data name="Combine_SideBySide" xml:space="preserve"><value>Yan yana</value></data>
+  <data name="Combine_PreviewHint" xml:space="preserve"><value>Yerleşim önizlemesi (ölçekli değil). JPEG/PNG kaynak piksel boyutlarını korur; PDF tek A4 sayfaya sığdırılır.</value></data>
+  <data name="Combine_SaveTitle" xml:space="preserve"><value>Birleşik görüntüyü kaydet</value></data>
+  <data name="Combine_DefaultName" xml:space="preserve"><value>Birleşik görüntü</value></data>
+  <data name="Combine_Saved" xml:space="preserve"><value>Birleşik görüntü kaydedildi</value></data>
+  <data name="Busy_CombiningImages" xml:space="preserve"><value>Görüntüler birleştiriliyor…</value></data>
+  <data name="Ws_More_Table" xml:space="preserve"><value>Tablo / Excel…</value></data>
+  <data name="Table_Title" xml:space="preserve"><value>Tablo</value></data>
+  <data name="Table_AddRow" xml:space="preserve"><value>+ Satır</value></data>
+  <data name="Table_RemoveRow" xml:space="preserve"><value>- Satır</value></data>
+  <data name="Table_AddColumn" xml:space="preserve"><value>+ Sütun</value></data>
+  <data name="Table_RemoveColumn" xml:space="preserve"><value>- Sütun</value></data>
+  <data name="Table_SaveXlsx" xml:space="preserve"><value>Excel (XLSX) olarak kaydet…</value></data>
+  <data name="Table_SaveCsv" xml:space="preserve"><value>CSV olarak kaydet…</value></data>
+  <data name="Table_Status_Recognized_Format" xml:space="preserve"><value>{0} sayfada tablo bulundu</value></data>
+  <data name="Table_Status_Limited_Format" xml:space="preserve"><value>{0} sayfa elle düzenleme gerektiriyor (güvenilir tablo düzeni bulunamadı)</value></data>
+  <data name="Table_Limitation_NoColumns" xml:space="preserve"><value>Bu sayfada yinelenen bir sütun düzeni bulunamadı; bu bir tablodan çok düz metne benziyor. Aşağıdan elle tablo oluşturabilirsiniz.</value></data>
+  <data name="Table_Limitation_Ambiguous" xml:space="preserve"><value>Bu sayfadaki yerleşim belirsiz (çok satırlı veya birleşik hücreler olabilir); otomatik tablo güvenilir olmaz. Aşağıdan elle düzeltebilirsiniz.</value></data>
+  <data name="Table_NoPages_Title" xml:space="preserve"><value>Tablo bulunamadı</value></data>
+  <data name="Table_XlsxHint" xml:space="preserve"><value>Excel (XLSX) her sayfayı, sayfa adıyla ayrı bir çalışma sayfası olarak kaydeder.</value></data>
+  <data name="Table_CsvHint" xml:space="preserve"><value>CSV yalnızca yukarıda görüntülenen sayfayı, tek bir tablo olarak kaydeder. Baştaki sıfırlar (ör. 0123) dosyada korunur; ancak Excel'de bu sütunu "Metin" olarak içe aktarmazsanız yine de düşebilir.</value></data>
+  <data name="Save_XlsxTitle" xml:space="preserve"><value>Excel tablosunu kaydet</value></data>
+  <data name="Save_CsvTitle" xml:space="preserve"><value>CSV dosyasını kaydet</value></data>
+  <data name="Backup_Title" xml:space="preserve"><value>Ayar ve profil yedeği</value></data>
+  <data name="Backup_Hint" xml:space="preserve"><value>Tercihler ve tarama profilleri yerel JSON dosyasına alınır. Profil cihaz kimlikleri ve otomatik kayıt klasörleri dahildir; belgeler ve son kullanılan klasörler dahil değildir. Geri yüklemede mevcut cihaz ve güncelleme tercihleri korunur, otomatik kayıt kapalı gelir.</value></data>
+  <data name="Backup_Export" xml:space="preserve"><value>Yedeği dışa aktar</value></data>
+  <data name="Backup_Import" xml:space="preserve"><value>Yedeği aç</value></data>
+  <data name="Backup_Restore" xml:space="preserve"><value>Ayar ve profilleri değiştir</value></data>
+  <data name="Backup_Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="Backup_Confirm_Format" xml:space="preserve"><value>Mevcut {0} profiliniz ve tercihleriniz yedekteki {1} profil ve ayarlarla değiştirilecek. Saklamak istiyorsanız önce mevcut ayarlarınızı dışa aktarın.</value></data>
+  <data name="Backup_Exported" xml:space="preserve"><value>Yedek kaydedildi.</value></data>
+  <data name="Backup_Invalid" xml:space="preserve"><value>Geçersiz veya desteklenmeyen yedek. Hiçbir ayar değişmedi.</value></data>
+  <data name="Backup_Failed" xml:space="preserve"><value>Ayar veya yedek kaydedilemedi. Dosya konumunu kontrol edin.</value></data>
+  <data name="Backup_Restored" xml:space="preserve"><value>Yedek geri yüklendi. Yerleşim tercihleri için gerekirse uygulamayı yeniden açın. Otomatik kayıt klasörlerini etkinleştirmeden önce kontrol edin.</value></data>
+  <data name="Settings_Category_About" xml:space="preserve"><value>Hakkında</value></data>
+  <data name="Settings_About_Intro" xml:space="preserve"><value>Belgelerinizi sade, yerel bir çalışma alanında tarayın, düzenleyin ve dışa aktarın. Ücretsiz ve açık kaynak.</value></data>
+  <data name="Settings_About_Pia" xml:space="preserve"><value>Teknoloji hizmetleri ve yazılım alanında faaliyet gösteren PİA Teknoloji tarafından geliştirildi.</value></data>
+  <data name="Settings_About_Details" xml:space="preserve"><value>Sürüm, lisans ve üçüncü taraf bildirimleri</value></data>
+  <data name="Quick_Title" xml:space="preserve"><value>Bilge Hızlı İşlemler</value></data>
+  <data name="Quick_Hint" xml:space="preserve"><value>Dosyaları ekleyin, sıralayın ve işlemi seçin. Özgünler korunur; çıktılar kaynak klasörlerine yazılır.</value></data>
+  <data name="Quick_Horizontal" xml:space="preserve"><value>Resimleri yan yana birleştir</value></data>
+  <data name="Quick_Add" xml:space="preserve"><value>Dosya ekle</value></data>
+  <data name="Quick_Remove" xml:space="preserve"><value>Çıkar</value></data>
+  <data name="Quick_Up" xml:space="preserve"><value>Yukarı</value></data>
+  <data name="Quick_Down" xml:space="preserve"><value>Aşağı</value></data>
+  <data name="Quick_Convert" xml:space="preserve"><value>Dönüştür</value></data>
+  <data name="Quick_Edit" xml:space="preserve"><value>Düzenle</value></data>
+  <data name="Quick_Left" xml:space="preserve"><value>Sola döndür</value></data>
+  <data name="Quick_Right" xml:space="preserve"><value>Sağa döndür</value></data>
+  <data name="Quick_RotatePreview" xml:space="preserve"><value>D&#246;nd&#252;rme &#246;nizlemesi</value></data>
+  <data name="Quick_RotateAllHint" xml:space="preserve"><value>Se&#231;ili {0} dosyan&#305;n t&#252;m sayfalar&#305; ayn&#305; y&#246;nde d&#246;nd&#252;r&#252;lecek.</value></data>
+  <data name="Quick_RotatePage" xml:space="preserve"><value>Sayfa {0}</value></data>
+  <data name="Quick_RotateSave" xml:space="preserve"><value>D&#246;nd&#252;r ve kaydet</value></data>
+  <data name="Quick_Compress" xml:space="preserve"><value>Boyutu küçült</value></data>
+  <data name="Quick_Documents" xml:space="preserve"><value>Belge işlemleri</value></data>
+  <data name="Quick_Merge" xml:space="preserve"><value>Tek PDF yap</value></data>
+  <data name="Quick_Split" xml:space="preserve"><value>PDF sayfalarını ayır</value></data>
+  <data name="Quick_CombineImage" xml:space="preserve"><value>Resimleri birleştir (PNG)</value></data>
+  <data name="Quick_CombinePdf" xml:space="preserve"><value>Resimleri tek PDF sayfası yap</value></data>
+  <data name="Quick_Ocr" xml:space="preserve"><value>Metni çıkar (TXT)</value></data>
+  <data name="Quick_OpenEditor" xml:space="preserve"><value>Bilge Scan'de aç</value></data>
+  <data name="Quick_ShowOutput" xml:space="preserve"><value>Çıktıyı göster</value></data>
+  <data name="Quick_Close" xml:space="preserve"><value>Kapat</value></data>
+  <data name="Quick_Cancel" xml:space="preserve"><value>İptal</value></data>
+  <data name="Quick_Working" xml:space="preserve"><value>İşleniyor…</value></data>
+  <data name="Quick_Done" xml:space="preserve"><value>Oluşturulan dosya:</value></data>
+  <data name="Quick_Cancelled" xml:space="preserve"><value>İşlem iptal edildi.</value></data>
+  <data name="Quick_Failed" xml:space="preserve"><value>İşlem tamamlanamadı.</value></data>
+  <data name="Quick_PdfFeatures" xml:space="preserve"><value>PDF özel özellikler içeriyor. Belgeyi Bilge Scan'de açıp kayıp uyarısını inceleyin.</value></data>
+  <data name="Quick_TwoImages" xml:space="preserve"><value>İki adet tek sayfalı resim seçin.</value></data>
+  <data name="Quick_RegistrationHint" xml:space="preserve"><value>Kurulu Windows sürümünde varsayılan olarak açıktır. Buradan kaldırabilirsiniz. Windows 11'de Diğer seçenekleri göster altında bulunabilir. Bir dosyadan açıp diğerlerini panelde ekleyin.</value></data>
+  <data name="Quick_Register" xml:space="preserve"><value>Hızlı İşlemleri ekle</value></data>
+  <data name="Quick_Registered" xml:space="preserve"><value>Hızlı İşlemler menüsü eklendi.</value></data>
+  <data name="Quick_Removed" xml:space="preserve"><value>Hızlı İşlemler menüsü kaldırıldı.</value></data>
+  <data name="Quick_NoReduction" xml:space="preserve"><value>Daha küçük çıktı üretilemedi; özgün dosyalar korundu.</value></data>
+  <data name="Quick_Compressed" xml:space="preserve"><value>Daha küçük çıktı sayısı (küçülmeyenler atlandı):</value></data>
+  <data name="Privacy_Title" xml:space="preserve"><value>Gizlilik</value></data>
+  <data name="Privacy_Blur" xml:space="preserve"><value>Bulanıklaştır</value></data>
+  <data name="Privacy_Pixelate" xml:space="preserve"><value>Pikselleştir</value></data>
+  <data name="Privacy_Mask" xml:space="preserve"><value>Siyah maske</value></data>
+  <data name="Privacy_Clear" xml:space="preserve"><value>Gizlilik işlemlerini temizle</value></data>
+  <data name="Privacy_Separate" xml:space="preserve"><value>Gizlilik alanı seçmeden önce diğer görüntü düzenlemelerini uygulayın veya sıfırlayın.</value></data>
+  <data name="Privacy_MaskHint" xml:space="preserve"><value>Hassas bilgilerin üzerini sürükleyerek seçin. Uygulamadan önce sonucu inceleyin. Yeni kopya kaydedin; özgün dosya ve geri alma geçmişi korunur.</value></data>
+  <data name="Privacy_VisualHint" xml:space="preserve"><value>Alanı sürükleyerek seçin. Bulanıklaştırma ve pikselleştirme görsel etkilerdir, güvenli maskeleme değildir.</value></data>
+</root>

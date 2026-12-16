@@ -1,0 +1,25 @@
+Bilge Scan — OCR motoru (tesseract.exe) üçüncü taraf bildirimleri / third-party notices for the OCR engine
+
+Dosya / file: Windows tesseract.exe (runtime inventory verified for _win64) (NAPS2.Tesseract.Binaries 1.5.0 — Tesseract 5.5.4, NAPS2 tarafından vcpkg ile statik derlenmiş,
+değiştirilmemiş / built statically by NAPS2 with vcpkg, unmodified). Bilge Scan bu dosyayı ayrı bir süreç olarak çalıştırır.
+
+Bileşenler (ikili dosyadaki sürüm/telif dizgelerinden saptandı; tam metinler aşağıda belirtilen dosyalardadır):
+  1. Tesseract OCR 5.5.4 — Apache License 2.0 — Apache-2.0.txt; yazarlar: Tesseract-AUTHORS.txt
+  2. Leptonica — BSD 2-Clause — Leptonica-BSD-2-Clause.txt
+  3. LibTIFF 4.7.2 — libtiff lisansı / libtiff license — pdfium-THIRD-PARTY-NOTICES.txt ("LibTIFF" bölümü)
+  4. libjpeg-turbo (IJG / BSD-3-Clause / zlib) — pdfium-THIRD-PARTY-NOTICES.txt ("libjpeg-turbo" bölümü)
+  5. zlib (deflate/inflate 1.4.x) — zlib License — metin: HarfBuzzSharp-THIRD-PARTY-NOTICES.txt (zlib bölümü, "Jean-loup Gailly and Mark Adler") /
+     full text in that file's zlib section
+  6. OpenJPEG — BSD-2-Clause — pdfium-THIRD-PARTY-NOTICES.txt ("OpenJPEG" bölümü)
+  7. libpng 1.6.x ("1.6.59" dizgesi) — PNG Reference Library License — pdfium-THIRD-PARTY-NOTICES.txt ("libpng" bölümü)  [P007A-R1'de eklendi]
+  8. libwebp — BSD-3-Clause — libwebp-BSD-3-Clause.txt  [P007A-R1'de eklendi; metin standart üst akım metnidir]
+  9. liblzma (libtiff aracılığıyla) — kamu malı / 0BSD (xz); ayrı bildirim gerekmez  [P007A-R1'de eklendi]
+
+10. GIFLIB 6.1.3 - MIT - GIFLIB-6.1.3-MIT.txt; upstream COPYING at https://sourceforge.net/p/giflib/code/ci/6.1.3/tree/COPYING .
+
+OCR dil verisi: tessdata_fast tur.traineddata, eng.traineddata — Apache-2.0 — tessdata_fast-LICENSE.txt.
+
+Not: Bu liste, ikili dosyadaki dizgelerin incelenmesiyle çıkarıldı (P005; P007A-R1'de yeniden incelenerek libpng, libwebp ve liblzma
+izleri bulundu ve eklendi). NAPS2'nin derleme deposu (cyanfish/naps2-tesseract) yalnızca LICENSE (Apache-2.0) içerir; üçüncü taraf bildirim
+dosyası yoktur ve bağımlılıkların ayrıntılı listesini vermez, bu yüzden üst akım bildirimiyle çapraz doğrulama YAPILAMADI. Listede olmayan
+statik bir bileşen bulunmadığı kanıtlanamaz; yalnızca ikilide izine rastlananlar listelenmiştir. P036 (2026-12-16): _win64/tesseract.exe --version reports libgif 6.1.3. GIFLIB license added. Build script uses tesseract[core] without curl/libarchive; exact historical vcpkg dependency closure remains unverified.

@@ -1,0 +1,186 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Bilge Scan tasarım belirteçleri (design tokens). Renkler, boyutlar ve boşluklar YALNIZCA buradan yönetilir.
+    Görünümler sabit renk kullanmaz; her zaman bu anahtarlara DynamicResource ile başvurur.
+    Bilge Scan design tokens. Colours, sizes and spacing live ONLY here; views reference them via DynamicResource.
+    Ayrıntılar / details: docs/project-memory/08_UI_DESIGN_GUIDE.md
+  -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="Bs.WindowBackground" Color="#F3F5F8" />
+      <SolidColorBrush x:Key="Bs.ChromeBackground" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="Bs.PanelBackground" Color="#FAFBFC" />
+      <SolidColorBrush x:Key="Bs.CanvasBackground" Color="#E6E9EE" />
+      <SolidColorBrush x:Key="Bs.CardBackground" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="Bs.Border" Color="#E1E5EB" />
+      <SolidColorBrush x:Key="Bs.BorderStrong" Color="#CBD2DC" />
+      <SolidColorBrush x:Key="Bs.TextPrimary" Color="#1D2430" />
+      <SolidColorBrush x:Key="Bs.TextSecondary" Color="#5F6B7A" />
+      <SolidColorBrush x:Key="Bs.TextTertiary" Color="#8A94A3" />
+      <SolidColorBrush x:Key="Bs.Accent" Color="#2563EB" />
+      <SolidColorBrush x:Key="Bs.AccentSubtle" Color="#E8F0FE" />
+      <SolidColorBrush x:Key="Bs.AccentText" Color="#1D4ED8" />
+      <SolidColorBrush x:Key="Bs.Hover" Color="#EEF1F5" />
+      <SolidColorBrush x:Key="Bs.Pressed" Color="#E3E8EE" />
+      <SolidColorBrush x:Key="Bs.Heart" Color="#E11D48" />
+      <SolidColorBrush x:Key="Bs.InfoBackground" Color="#EFF5FF" />
+      <SolidColorBrush x:Key="Bs.InfoBorder" Color="#C9DBFB" />
+      <SolidColorBrush x:Key="Bs.WarningBackground" Color="#FFF7E6" />
+      <SolidColorBrush x:Key="Bs.WarningText" Color="#8A5300" />
+      <SolidColorBrush x:Key="Bs.Overlay" Color="#59101828" />
+      <SolidColorBrush x:Key="Bs.PageBackground" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="Bs.FloatingBackground" Color="#F2FFFFFF" />
+      <BoxShadows x:Key="Bs.PageShadow">0 1 3 0 #26000000, 0 6 18 0 #1A000000</BoxShadows>
+      <BoxShadows x:Key="Bs.DialogShadow">0 12 40 0 #33000000</BoxShadows>
+      <BoxShadows x:Key="Bs.FloatingShadow">0 2 10 0 #22000000</BoxShadows>
+
+      <!-- Karşılama ekranı (Stüdyo) / welcome screen -->
+      <SolidColorBrush x:Key="Bs.W.Background" Color="#F3F4FA" />
+      <SolidColorBrush x:Key="Bs.W.Ink" Color="#0E0F1A" />
+      <SolidColorBrush x:Key="Bs.W.Muted" Color="#55586B" />
+      <SolidColorBrush x:Key="Bs.W.AccentText" Color="#5B4BE0" />
+      <SolidColorBrush x:Key="Bs.W.Glass" Color="#9EFFFFFF" />
+      <SolidColorBrush x:Key="Bs.W.GlassBorder" Color="#140E0F1A" />
+      <SolidColorBrush x:Key="Bs.W.GlassHover" Color="#D9FFFFFF" />
+      <SolidColorBrush x:Key="Bs.W.Chip" Color="#1A6D5EF5" />
+      <SolidColorBrush x:Key="Bs.W.Dash" Color="#595B4BE0" />
+      <SolidColorBrush x:Key="Bs.W.Hair" Color="#210E0F1A" />
+      <SolidColorBrush x:Key="Bs.W.Mark" Color="#8C0E0F1A" />
+      <SolidColorBrush x:Key="Bs.W.Kbd" Color="#380E0F1A" />
+      <SolidColorBrush x:Key="Bs.W.Logo" Color="#000000" />
+      <Color x:Key="Bs.W.GlowColor">#61927FFF</Color>
+      <Color x:Key="Bs.W.Glow2Color">#4060A5FA</Color>
+      <BoxShadows x:Key="Bs.W.PrimaryShadow">0 18 40 0 #4D5B4BE0</BoxShadows>
+      <SolidColorBrush x:Key="Bs.W.StatusOk" Color="#16A34A" />
+      <SolidColorBrush x:Key="Bs.W.StatusWarn" Color="#D97706" />
+      <SolidColorBrush x:Key="Bs.W.StatusBad" Color="#DC2626" />
+      <SolidColorBrush x:Key="Bs.W.StatusIdle" Color="#8A8DA0" />
+      <SolidColorBrush x:Key="Bs.W.OnboardingScrim" Color="#7AF3F4FA" />
+      <!-- Stüdyo Çalışma Alanı / studio workspace -->
+      <SolidColorBrush x:Key="Bs.W.Dock" Color="#E6FFFFFF" />
+      <SolidColorBrush x:Key="Bs.W.Panel" Color="#80FFFFFF" />
+      <SolidColorBrush x:Key="Bs.W.Solid" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="Bs.MenuSurface" Color="#FFFDF8" />
+      <SolidColorBrush x:Key="Bs.MenuInk" Color="#2E2420" />
+      <SolidColorBrush x:Key="Bs.MenuBorder" Color="#DDD3C5" />
+      <SolidColorBrush x:Key="Bs.MenuHover" Color="#F2E6D3" />
+      <SolidColorBrush x:Key="Bs.W.Chip2" Color="#0F0E0F1A" />
+      <SolidColorBrush x:Key="Bs.W.Field" Color="#D9FFFFFF" />
+      <SolidColorBrush x:Key="Bs.W.InkButton" Color="#0E0F1A" />
+      <SolidColorBrush x:Key="Bs.W.InkButtonText" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="Bs.W.InkKbd" Color="#2EFFFFFF" />
+      <SolidColorBrush x:Key="Bs.W.WarnDot" Color="#D97706" />
+      <SolidColorBrush x:Key="Bs.W.WarnBackground" Color="#FFF4DB" />
+      <SolidColorBrush x:Key="Bs.W.WarnText" Color="#8A5300" />
+      <SolidColorBrush x:Key="Bs.W.Paper" Color="#FFFFFF" />
+      <BoxShadows x:Key="Bs.W.DockShadow">0 14 40 0 #240A0A28</BoxShadows>
+      <BoxShadows x:Key="Bs.W.NavShadow">0 6 18 0 #140A0A28</BoxShadows>
+      <BoxShadows x:Key="Bs.W.PaperShadow">0 2 6 0 #1A0A0A28, 0 18 40 0 #1F0A0A28</BoxShadows>
+      <BoxShadows x:Key="Bs.W.ThumbShadow">0 1 3 0 #1F0A0A28</BoxShadows>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="Bs.WindowBackground" Color="#17191E" />
+      <SolidColorBrush x:Key="Bs.ChromeBackground" Color="#202329" />
+      <SolidColorBrush x:Key="Bs.PanelBackground" Color="#1D2026" />
+      <SolidColorBrush x:Key="Bs.CanvasBackground" Color="#131519" />
+      <SolidColorBrush x:Key="Bs.CardBackground" Color="#262A31" />
+      <SolidColorBrush x:Key="Bs.Border" Color="#30343C" />
+      <SolidColorBrush x:Key="Bs.BorderStrong" Color="#41464F" />
+      <SolidColorBrush x:Key="Bs.TextPrimary" Color="#E7E9EC" />
+      <SolidColorBrush x:Key="Bs.TextSecondary" Color="#A1A8B3" />
+      <SolidColorBrush x:Key="Bs.TextTertiary" Color="#767E8A" />
+      <SolidColorBrush x:Key="Bs.Accent" Color="#4C8DF6" />
+      <SolidColorBrush x:Key="Bs.AccentSubtle" Color="#1C2D4A" />
+      <SolidColorBrush x:Key="Bs.AccentText" Color="#8AB4FF" />
+      <SolidColorBrush x:Key="Bs.Hover" Color="#2A2E35" />
+      <SolidColorBrush x:Key="Bs.Pressed" Color="#33373F" />
+      <SolidColorBrush x:Key="Bs.Heart" Color="#FB7185" />
+      <SolidColorBrush x:Key="Bs.InfoBackground" Color="#18243A" />
+      <SolidColorBrush x:Key="Bs.InfoBorder" Color="#27406A" />
+      <SolidColorBrush x:Key="Bs.WarningBackground" Color="#33270F" />
+      <SolidColorBrush x:Key="Bs.WarningText" Color="#F5C46B" />
+      <SolidColorBrush x:Key="Bs.Overlay" Color="#8C000000" />
+      <SolidColorBrush x:Key="Bs.PageBackground" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="Bs.FloatingBackground" Color="#F2262A31" />
+      <BoxShadows x:Key="Bs.PageShadow">0 1 3 0 #66000000, 0 8 24 0 #59000000</BoxShadows>
+      <BoxShadows x:Key="Bs.DialogShadow">0 12 40 0 #99000000</BoxShadows>
+      <BoxShadows x:Key="Bs.FloatingShadow">0 2 10 0 #66000000</BoxShadows>
+
+      <!-- Karşılama ekranı (Stüdyo) / welcome screen -->
+      <SolidColorBrush x:Key="Bs.W.Background" Color="#0A0A12" />
+      <SolidColorBrush x:Key="Bs.W.Ink" Color="#F1F1F8" />
+      <SolidColorBrush x:Key="Bs.W.Muted" Color="#A3A5BA" />
+      <SolidColorBrush x:Key="Bs.W.AccentText" Color="#ADA4FF" />
+      <SolidColorBrush x:Key="Bs.W.Glass" Color="#0DFFFFFF" />
+      <SolidColorBrush x:Key="Bs.W.GlassBorder" Color="#1AFFFFFF" />
+      <SolidColorBrush x:Key="Bs.W.GlassHover" Color="#1AFFFFFF" />
+      <SolidColorBrush x:Key="Bs.W.Chip" Color="#1FADA4FF" />
+      <SolidColorBrush x:Key="Bs.W.Dash" Color="#59ADA4FF" />
+      <SolidColorBrush x:Key="Bs.W.Hair" Color="#1CFFFFFF" />
+      <SolidColorBrush x:Key="Bs.W.Mark" Color="#99F1F1F8" />
+      <SolidColorBrush x:Key="Bs.W.Kbd" Color="#38FFFFFF" />
+      <SolidColorBrush x:Key="Bs.W.Logo" Color="#F1F1F8" />
+      <Color x:Key="Bs.W.GlowColor">#666D5EF5</Color>
+      <Color x:Key="Bs.W.Glow2Color">#383B6FF6</Color>
+      <BoxShadows x:Key="Bs.W.PrimaryShadow">0 18 40 0 #596D5EF5</BoxShadows>
+      <SolidColorBrush x:Key="Bs.W.StatusOk" Color="#4ADE80" />
+      <SolidColorBrush x:Key="Bs.W.StatusWarn" Color="#FBBF24" />
+      <SolidColorBrush x:Key="Bs.W.StatusBad" Color="#F87171" />
+      <SolidColorBrush x:Key="Bs.W.StatusIdle" Color="#7D8096" />
+      <SolidColorBrush x:Key="Bs.W.OnboardingScrim" Color="#8C0A0A12" />
+      <!-- Stüdyo Çalışma Alanı / studio workspace -->
+      <SolidColorBrush x:Key="Bs.W.Dock" Color="#F01A1A24" />
+      <SolidColorBrush x:Key="Bs.W.Panel" Color="#06FFFFFF" />
+      <SolidColorBrush x:Key="Bs.W.Solid" Color="#17171F" />
+      <SolidColorBrush x:Key="Bs.MenuSurface" Color="#262A31" />
+      <SolidColorBrush x:Key="Bs.MenuInk" Color="#E7E9EC" />
+      <SolidColorBrush x:Key="Bs.MenuBorder" Color="#41454D" />
+      <SolidColorBrush x:Key="Bs.MenuHover" Color="#383D46" />
+      <SolidColorBrush x:Key="Bs.W.Chip2" Color="#0FFFFFFF" />
+      <SolidColorBrush x:Key="Bs.W.Field" Color="#0AFFFFFF" />
+      <SolidColorBrush x:Key="Bs.W.InkButton" Color="#F1F1F8" />
+      <SolidColorBrush x:Key="Bs.W.InkButtonText" Color="#0E0F1A" />
+      <SolidColorBrush x:Key="Bs.W.InkKbd" Color="#1F0E0F1A" />
+      <SolidColorBrush x:Key="Bs.W.WarnDot" Color="#FBBF24" />
+      <SolidColorBrush x:Key="Bs.W.WarnBackground" Color="#3A2C0E" />
+      <SolidColorBrush x:Key="Bs.W.WarnText" Color="#F5C46B" />
+      <SolidColorBrush x:Key="Bs.W.Paper" Color="#F4F4F7" />
+      <BoxShadows x:Key="Bs.W.DockShadow">0 14 40 0 #66000000</BoxShadows>
+      <BoxShadows x:Key="Bs.W.NavShadow">0 6 18 0 #4D000000</BoxShadows>
+      <BoxShadows x:Key="Bs.W.PaperShadow">0 2 6 0 #66000000, 0 18 40 0 #80000000</BoxShadows>
+      <BoxShadows x:Key="Bs.W.ThumbShadow">0 1 3 0 #66000000</BoxShadows>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- Boyutlar ve boşluklar / sizes and spacing -->
+  <CornerRadius x:Key="Bs.RadiusSmall">4</CornerRadius>
+  <CornerRadius x:Key="Bs.Radius">6</CornerRadius>
+  <CornerRadius x:Key="Bs.RadiusLarge">10</CornerRadius>
+  <x:Double x:Key="Bs.FontSizeSmall">11.5</x:Double>
+  <x:Double x:Key="Bs.FontSizeBody">13</x:Double>
+  <x:Double x:Key="Bs.FontSizeTitle">15</x:Double>
+  <x:Double x:Key="Bs.FontSizeHeading">20</x:Double>
+  <x:Double x:Key="Bs.IconSize">20</x:Double>
+  <x:Double x:Key="Bs.IconSizeSmall">16</x:Double>
+  <x:Double x:Key="Bs.ToolbarButtonMinWidth">62</x:Double>
+  <x:Double x:Key="Bs.ToolbarButtonMaxWidth">100</x:Double>
+  <x:Double x:Key="Bs.StatusBarHeight">26</x:Double>
+  <Thickness x:Key="Bs.PanelPadding">12</Thickness>
+  <Thickness x:Key="Bs.FieldSpacing">0,0,0,11</Thickness>
+
+  <!-- Karşılama ekranı: tema bağımsız / welcome screen: theme independent -->
+  <FontFamily x:Key="Bs.DisplayFont">avares://BilgeScan/Assets/Fonts/Sora-SemiBold.ttf#Sora</FontFamily>
+  <SolidColorBrush x:Key="Bs.W.StatusScanning" Color="#6D5EF5" />
+  <LinearGradientBrush x:Key="Bs.W.PrimaryGradient" StartPoint="0%,20%" EndPoint="100%,80%">
+    <GradientStop Offset="0" Color="#6D5EF5" />
+    <GradientStop Offset="1" Color="#3B6FF6" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Bs.W.BeamGradient" StartPoint="0%,50%" EndPoint="100%,50%">
+    <GradientStop Offset="0" Color="#007C6CF7" />
+    <GradientStop Offset="0.3" Color="#7C6CF7" />
+    <GradientStop Offset="0.7" Color="#60A5FA" />
+    <GradientStop Offset="1" Color="#0060A5FA" />
+  </LinearGradientBrush>
+</ResourceDictionary>

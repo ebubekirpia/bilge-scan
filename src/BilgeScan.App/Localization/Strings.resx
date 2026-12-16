@@ -1,0 +1,973 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OTOMATİK ÜRETİLMİŞTİR — tools/i18n/strings.tsv dosyasını düzenleyin.
+     AUTO-GENERATED — edit tools/i18n/strings.tsv instead. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Title" xml:space="preserve"><value>Bilge Scan</value></data>
+  <data name="Toolbar_Scan" xml:space="preserve"><value>Scan</value></data>
+  <data name="Toolbar_Import" xml:space="preserve"><value>Import</value></data>
+  <data name="Toolbar_SavePdf" xml:space="preserve"><value>Save PDF</value></data>
+  <data name="Toolbar_SaveImage" xml:space="preserve"><value>Save as image</value></data>
+  <data name="Toolbar_Rotate" xml:space="preserve"><value>Rotate</value></data>
+  <data name="Toolbar_Crop" xml:space="preserve"><value>Crop</value></data>
+  <data name="Toolbar_Enhance" xml:space="preserve"><value>Enhance image</value></data>
+  <data name="Toolbar_Ocr" xml:space="preserve"><value>OCR</value></data>
+  <data name="Toolbar_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Toolbar_Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Toolbar_Redo" xml:space="preserve"><value>Redo</value></data>
+  <data name="Toolbar_Support" xml:space="preserve"><value>Support</value></data>
+  <data name="Toolbar_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Toolbar_About" xml:space="preserve"><value>About</value></data>
+  <data name="Tip_Scan" xml:space="preserve"><value>Scan pages with the selected scanner (Ctrl+Enter)</value></data>
+  <data name="Tip_Import" xml:space="preserve"><value>Import PDF or image files (Ctrl+O)</value></data>
+  <data name="Tip_SavePdf" xml:space="preserve"><value>Save pages as a PDF document (Ctrl+S)</value></data>
+  <data name="Tip_SaveImage" xml:space="preserve"><value>Save pages as JPEG, PNG or TIFF (Ctrl+Shift+S)</value></data>
+  <data name="Tip_Rotate" xml:space="preserve"><value>Rotate selected pages 90° clockwise (Ctrl+R)</value></data>
+  <data name="Tip_Crop" xml:space="preserve"><value>Crop the current page</value></data>
+  <data name="Tip_Enhance" xml:space="preserve"><value>Adjust brightness, contrast and clean-up</value></data>
+  <data name="Tip_Ocr" xml:space="preserve"><value>Recognise text to create searchable PDFs</value></data>
+  <data name="Tip_Delete" xml:space="preserve"><value>Delete selected pages (Delete)</value></data>
+  <data name="Tip_Undo" xml:space="preserve"><value>Undo (Ctrl+Z)</value></data>
+  <data name="Tip_Redo" xml:space="preserve"><value>Redo (Ctrl+Y)</value></data>
+  <data name="Tip_Support" xml:space="preserve"><value>Support Bilge Scan voluntarily</value></data>
+  <data name="Tip_Settings" xml:space="preserve"><value>Settings (Ctrl+,)</value></data>
+  <data name="Tip_About" xml:space="preserve"><value>About Bilge Scan (F1)</value></data>
+  <data name="NotAvailable_Format" xml:space="preserve"><value>{0} — not available yet (planned for phase {1}).</value></data>
+  <data name="Banner_DevPreview" xml:space="preserve"><value>Development preview (P001): the interface is ready; scanning and document operations are not active yet.</value></data>
+  <data name="Banner_Dismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="Pages_Title" xml:space="preserve"><value>Pages</value></data>
+  <data name="Pages_Empty_Title" xml:space="preserve"><value>No pages yet</value></data>
+  <data name="Pages_Empty_Body" xml:space="preserve"><value>Scanned or imported pages will appear here.</value></data>
+  <data name="Pages_Toggle" xml:space="preserve"><value>Show or hide the pages panel (Ctrl+B)</value></data>
+  <data name="Page_Number_Format" xml:space="preserve"><value>Page {0}</value></data>
+  <data name="Preview_Empty_Title" xml:space="preserve"><value>Your document will appear here</value></data>
+  <data name="Preview_Empty_Body" xml:space="preserve"><value>Choose a scanner and settings on the right, then press Scan. Scanning becomes active in the next development phase (P002).</value></data>
+  <data name="Zoom_In" xml:space="preserve"><value>Zoom in (Ctrl++)</value></data>
+  <data name="Zoom_Out" xml:space="preserve"><value>Zoom out (Ctrl+-)</value></data>
+  <data name="Zoom_FitPage" xml:space="preserve"><value>Fit page (Ctrl+0)</value></data>
+  <data name="Zoom_FitWidth" xml:space="preserve"><value>Fit width (Ctrl+2)</value></data>
+  <data name="Zoom_Actual" xml:space="preserve"><value>Actual size (Ctrl+1)</value></data>
+  <data name="Preview_PrevPage" xml:space="preserve"><value>Previous page (Page Up)</value></data>
+  <data name="Preview_NextPage" xml:space="preserve"><value>Next page (Page Down)</value></data>
+  <data name="Demo_Badge" xml:space="preserve"><value>DEMO DATA — not a real scan</value></data>
+  <data name="Scan_Title" xml:space="preserve"><value>Scan</value></data>
+  <data name="Scan_Toggle" xml:space="preserve"><value>Show or hide the scan panel (Ctrl+Alt+B)</value></data>
+  <data name="Scan_Scanner" xml:space="preserve"><value>Scanner</value></data>
+  <data name="Scan_NoScanner" xml:space="preserve"><value>No scanner found</value></data>
+  <data name="Scan_DetectionPending" xml:space="preserve"><value>Scanner detection will be enabled in phase P002.</value></data>
+  <data name="Scan_Refresh" xml:space="preserve"><value>Refresh scanner list</value></data>
+  <data name="Scan_Profile" xml:space="preserve"><value>Scan profile</value></data>
+  <data name="Profile_Default" xml:space="preserve"><value>Default</value></data>
+  <data name="Scan_ProfilesPending" xml:space="preserve"><value>Saved profiles arrive in phase P003.</value></data>
+  <data name="Scan_Driver" xml:space="preserve"><value>Connection type</value></data>
+  <data name="Driver_Wia" xml:space="preserve"><value>WIA</value></data>
+  <data name="Driver_Twain" xml:space="preserve"><value>TWAIN</value></data>
+  <data name="Driver_Escl" xml:space="preserve"><value>Network (eSCL / AirScan)</value></data>
+  <data name="Driver_Apple" xml:space="preserve"><value>Image Capture</value></data>
+  <data name="Driver_Sane" xml:space="preserve"><value>SANE</value></data>
+  <data name="Scan_Source" xml:space="preserve"><value>Paper source</value></data>
+  <data name="Source_Flatbed" xml:space="preserve"><value>Scanner glass</value></data>
+  <data name="Source_Feeder" xml:space="preserve"><value>Feeder (ADF)</value></data>
+  <data name="Source_Duplex" xml:space="preserve"><value>Duplex</value></data>
+  <data name="Tip_Source_Flatbed" xml:space="preserve"><value>Scanner glass (flatbed)</value></data>
+  <data name="Tip_Source_Feeder" xml:space="preserve"><value>Automatic document feeder, one side</value></data>
+  <data name="Tip_Source_Duplex" xml:space="preserve"><value>Automatic document feeder, both sides</value></data>
+  <data name="Scan_Resolution" xml:space="preserve"><value>Resolution</value></data>
+  <data name="Dpi_Format" xml:space="preserve"><value>{0} DPI</value></data>
+  <data name="Scan_ColorMode" xml:space="preserve"><value>Color mode</value></data>
+  <data name="Color_Color" xml:space="preserve"><value>Color</value></data>
+  <data name="Color_Grayscale" xml:space="preserve"><value>Grayscale</value></data>
+  <data name="Color_BlackAndWhite" xml:space="preserve"><value>Black &amp; white</value></data>
+  <data name="Scan_PaperSize" xml:space="preserve"><value>Paper size</value></data>
+  <data name="PaperSize_A4" xml:space="preserve"><value>A4 (210 × 297 mm)</value></data>
+  <data name="PaperSize_A5" xml:space="preserve"><value>A5 (148 × 210 mm)</value></data>
+  <data name="PaperSize_A3" xml:space="preserve"><value>A3 (297 × 420 mm)</value></data>
+  <data name="PaperSize_Letter" xml:space="preserve"><value>Letter (8.5 × 11 in)</value></data>
+  <data name="PaperSize_Legal" xml:space="preserve"><value>Legal (8.5 × 14 in)</value></data>
+  <data name="PaperSize_Custom" xml:space="preserve"><value>Custom size</value></data>
+  <data name="Scan_CustomDpi" xml:space="preserve"><value>Custom DPI</value></data>
+  <data name="Scan_WidthMm" xml:space="preserve"><value>Width (mm)</value></data>
+  <data name="Scan_HeightMm" xml:space="preserve"><value>Height (mm)</value></data>
+  <data name="Scan_SoftwareTone" xml:space="preserve"><value>Apply brightness and contrast in software</value></data>
+  <data name="Scan_Start" xml:space="preserve"><value>Start scan</value></data>
+  <data name="Scan_StartPending" xml:space="preserve"><value>Scanning will be enabled in phase P002.</value></data>
+  <data name="Status_Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="Status_Preview" xml:space="preserve"><value>Development preview — scanning is not active</value></data>
+  <data name="Status_DemoLoaded" xml:space="preserve"><value>Demo pages loaded for UI review (not real scans)</value></data>
+  <data name="Status_Pages_Format" xml:space="preserve"><value>{0} pages</value></data>
+  <data name="Status_Selected_Format" xml:space="preserve"><value>Selected: {0}</value></data>
+  <data name="Status_NoSelection" xml:space="preserve"><value>No selection</value></data>
+  <data name="Status_Zoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings_Category_Nav" xml:space="preserve"><value>Settings categories</value></data>
+  <data name="Settings_Category_General" xml:space="preserve"><value>General</value></data>
+  <data name="Settings_Category_ScanProfiles" xml:space="preserve"><value>Scan / Profiles</value></data>
+  <data name="Settings_Category_Ocr" xml:space="preserve"><value>OCR and language packs</value></data>
+  <data name="Settings_OcrCurrentLanguage" xml:space="preserve"><value>Current OCR language</value></data>
+  <data name="Settings_Category_Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings_Category_Shortcuts" xml:space="preserve"><value>Shortcuts</value></data>
+  <data name="Settings_Category_SecurityUpdate" xml:space="preserve"><value>Security / Update</value></data>
+  <data name="Settings_Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>System</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Language_System" xml:space="preserve"><value>System default</value></data>
+  <data name="Language_Turkish" xml:space="preserve"><value>Türkçe</value></data>
+  <data name="Language_English" xml:space="preserve"><value>English</value></data>
+  <data name="Settings_Privacy" xml:space="preserve"><value>Privacy</value></data>
+  <data name="Settings_UsageStats" xml:space="preserve"><value>Anonymous usage statistics: Off</value></data>
+  <data name="Settings_UsageStatsBody" xml:space="preserve"><value>Bilge Scan currently sends no data at all. An optional, opt-in setting is planned for phase P008. Your documents never leave your computer without your permission.</value></data>
+  <data name="Settings_Storage" xml:space="preserve"><value>Storage</value></data>
+  <data name="Settings_DataFolder" xml:space="preserve"><value>Settings are stored in:</value></data>
+  <data name="Dialog_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="About_Title" xml:space="preserve"><value>About Bilge Scan</value></data>
+  <data name="About_Tagline" xml:space="preserve"><value>Free, open-source document scanning and PDF software.</value></data>
+  <data name="About_Version" xml:space="preserve"><value>Version</value></data>
+  <data name="About_Developer" xml:space="preserve"><value>Developer</value></data>
+  <data name="About_License" xml:space="preserve"><value>License</value></data>
+  <data name="About_LicenseValue" xml:space="preserve"><value>MIT License</value></data>
+  <data name="About_Runtime" xml:space="preserve"><value>Runtime</value></data>
+  <data name="About_Scanning" xml:space="preserve"><value>Scanning engine</value></data>
+  <data name="About_Naps2Note" xml:space="preserve"><value>Bilge Scan is an independent project built on the NAPS2.Sdk library; it is not affiliated with the NAPS2 project.</value></data>
+  <data name="About_Source" xml:space="preserve"><value>NAPS2.Sdk source code (LGPL):</value></data>
+  <data name="About_ThirdParty" xml:space="preserve"><value>Third-party notices</value></data>
+  <data name="About_ThirdPartyMissing" xml:space="preserve"><value>The notices file was not found next to the application.</value></data>
+  <data name="Support_Title" xml:space="preserve"><value>Support Bilge Scan</value></data>
+  <data name="Support_Body" xml:space="preserve"><value>Bilge Scan is completely free, ad-free and open-source software. If you find our application useful, you can contribute to its development with your voluntary support.</value></data>
+  <data name="Support_NoFeatureLoss" xml:space="preserve"><value>Every feature is available to everyone, whether or not you donate.</value></data>
+  <data name="Support_ChannelsPending" xml:space="preserve"><value>Donation channels are being prepared and are not active yet.</value></data>
+  <data name="Support_OtherWays" xml:space="preserve"><value>You can also help by reporting bugs, suggesting improvements or recommending Bilge Scan to others.</value></data>
+  <data name="Welcome_Greeting_Morning" xml:space="preserve"><value>Good morning</value></data>
+  <data name="Welcome_Greeting_Afternoon" xml:space="preserve"><value>Good afternoon</value></data>
+  <data name="Welcome_Greeting_Evening" xml:space="preserve"><value>Good evening</value></data>
+  <data name="Welcome_Greeting_Night" xml:space="preserve"><value>Good night</value></data>
+  <data name="Welcome_Greeting_Name_Format" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Welcome_Slogan1" xml:space="preserve"><value>Scan simply.</value></data>
+  <data name="Welcome_Slogan2" xml:space="preserve"><value>Share freely.</value></data>
+  <data name="Welcome_Subtitle" xml:space="preserve"><value>Scan, edit and share your documents. Everything stays on your computer.</value></data>
+  <data name="Welcome_NewScan" xml:space="preserve"><value>New scan</value></data>
+  <data name="Welcome_NewScan_OpensWorkspace" xml:space="preserve"><value>Opens the scan workspace</value></data>
+  <data name="Welcome_StartScan" xml:space="preserve"><value>Start scanning</value></data>
+  <data name="Welcome_Import" xml:space="preserve"><value>Import files</value></data>
+  <data name="Welcome_Import_Formats" xml:space="preserve"><value>PDF, JPEG, PNG, TIFF, WebP, HEIC</value></data>
+  <data name="Welcome_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Welcome_Refresh_Tip" xml:space="preserve"><value>Refresh the scanner list</value></data>
+  <data name="Welcome_QuickProfile" xml:space="preserve"><value>Quick profile</value></data>
+  <data name="Welcome_Profile_Document" xml:space="preserve"><value>Document · 300 DPI</value></data>
+  <data name="Welcome_Profile_Photo" xml:space="preserve"><value>Photo · 600 DPI</value></data>
+  <data name="Welcome_Profile_Duplex" xml:space="preserve"><value>Duplex</value></data>
+  <data name="Welcome_Duplex_Unknown" xml:space="preserve"><value>Scanner capabilities not yet confirmed.</value></data>
+  <data name="Welcome_Duplex_Unsupported" xml:space="preserve"><value>Duplex: not supported by this scanner.</value></data>
+  <data name="Welcome_Duplex_Supported" xml:space="preserve"><value>Duplex: supported by this scanner.</value></data>
+  <data name="Welcome_Drop_Title" xml:space="preserve"><value>Drop files here</value></data>
+  <data name="Welcome_Drop_Pending" xml:space="preserve"><value>PDF, JPEG, PNG, TIFF, WebP, HEIC</value></data>
+  <data name="Welcome_Drop_PendingDetail" xml:space="preserve"><value>PDF, JPEG, PNG or TIFF — source files are never changed.</value></data>
+  <data name="Welcome_Footer_FreeOpenSource" xml:space="preserve"><value>Free and open source</value></data>
+  <data name="Welcome_Footer_PiaTip" xml:space="preserve"><value>Open piateknoloji.net in your web browser</value></data>
+  <data name="Welcome_Footer_Version_Format" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="Scanner_NotAvailable" xml:space="preserve"><value>Scanning is not available on this system</value></data>
+  <data name="Scanner_Searching" xml:space="preserve"><value>Looking for scanners…</value></data>
+  <data name="Scanner_Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="Scanner_Ready_Format" xml:space="preserve"><value>{0} is ready</value></data>
+  <data name="Scanner_NotFound" xml:space="preserve"><value>No scanner found</value></data>
+  <data name="Scanner_NotFound_Hint" xml:space="preserve"><value>Connect a scanner, then press {kbd:RefreshScanners}</value></data>
+  <data name="Scanner_Busy" xml:space="preserve"><value>Busy</value></data>
+  <data name="Scanner_Busy_Hint" xml:space="preserve"><value>The scanner is busy with another task</value></data>
+  <data name="Scanner_Scanning" xml:space="preserve"><value>Scanning</value></data>
+  <data name="Scanner_Scanning_Format" xml:space="preserve"><value>Page {0} · {1:P0}</value></data>
+  <data name="Scanner_Scanning_Hint" xml:space="preserve"><value>Scan in progress</value></data>
+  <data name="Onboarding_Title" xml:space="preserve"><value>Shall we get acquainted?</value></data>
+  <data name="Onboarding_Question" xml:space="preserve"><value>How would you like us to address you?</value></data>
+  <data name="Onboarding_NamePlaceholder" xml:space="preserve"><value>Your name (optional)</value></data>
+  <data name="Onboarding_Privacy" xml:space="preserve"><value>No account needed. Your name stays only on this computer and you can change or remove it in Settings.</value></data>
+  <data name="Onboarding_Start" xml:space="preserve"><value>Let's begin</value></data>
+  <data name="Onboarding_Skip" xml:space="preserve"><value>Skip for now</value></data>
+  <data name="Settings_Personal" xml:space="preserve"><value>Personalization</value></data>
+  <data name="Settings_DisplayName" xml:space="preserve"><value>How should we address you?</value></data>
+  <data name="Settings_DisplayName_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Settings_DisplayName_Remove" xml:space="preserve"><value>Remove name</value></data>
+  <data name="Settings_DisplayName_Hint" xml:space="preserve"><value>Used only in the greeting and stored only on this computer.</value></data>
+  <data name="Ws_Untitled" xml:space="preserve"><value>Untitled document</value></data>
+  <data name="Ws_NoPages" xml:space="preserve"><value>no pages yet</value></data>
+  <data name="Ws_NotSaved" xml:space="preserve"><value>not saved</value></data>
+  <data name="Ws_Saved" xml:space="preserve"><value>saved</value></data>
+  <data name="Ws_DocSub_Format" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Ws_HomeTip" xml:space="preserve"><value>Back to the welcome screen ({kbd:Home}) — the document stays open</value></data>
+  <data name="Ws_HomeBusyTip" xml:space="preserve"><value>You can’t leave while scanning; wait or cancel (Esc)</value></data>
+  <data name="Ws_ReadyTitle" xml:space="preserve"><value>Ready to scan</value></data>
+  <data name="Ws_ReadyBody" xml:space="preserve"><value>Place the document on the glass, then press Scan.</value></data>
+  <data name="Ws_ThenScan" xml:space="preserve"><value>scan</value></data>
+  <data name="Ws_ThenSave" xml:space="preserve"><value>save as PDF</value></data>
+  <data name="Ws_FitPage" xml:space="preserve"><value>Fit</value></data>
+  <data name="Ws_FitWidth" xml:space="preserve"><value>Width</value></data>
+  <data name="Ws_Shelf" xml:space="preserve"><value>Shelf</value></data>
+  <data name="Ws_ShelfToggle" xml:space="preserve"><value>Document shelf ({kbd:Shelf})</value></data>
+  <data name="Ws_ShelfClose" xml:space="preserve"><value>Close the shelf ({kbd:Shelf})</value></data>
+  <data name="Ws_ShelfResize" xml:space="preserve"><value>Drag to resize the shelf</value></data>
+  <data name="Ws_ThumbSize" xml:space="preserve"><value>Thumbnail size</value></data>
+  <data name="Ws_ThumbSmall" xml:space="preserve"><value>Small thumbnails</value></data>
+  <data name="Ws_ThumbMedium" xml:space="preserve"><value>Medium thumbnails</value></data>
+  <data name="Ws_ThumbLarge" xml:space="preserve"><value>Large thumbnails</value></data>
+  <data name="Ws_AllPages" xml:space="preserve"><value>All pages</value></data>
+  <data name="Ws_AllPagesTip" xml:space="preserve"><value>Show all pages in a grid</value></data>
+  <data name="Ws_GridHint" xml:space="preserve"><value>Click to open · Ctrl/Shift+click selects · drag to reorder</value></data>
+  <data name="Ws_CloseGrid" xml:space="preserve"><value>Close the grid (Esc)</value></data>
+  <data name="Ws_GroupTitle_Format" xml:space="preserve"><value>Scan {0}</value></data>
+  <data name="Ws_GroupSum_Format" xml:space="preserve"><value>{0} pages</value></data>
+  <data name="Ws_GroupToggle" xml:space="preserve"><value>Open or close this scan group</value></data>
+  <data name="Ws_DragHint" xml:space="preserve"><value>Drag to select / reorder</value></data>
+  <data name="Ws_GoTo" xml:space="preserve"><value>Go to</value></data>
+  <data name="Ws_GoToTip" xml:space="preserve"><value>Go to page number (Enter)</value></data>
+  <data name="Ws_ShelfEmptyTitle" xml:space="preserve"><value>The shelf is empty</value></data>
+  <data name="Ws_ShelfEmptyBody" xml:space="preserve"><value>Each scan is added as its own group. Groups form one document.</value></data>
+  <data name="Ws_Selected_Format" xml:space="preserve"><value>{0} pages selected</value></data>
+  <data name="Ws_ClearSelection" xml:space="preserve"><value>Clear selection (Esc)</value></data>
+  <data name="Ws_Rotate" xml:space="preserve"><value>Rotate</value></data>
+  <data name="Ws_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Ws_SplitOff" xml:space="preserve"><value>Split off</value></data>
+  <data name="Ws_SplitOffTip" xml:space="preserve"><value>Make the selected pages a separate document</value></data>
+  <data name="Ws_Separator" xml:space="preserve"><value>Separator</value></data>
+  <data name="Ws_SeparatorTip" xml:space="preserve"><value>Add or remove a PDF separator after the selection</value></data>
+  <data name="Ws_PickScanner" xml:space="preserve"><value>Choose scanner</value></data>
+  <data name="Ws_NoScanner" xml:space="preserve"><value>No scanner</value></data>
+  <data name="Ws_PickProfile" xml:space="preserve"><value>Choose profile ({kbd:ScanSettings})</value></data>
+  <data name="Ws_Profile_Document" xml:space="preserve"><value>Document</value></data>
+  <data name="Ws_Profile_Photo" xml:space="preserve"><value>Photo</value></data>
+  <data name="Ws_Profile_Custom" xml:space="preserve"><value>Custom</value></data>
+  <data name="Ws_ProfileChip_Format" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Ws_Scan" xml:space="preserve"><value>Scan</value></data>
+  <data name="Ws_AddPages" xml:space="preserve"><value>Scan pages</value></data>
+  <data name="Ws_ScanTip" xml:space="preserve"><value>Scan pages ({kbd:Scan})</value></data>
+  <data name="Ws_ScanSettings" xml:space="preserve"><value>Scan settings</value></data>
+  <data name="Ws_ScanSettingsTip" xml:space="preserve"><value>Scan settings ({kbd:ScanSettings})</value></data>
+  <data name="Ws_Advanced" xml:space="preserve"><value>Advanced settings</value></data>
+  <data name="Ws_AdvancedSum" xml:space="preserve"><value>Brightness · contrast · blank pages</value></data>
+  <data name="Ws_Remember" xml:space="preserve"><value>Your choices are remembered for the next scan.</value></data>
+  <data name="Ws_Scope" xml:space="preserve"><value>Scope</value></data>
+  <data name="Ws_ScopeTip" xml:space="preserve"><value>What to save</value></data>
+  <data name="Ws_ScopeAll" xml:space="preserve"><value>All pages</value></data>
+  <data name="Ws_ScopeSelected" xml:space="preserve"><value>Selected pages</value></data>
+  <data name="Ws_ScopeGroup_Format" xml:space="preserve"><value>Selected scan group ({0})</value></data>
+  <data name="Ws_ScopeShortAll" xml:space="preserve"><value>All</value></data>
+  <data name="Ws_ScopeShortSelected_Format" xml:space="preserve"><value>Selected ({0})</value></data>
+  <data name="Ws_SavePdf" xml:space="preserve"><value>Save as PDF</value></data>
+  <data name="Ws_SavePdfTip" xml:space="preserve"><value>Save as PDF ({kbd:SavePdf} or Ctrl+S)</value></data>
+  <data name="Ws_SaveImage" xml:space="preserve"><value>Image</value></data>
+  <data name="Ws_SaveImageTip" xml:space="preserve"><value>Save as image (JPEG, PNG, TIFF)</value></data>
+  <data name="Ws_Print" xml:space="preserve"><value>Print</value></data>
+  <data name="Ws_More" xml:space="preserve"><value>More actions</value></data>
+  <data name="Ws_More_Ocr" xml:space="preserve"><value>Text recognition (OCR)</value></data>
+  <data name="Ws_More_Compress" xml:space="preserve"><value>Compress PDF</value></data>
+  <data name="Ws_More_Split" xml:space="preserve"><value>Split PDF</value></data>
+  <data name="Ws_Pages_Format" xml:space="preserve"><value>{0} pages</value></data>
+  <data name="Ws_PagesSel_Format" xml:space="preserve"><value>{0} pages · {1} selected</value></data>
+  <data name="Ws_DemoState" xml:space="preserve"><value>Demo pages — not real scans</value></data>
+  <data name="Welcome_Continue" xml:space="preserve"><value>Continue document</value></data>
+  <data name="Welcome_Continue_Format" xml:space="preserve"><value>{0} · {1} pages · not saved</value></data>
+  <data name="Welcome_ContinueBtn" xml:space="preserve"><value>Continue</value></data>
+  <data name="Confirm_Title" xml:space="preserve"><value>You have an unsaved document</value></data>
+  <data name="Confirm_Body_Format" xml:space="preserve"><value>“{0}” ({1} pages) has not been saved. What would you like to do before starting a new scan?</value></data>
+  <data name="Confirm_SaveThenNew" xml:space="preserve"><value>Save as PDF, then new document</value></data>
+  <data name="Confirm_Continue" xml:space="preserve"><value>Continue document</value></data>
+  <data name="Confirm_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Confirm_Discard" xml:space="preserve"><value>Close without saving…</value></data>
+  <data name="Confirm_Note" xml:space="preserve"><value>“Close without saving” asks again. Bilge Scan never deletes a document silently.</value></data>
+  <data name="Discard_Title" xml:space="preserve"><value>Close without saving?</value></data>
+  <data name="Discard_Body_Format" xml:space="preserve"><value>The {0} pages of “{1}” will be removed from Bilge Scan. This cannot be undone.</value></data>
+  <data name="Discard_Confirm" xml:space="preserve"><value>Yes, close without saving</value></data>
+  <data name="Discard_Back" xml:space="preserve"><value>Go back</value></data>
+  <data name="Stat_Unsaved" xml:space="preserve"><value>Not saved</value></data>
+  <data name="Stat_Saved" xml:space="preserve"><value>Saved</value></data>
+  <data name="Format_Jpeg" xml:space="preserve"><value>JPEG — small file</value></data>
+  <data name="Format_Png" xml:space="preserve"><value>PNG — lossless</value></data>
+  <data name="Format_Tiff" xml:space="preserve"><value>TIFF — multi-page archive</value></data>
+  <data name="Ws_ImageMenuTitle" xml:space="preserve"><value>Save as image</value></data>
+  <data name="Ws_ScopeNote" xml:space="preserve"><value>Saving only part of the document does not mark the whole document as saved.</value></data>
+  <data name="Ws_Scanning" xml:space="preserve"><value>Scanning…</value></data>
+  <data name="Ws_Cancelling" xml:space="preserve"><value>Cancelling…</value></data>
+  <data name="Ws_CancellingBody" xml:space="preserve"><value>The scanner may take a few seconds to stop. Existing pages are kept.</value></data>
+  <data name="Ws_ScanningBody_Format" xml:space="preserve"><value>Scanning with {0}. The page will appear here when it is ready.</value></data>
+  <data name="Scan_Cancelled" xml:space="preserve"><value>Scan cancelled</value></data>
+  <data name="Ws_ScanningCount_Format" xml:space="preserve"><value>{0} pages received</value></data>
+  <data name="Ws_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Ws_Source" xml:space="preserve"><value>Source</value></data>
+  <data name="Ws_Sides" xml:space="preserve"><value>Sides</value></data>
+  <data name="Ws_Dpi" xml:space="preserve"><value>Resolution</value></data>
+  <data name="Ws_Color" xml:space="preserve"><value>Colour</value></data>
+  <data name="Ws_Paper" xml:space="preserve"><value>Paper size</value></data>
+  <data name="Ws_Scanner" xml:space="preserve"><value>Scanner</value></data>
+  <data name="Ws_Connection" xml:space="preserve"><value>Connection</value></data>
+  <data name="Ws_Profiles" xml:space="preserve"><value>Profiles</value></data>
+  <data name="Ws_CloseCard" xml:space="preserve"><value>Close ({kbd:ScanSettings})</value></data>
+  <data name="Ws_PageCell_Format" xml:space="preserve"><value>Page {0}</value></data>
+  <data name="Ws_PageCellSelected_Format" xml:space="preserve"><value>Page {0}, selected</value></data>
+  <data name="Scanner_ScanningPage_Format" xml:space="preserve"><value>Page {0}</value></data>
+  <data name="Scanner_Starts_Format" xml:space="preserve"><value>Scan with {0}</value></data>
+  <data name="Ws_Searching" xml:space="preserve"><value>Looking for scanners…</value></data>
+  <data name="Ws_NotFoundTitle" xml:space="preserve"><value>No scanner found</value></data>
+  <data name="Ws_NotFoundBody" xml:space="preserve"><value>Make sure the scanner is on and connected, then press {kbd:RefreshScanners} to refresh.</value></data>
+  <data name="Ws_NotAvailableBody" xml:space="preserve"><value>Scanning is not available on this system yet.</value></data>
+  <data name="Ws_ReadyDeviceGlass_Format" xml:space="preserve"><value>{0} is ready. Place the document on the glass.</value></data>
+  <data name="Ws_ReadyDeviceFeeder_Format" xml:space="preserve"><value>{0} is ready. Load the documents into the feeder.</value></data>
+  <data name="Ws_ReadyDevice_Format" xml:space="preserve"><value>{0} is ready. Place the document on the glass or in the feeder.</value></data>
+  <data name="Ws_ScanNoDeviceTip" xml:space="preserve"><value>No scanner — press {kbd:RefreshScanners} to refresh</value></data>
+  <data name="Ws_ScanBusyTip" xml:space="preserve"><value>A scan is already running</value></data>
+  <data name="Ws_RefreshTip" xml:space="preserve"><value>Refresh scanners ({kbd:RefreshScanners})</value></data>
+  <data name="Ws_ScannedCount_Format" xml:space="preserve"><value>{0} pages received</value></data>
+  <data name="Ws_CancelScanTip" xml:space="preserve"><value>Cancel the scan (Esc) — received pages are kept</value></data>
+  <data name="Ws_Dismiss" xml:space="preserve"><value>Close</value></data>
+  <data name="Ws_Unsupported" xml:space="preserve"><value>Not supported by this scanner</value></data>
+  <data name="Scan_Done_Format" xml:space="preserve"><value>Scan finished — {0} pages added</value></data>
+  <data name="Scan_Cancelled_Format" xml:space="preserve"><value>Scan cancelled — {0} pages kept</value></data>
+  <data name="Scan_NoPages" xml:space="preserve"><value>No page was received</value></data>
+  <data name="Scan_NoPages_Body" xml:space="preserve"><value>Check that the document is in place and try again.</value></data>
+  <data name="ScanErr_NoDevicesFound" xml:space="preserve"><value>No scanner found</value></data>
+  <data name="ScanErr_DeviceOffline" xml:space="preserve"><value>The scanner is off or disconnected</value></data>
+  <data name="ScanErr_FeederEmpty" xml:space="preserve"><value>The feeder is empty</value></data>
+  <data name="ScanErr_PaperJam" xml:space="preserve"><value>Paper jam</value></data>
+  <data name="ScanErr_DeviceBusy" xml:space="preserve"><value>The scanner is busy</value></data>
+  <data name="ScanErr_CoverOpen" xml:space="preserve"><value>The scanner cover is open</value></data>
+  <data name="ScanErr_Cancelled" xml:space="preserve"><value>Scan cancelled</value></data>
+  <data name="ScanErr_DriverError" xml:space="preserve"><value>Scanner driver error</value></data>
+  <data name="ScanErr_UnsupportedSetting" xml:space="preserve"><value>The scanner does not support these settings</value></data>
+  <data name="ScanErr_StorageError" xml:space="preserve"><value>The scanned page could not be saved to disk</value></data>
+  <data name="ScanErr_Unknown" xml:space="preserve"><value>Scan failed</value></data>
+  <data name="ScanErr_Kept_Format" xml:space="preserve"><value>{0} pages scanned before the error are kept.</value></data>
+  <data name="ScanErr_CheckOrder" xml:space="preserve"><value>Check the paper order, put the remaining pages back and press Add pages.</value></data>
+  <data name="ScanErr_Retry" xml:space="preserve"><value>Check the scanner and try again.</value></data>
+  <data name="Exit_Title" xml:space="preserve"><value>Close Bilge Scan?</value></data>
+  <data name="Exit_Body_Format" xml:space="preserve"><value>“{1}” has {0} unsaved pages. If you close without saving these pages are removed.</value></data>
+  <data name="Exit_Confirm" xml:space="preserve"><value>Close and remove pages</value></data>
+  <data name="Exit_Back" xml:space="preserve"><value>Keep working</value></data>
+  <data name="Edit_RotateLeft" xml:space="preserve"><value>Rotate left</value></data>
+  <data name="Edit_RotateRight" xml:space="preserve"><value>Rotate right</value></data>
+  <data name="Edit_Rotate180" xml:space="preserve"><value>Rotate 180°</value></data>
+  <data name="Edit_RotateRightTip" xml:space="preserve"><value>Rotate 90° right ({kbd:RotateRight})</value></data>
+  <data name="Edit_RotateLeftTip" xml:space="preserve"><value>Rotate 90° left ({kbd:RotateLeft})</value></data>
+  <data name="Edit_DeleteTip" xml:space="preserve"><value>Delete selected pages (Delete)</value></data>
+  <data name="Edit_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Edit_MoveToStart" xml:space="preserve"><value>Move to start</value></data>
+  <data name="Edit_MoveToEnd" xml:space="preserve"><value>Move to end</value></data>
+  <data name="Edit_ReverseSelection" xml:space="preserve"><value>Reverse selected pages</value></data>
+  <data name="Edit_ReverseAll" xml:space="preserve"><value>Reverse all pages</value></data>
+  <data name="Edit_MoveBackward" xml:space="preserve"><value>Move back one</value></data>
+  <data name="Edit_MoveForward" xml:space="preserve"><value>Move forward one</value></data>
+  <data name="Edit_Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Edit_Redo" xml:space="preserve"><value>Redo</value></data>
+  <data name="Edit_SelectAll" xml:space="preserve"><value>Select all</value></data>
+  <data name="Edit_Deleted_Format" xml:space="preserve"><value>{0} pages deleted</value></data>
+  <data name="Edit_RestoreOriginal" xml:space="preserve"><value>Restore original (undo automatic correction)</value></data>
+  <data name="Edit_RestoreOriginal_Done_Format" xml:space="preserve"><value>Restored the original for {0} page(s)</value></data>
+  <data name="Edit_UndoHint" xml:space="preserve"><value>Press {kbd:Undo} to undo</value></data>
+  <data name="Edit_Failed" xml:space="preserve"><value>The operation could not be applied</value></data>
+  <data name="Edit_Failed_Body" xml:space="preserve"><value>The document was not changed.</value></data>
+  <data name="Edit_DragHintTip" xml:space="preserve"><value>Drag from empty space to select visible pages; drag a page to reorder. Ctrl adds to selection. Right-click for actions.</value></data>
+  <data name="Doc_DefaultName_Format" xml:space="preserve"><value>Document {0:yyyy-MM-dd HH.mm}</value></data>
+  <data name="Doc_PartName_Format" xml:space="preserve"><value>{0} - part</value></data>
+  <data name="Save_PdfTitle" xml:space="preserve"><value>Save as PDF</value></data>
+  <data name="Save_SplitOffTitle" xml:space="preserve"><value>Save as separate document</value></data>
+  <data name="Save_SplitTitle" xml:space="preserve"><value>Split PDF at separators — first file name</value></data>
+  <data name="Save_ImageTitle" xml:space="preserve"><value>Save as images</value></data>
+  <data name="Busy_SavingPdf" xml:space="preserve"><value>Saving PDF…</value></data>
+  <data name="Busy_SavingImages" xml:space="preserve"><value>Saving images…</value></data>
+  <data name="Busy_Printing" xml:space="preserve"><value>Printing…</value></data>
+  <data name="Busy_Importing" xml:space="preserve"><value>Importing files…</value></data>
+  <data name="Busy_Progress_Format" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Saved_Pdf_Format" xml:space="preserve"><value>PDF saved ({0} pages)</value></data>
+  <data name="Saved_Split_Format" xml:space="preserve"><value>Document split into {0} PDF files</value></data>
+  <data name="Saved_Images_Format" xml:space="preserve"><value>{0} image files saved</value></data>
+  <data name="Save_Cancelled" xml:space="preserve"><value>Save cancelled</value></data>
+  <data name="Save_Failed" xml:space="preserve"><value>Could not save</value></data>
+  <data name="Save_Kept" xml:space="preserve"><value>Your document is unchanged; the pages are still in Bilge Scan.</value></data>
+  <data name="Export_Err_DiskFull" xml:space="preserve"><value>Not enough free disk space.</value></data>
+  <data name="Export_Err_AccessDenied" xml:space="preserve"><value>You do not have permission to write here.</value></data>
+  <data name="Export_Err_PathNotFound" xml:space="preserve"><value>The folder was not found.</value></data>
+  <data name="Export_Err_FileInUse" xml:space="preserve"><value>The target file is open in another app.</value></data>
+  <data name="Export_Err_SourceMissing" xml:space="preserve"><value>A page file is missing.</value></data>
+  <data name="Export_Err_InvalidOutput" xml:space="preserve"><value>The new file could not be verified; the existing file was not touched.</value></data>
+  <data name="Export_Err_Unknown" xml:space="preserve"><value>An unexpected error occurred.</value></data>
+  <data name="Overwrite_Title" xml:space="preserve"><value>Replace existing files?</value></data>
+  <data name="Overwrite_Body_Format" xml:space="preserve"><value>{0} files with the same names exist here: {1}. Replacing changes the old files.</value></data>
+  <data name="Overwrite_Confirm" xml:space="preserve"><value>Replace</value></data>
+  <data name="Overwrite_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Out_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Out_ShowInFolder" xml:space="preserve"><value>Show in folder</value></data>
+  <data name="Img_JpegHigh" xml:space="preserve"><value>JPEG (high quality)</value></data>
+  <data name="Img_JpegSmall" xml:space="preserve"><value>JPEG (small file)</value></data>
+  <data name="Img_Png" xml:space="preserve"><value>PNG (lossless)</value></data>
+  <data name="Img_Tiff" xml:space="preserve"><value>TIFF (multi-page, lossless)</value></data>
+  <data name="Img_Note" xml:space="preserve"><value>One file per page: Document-001, Document-002…</value></data>
+  <data name="Ws_PrintTip" xml:space="preserve"><value>Print</value></data>
+  <data name="Ws_More_SplitTip" xml:space="preserve"><value>Split PDF at separators</value></data>
+  <data name="Ws_SeparatorMark" xml:space="preserve"><value>Separator: a new file starts after this page when splitting</value></data>
+  <data name="Ws_ImportGroupTitle_Format" xml:space="preserve"><value>{1}</value></data>
+  <data name="Print_Title" xml:space="preserve"><value>Print</value></data>
+  <data name="Print_Printer" xml:space="preserve"><value>Printer</value></data>
+  <data name="Print_Scope_Format" xml:space="preserve"><value>{0} · {1} pages</value></data>
+  <data name="Print_Note" xml:space="preserve"><value>Pages are scaled to fit the paper and oriented per page.</value></data>
+  <data name="Print_Confirm" xml:space="preserve"><value>Print</value></data>
+  <data name="Print_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Print_NoPrinter" xml:space="preserve"><value>No printer is installed.</value></data>
+  <data name="Printed_Format" xml:space="preserve"><value>{0} pages sent to the printer</value></data>
+  <data name="Print_Cancelled" xml:space="preserve"><value>Printing cancelled</value></data>
+  <data name="Print_Failed" xml:space="preserve"><value>Could not print</value></data>
+  <data name="Print_Failed_Body" xml:space="preserve"><value>The printer could not be reached. Your document is unchanged.</value></data>
+  <data name="Import_Title" xml:space="preserve"><value>Import files</value></data>
+  <data name="Import_Tip" xml:space="preserve"><value>Import PDF, JPEG, PNG or TIFF files ({kbd:ImportFiles} or Ctrl+O)</value></data>
+  <data name="Imported_Format" xml:space="preserve"><value>{0} pages imported</value></data>
+  <data name="Imported_Partial_Format" xml:space="preserve"><value>{0} pages imported, {1} files failed</value></data>
+  <data name="Import_Failed_Format" xml:space="preserve"><value>Import failed ({1} files)</value></data>
+  <data name="Import_FileError_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Import_Err_NotFound" xml:space="preserve"><value>file not found</value></data>
+  <data name="Import_Err_Unsupported" xml:space="preserve"><value>unsupported file type</value></data>
+  <data name="Import_Err_Corrupt" xml:space="preserve"><value>file is damaged or unreadable</value></data>
+  <data name="Import_Err_PasswordProtected" xml:space="preserve"><value>password-protected PDF</value></data>
+  <data name="Import_Err_TooLarge" xml:space="preserve"><value>file is too large</value></data>
+  <data name="Import_Err_StorageError" xml:space="preserve"><value>could not write temporary files</value></data>
+  <data name="Import_Err_Unknown" xml:space="preserve"><value>import was interrupted</value></data>
+  <data name="Import_Err_HeicDecodeFailed" xml:space="preserve"><value>HEIC could not be decoded; check the file and Windows HEIF/HEVC extensions</value></data>
+  <data name="Clipboard_Empty" xml:space="preserve"><value>No image on the clipboard</value></data>
+  <data name="Clipboard_Failed" xml:space="preserve"><value>Clipboard image could not be imported</value></data>
+  <data name="Clipboard_Source" xml:space="preserve"><value>Clipboard</value></data>
+  <data name="PageSplit_Title" xml:space="preserve"><value>Split page</value></data>
+  <data name="PageSplit_Hint" xml:space="preserve"><value>Choose direction and split line position.</value></data>
+  <data name="PageSplit_Vertical" xml:space="preserve"><value>Vertical split (left / right)</value></data>
+  <data name="PageSplit_Position" xml:space="preserve"><value>Split position</value></data>
+  <data name="PageSplit_Apply" xml:space="preserve"><value>Split in two</value></data>
+  <data name="PageSplit_Busy" xml:space="preserve"><value>Splitting page</value></data>
+  <data name="PageSplit_Failed" xml:space="preserve"><value>Page could not be split</value></data>
+  <data name="PageSplit_Done" xml:space="preserve"><value>Page split into two</value></data>
+  <data name="PasswordPrompt_Title" xml:space="preserve"><value>Password-protected PDF</value></data>
+  <data name="PasswordPrompt_WrongHint" xml:space="preserve"><value>Wrong password. Try again.</value></data>
+  <data name="PasswordPrompt_Note" xml:space="preserve"><value>The password only opens this file. Imported pages become editable local copies; a plain PDF/image export is not automatically encrypted.</value></data>
+  <data name="PasswordPrompt_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="PasswordPrompt_Confirm" xml:space="preserve"><value>Try</value></data>
+  <data name="Exit_SaveAndExit" xml:space="preserve"><value>Save as PDF and close</value></data>
+  <data name="Edit_Separator" xml:space="preserve"><value>Add / remove separator</value></data>
+  <data name="Edit_SplitOff" xml:space="preserve"><value>Save as separate document…</value></data>
+  <data name="Print_ScopeSelected" xml:space="preserve"><value>Selected pages</value></data>
+  <data name="Pdf_Quality" xml:space="preserve"><value>Quality</value></data>
+  <data name="Pdf_QualityTip" xml:space="preserve"><value>PDF quality (remembered)</value></data>
+  <data name="Pdf_Profile_Small" xml:space="preserve"><value>Small file</value></data>
+  <data name="Pdf_Profile_Balanced" xml:space="preserve"><value>Balanced</value></data>
+  <data name="Pdf_Profile_High" xml:space="preserve"><value>High quality</value></data>
+  <data name="Pdf_Profile_SmallNote" xml:space="preserve"><value>Up to 150 DPI · smaller files, small print may weaken</value></data>
+  <data name="Pdf_Profile_BalancedNote" xml:space="preserve"><value>Up to 200 DPI · readable and compact (recommended)</value></data>
+  <data name="Pdf_Profile_HighNote" xml:space="preserve"><value>Keeps the scan as it is</value></data>
+  <data name="Pdf_Profile_SmallMenu" xml:space="preserve"><value>Small file · up to 150 DPI</value></data>
+  <data name="Pdf_Profile_BalancedMenu" xml:space="preserve"><value>Balanced · up to 200 DPI</value></data>
+  <data name="Pdf_Profile_HighMenu" xml:space="preserve"><value>High quality · original resolution</value></data>
+  <data name="Saved_PdfSizes_Format" xml:space="preserve"><value>PDF saved ({0} pages)</value></data>
+  <data name="Saved_PdfSizes_Body" xml:space="preserve"><value>{0} → {1} (%{2} smaller) · {3}</value></data>
+  <data name="Saved_PdfSize_Body" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Ws_More_CompressTip" xml:space="preserve"><value>Shrink an existing PDF with the chosen quality (the original stays untouched)</value></data>
+  <data name="Compress_PickTitle" xml:space="preserve"><value>Choose the PDF to compress</value></data>
+  <data name="Compress_SaveTitle" xml:space="preserve"><value>Save the compressed PDF</value></data>
+  <data name="Compress_NameSuffix" xml:space="preserve"><value> (small)</value></data>
+  <data name="Busy_Compressing" xml:space="preserve"><value>Compressing PDF…</value></data>
+  <data name="Compress_Done" xml:space="preserve"><value>PDF compressed</value></data>
+  <data name="Compress_NoGain_Title" xml:space="preserve"><value>Compression did not help</value></data>
+  <data name="Compress_NoGain_Body" xml:space="preserve"><value>This PDF is already small or mostly text ({0}); no new file was created and the original is unchanged.</value></data>
+  <data name="Compress_SameFile_Title" xml:space="preserve"><value>Pick another name</value></data>
+  <data name="Compress_SameFile_Body" xml:space="preserve"><value>The original file is never overwritten.</value></data>
+  <data name="Busy_SavingPdfOcr" xml:space="preserve"><value>Preparing searchable PDF (recognising text)…</value></data>
+  <data name="Ocr_Toggle" xml:space="preserve"><value>Searchable PDF (OCR)</value></data>
+  <data name="Ocr_ToggleMissing" xml:space="preserve"><value>Searchable PDF (OCR) — component not found</value></data>
+  <data name="Ocr_Lang_Both" xml:space="preserve"><value>OCR language: Turkish + English</value></data>
+  <data name="Ocr_Lang_Turkish" xml:space="preserve"><value>OCR language: Turkish</value></data>
+  <data name="Ocr_Lang_English" xml:space="preserve"><value>OCR language: English</value></data>
+  <data name="Ocr_Lang_German" xml:space="preserve"><value>German</value></data>
+  <data name="Ocr_Lang_French" xml:space="preserve"><value>French</value></data>
+  <data name="Ocr_Lang_Spanish" xml:space="preserve"><value>Spanish</value></data>
+  <data name="Ocr_Lang_Italian" xml:space="preserve"><value>Italian</value></data>
+  <data name="Ocr_Lang_Russian" xml:space="preserve"><value>Russian</value></data>
+  <data name="Ocr_Lang_Arabic" xml:space="preserve"><value>Arabic</value></data>
+  <data name="Ocr_Pack_Title" xml:space="preserve"><value>More OCR languages</value></data>
+  <data name="Ocr_Pack_Hint" xml:space="preserve"><value>Language packs are downloaded on request from the official Tesseract source. No document data is sent.</value></data>
+  <data name="Ocr_Pack_Installed" xml:space="preserve"><value>Language pack installed.</value></data>
+  <data name="Ocr_Pack_Missing" xml:space="preserve"><value>Language pack not installed (internet required).</value></data>
+  <data name="Ocr_Pack_Select" xml:space="preserve"><value>Select</value></data>
+  <data name="Ocr_Pack_Install" xml:space="preserve"><value>Download and select</value></data>
+  <data name="Ocr_Pack_Busy" xml:space="preserve"><value>Verifying language pack</value></data>
+  <data name="Ocr_Pack_Failed" xml:space="preserve"><value>Language pack could not be downloaded or verified</value></data>
+  <data name="Ocr_Pack_Selected" xml:space="preserve"><value>OCR language: {0}</value></data>
+  <data name="Barcode_Title" xml:space="preserve"><value>Recognize barcodes and QR codes</value></data>
+  <data name="Barcode_Busy" xml:space="preserve"><value>Reading barcodes</value></data>
+  <data name="Barcode_Page" xml:space="preserve"><value>Page {0}</value></data>
+  <data name="Barcode_Status" xml:space="preserve"><value>{2} pages: {0} codes found, {1} pages could not be read.</value></data>
+  <data name="Barcode_Failed" xml:space="preserve"><value>Barcode recognition failed</value></data>
+  <data name="Barcode_Safety" xml:space="preserve"><value>Decoded contents are plain text; links are never opened automatically.</value></data>
+  <data name="Ws_More_OcrTip" xml:space="preserve"><value>Make this save a searchable PDF (text is recognised on this computer and never sent anywhere)</value></data>
+  <data name="Saved_Ocr_Done" xml:space="preserve"><value>text recognised on {0} pages</value></data>
+  <data name="Saved_Resampled" xml:space="preserve"><value>{0} pages reduced to {1} DPI</value></data>
+  <data name="Saved_Ocr_Partial" xml:space="preserve"><value>text recognised on {0}/{1} pages; the rest were saved without text</value></data>
+  <data name="Export_Err_OcrUnavailable" xml:space="preserve"><value>The text-recognition component or the chosen language data was not found.</value></data>
+  <data name="Export_Err_OcrMixedDocument" xml:space="preserve"><value>The document was not saved: some pages cannot be processed with OCR while preserving the existing PDF content. You can save with text recognition off.</value></data>
+  <data name="Saved_Ocr_Preserved" xml:space="preserve"><value>{0} PDF pages preserved without new OCR; text coverage was not verified on these pages</value></data>
+  <data name="Ws_More_RecognizeText" xml:space="preserve"><value>Recognize text (TXT / Word)…</value></data>
+  <data name="Busy_RecognizingText" xml:space="preserve"><value>Recognizing text…</value></data>
+  <data name="RecognizeText_Title" xml:space="preserve"><value>Recognized text</value></data>
+  <data name="RecognizeText_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="RecognizeText_SaveTxt" xml:space="preserve"><value>Save as TXT…</value></data>
+  <data name="RecognizeText_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="RecognizeText_Status_Recognized_Format" xml:space="preserve"><value>text recognised on {0} page(s)</value></data>
+  <data name="RecognizeText_Status_Blank_Format" xml:space="preserve"><value>{0} blank</value></data>
+  <data name="RecognizeText_Status_Failed_Format" xml:space="preserve"><value>{0} failed</value></data>
+  <data name="RecognizeText_Status_SkippedVector_Format" xml:space="preserve"><value>{0} skipped (imported text/vector PDF page; existing text could not be extracted with the installed libraries)</value></data>
+  <data name="RecognizeText_NoText" xml:space="preserve"><value>No text was found.</value></data>
+  <data name="RecognizeText_Cancelled" xml:space="preserve"><value>Text recognition cancelled; nothing was changed.</value></data>
+  <data name="RecognizeText_Failed" xml:space="preserve"><value>Text recognition failed</value></data>
+  <data name="RecognizeText_Saved_Format" xml:space="preserve"><value>Saved as {0}</value></data>
+  <data name="Save_TxtTitle" xml:space="preserve"><value>Save as text</value></data>
+  <data name="Enhance_Menu" xml:space="preserve"><value>Enhance image…</value></data>
+  <data name="Enhance_Title" xml:space="preserve"><value>Enhance image</value></data>
+  <data name="Enhance_Scope_Selected" xml:space="preserve"><value>Applies to {0} page(s)</value></data>
+  <data name="Enhance_Scope_All" xml:space="preserve"><value>Applies to the whole document ({0} pages)</value></data>
+  <data name="Enhance_WholeDocument" xml:space="preserve"><value>Apply to the whole document</value></data>
+  <data name="Enhance_Mode" xml:space="preserve"><value>Colour</value></data>
+  <data name="Enhance_ModeKeep" xml:space="preserve"><value>Original</value></data>
+  <data name="Enhance_ModeGray" xml:space="preserve"><value>Grayscale</value></data>
+  <data name="Enhance_ModeBw" xml:space="preserve"><value>Black and white</value></data>
+  <data name="Enhance_Brightness" xml:space="preserve"><value>Brightness</value></data>
+  <data name="Enhance_Contrast" xml:space="preserve"><value>Contrast</value></data>
+  <data name="Enhance_Crop" xml:space="preserve"><value>Crop from edges</value></data>
+  <data name="Enhance_Deskew" xml:space="preserve"><value>Straighten (deskew)</value></data>
+  <data name="Enhance_AutoCrop" xml:space="preserve"><value>Crop the scanner bed (dark edges) automatically</value></data>
+  <data name="Enhance_Note" xml:space="preserve"><value>Your original files are not changed; the result is a new page and {kbd:Undo} undoes it. Everything happens on this computer.</value></data>
+  <data name="Enhance_Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Enhance_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Enhance_Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Busy_Enhancing" xml:space="preserve"><value>Enhancing pages…</value></data>
+  <data name="Busy_FindingBlank" xml:space="preserve"><value>Looking for blank pages…</value></data>
+  <data name="Enhance_Done_Format" xml:space="preserve"><value>{0} page(s) enhanced</value></data>
+  <data name="Enhance_Cancelled" xml:space="preserve"><value>Enhancement cancelled</value></data>
+  <data name="Enhance_Kept" xml:space="preserve"><value>No page was changed.</value></data>
+  <data name="Enhance_Failed" xml:space="preserve"><value>Enhancement could not finish</value></data>
+  <data name="Enhance_FailedBody" xml:space="preserve"><value>A page could not be processed; no page was changed.</value></data>
+  <data name="Enhance_NothingTitle" xml:space="preserve"><value>No pages to enhance</value></data>
+  <data name="Enhance_VectorOnly" xml:space="preserve"><value>Imported PDF pages (vector) cannot be enhanced; they are kept as they are.</value></data>
+  <data name="Enhance_SkippedVector" xml:space="preserve"><value>{0} imported PDF page(s) skipped.</value></data>
+  <data name="Enhance_SkippedSkew" xml:space="preserve"><value>Skew was not corrected on {0} sideways page(s).</value></data>
+  <data name="Enhance_NoSkew" xml:space="preserve"><value>No clear skew was found.</value></data>
+  <data name="Blank_Menu" xml:space="preserve"><value>Find blank pages</value></data>
+  <data name="Blank_Title" xml:space="preserve"><value>Blank pages found</value></data>
+  <data name="Blank_Body_Format" xml:space="preserve"><value>{0} blank page(s) found: page {1}.</value></data>
+  <data name="Blank_Note" xml:space="preserve"><value>Blank pages are never deleted automatically. If you delete them, {kbd:Undo} brings them back.</value></data>
+  <data name="Blank_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Blank_Select" xml:space="preserve"><value>Select</value></data>
+  <data name="Blank_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Blank_NoneTitle" xml:space="preserve"><value>No blank pages found</value></data>
+  <data name="Blank_NoneBody" xml:space="preserve"><value>Every page has content.</value></data>
+  <data name="Blank_Cancelled" xml:space="preserve"><value>Search cancelled</value></data>
+  <data name="Profile_AutoBlankDetect" xml:space="preserve"><value>Flag blank pages automatically</value></data>
+  <data name="Profile_AutoHint" xml:space="preserve"><value>Applies only to new pages scanned with this profile. The original scan is never overwritten; {kbd:Undo} restores it.</value></data>
+  <data name="Page_BlankCandidateTip" xml:space="preserve"><value>Possibly blank — review before saving. Nothing was deleted.</value></data>
+  <data name="Profile_AutoEnhanceFailed_Format" xml:space="preserve"><value>{0} page(s) could not be auto-processed; they remain as scanned.</value></data>
+  <data name="Profile_AutoEnhanceUnavailable" xml:space="preserve"><value>Automatic processing is not available right now; pages remain as scanned.</value></data>
+  <data name="Profile_Mine" xml:space="preserve"><value>My profiles</value></data>
+  <data name="Profile_SaveCurrent" xml:space="preserve"><value>Save current settings</value></data>
+  <data name="Profile_SaveCurrentTip" xml:space="preserve"><value>Save scanner, source, DPI, colour, paper, PDF quality and OCR as a profile</value></data>
+  <data name="Profile_Pick" xml:space="preserve"><value>Pick a saved profile</value></data>
+  <data name="Profile_NoneSelected" xml:space="preserve"><value>No profile selected</value></data>
+  <data name="Profile_Matches" xml:space="preserve"><value>Settings match this profile</value></data>
+  <data name="Profile_Modified" xml:space="preserve"><value>Settings differ from the profile (the profile is unchanged)</value></data>
+  <data name="Profile_Update" xml:space="preserve"><value>Update</value></data>
+  <data name="Profile_UpdateTip" xml:space="preserve"><value>Replace the selected profile with the current settings</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="Profile_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Profile_DeleteAsk" xml:space="preserve"><value>Delete this profile?</value></data>
+  <data name="Profile_DeleteYes" xml:space="preserve"><value>Yes, delete</value></data>
+  <data name="Profile_DeleteNo" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Profile_Name" xml:space="preserve"><value>Profile name</value></data>
+  <data name="Profile_NamePlaceholder" xml:space="preserve"><value>e.g. Invoices</value></data>
+  <data name="Profile_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Profile_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Profile_SuggestedName" xml:space="preserve"><value>Profile {0}</value></data>
+  <data name="Profile_Updated_Format" xml:space="preserve"><value>“{0}” updated</value></data>
+  <data name="Profile_NameError_Empty" xml:space="preserve"><value>Enter a name.</value></data>
+  <data name="Profile_NameError_TooLong" xml:space="preserve"><value>The name can be up to 40 characters.</value></data>
+  <data name="Profile_NameError_Duplicate" xml:space="preserve"><value>A profile with this name already exists.</value></data>
+  <data name="Profile_DeviceMissing" xml:space="preserve"><value>The profile's scanner was not found</value></data>
+  <data name="Profile_DeviceMissingBody" xml:space="preserve"><value>The other settings were applied; the selected scanner will be used.</value></data>
+  <data name="Settings_Startup" xml:space="preserve"><value>Startup</value></data>
+  <data name="Startup_Welcome" xml:space="preserve"><value>Welcome screen</value></data>
+  <data name="Startup_Workspace" xml:space="preserve"><value>Straight to the workspace</value></data>
+  <data name="Settings_StartupHint" xml:space="preserve"><value>Choose what to show when the app opens; it never asks at every start.</value></data>
+  <data name="Recovery_Title" xml:space="preserve"><value>An unfinished document was found</value></data>
+  <data name="Recovery_Body_Format" xml:space="preserve"><value>There is an unsaved document of {0} pages from the previous session ({1}). If you recover it, the pages reopen where you left off. Nothing is deleted without your confirmation.</value></data>
+  <data name="Recovery_DeleteBody_Format" xml:space="preserve"><value>This {0}-page document will be permanently deleted and cannot be restored. Are you sure?</value></data>
+  <data name="Recovery_Restore" xml:space="preserve"><value>Recover</value></data>
+  <data name="Recovery_Delete" xml:space="preserve"><value>Delete…</value></data>
+  <data name="Recovery_DeleteConfirm" xml:space="preserve"><value>Yes, delete permanently</value></data>
+  <data name="Recovery_Later" xml:space="preserve"><value>Not now</value></data>
+  <data name="Recovery_GroupLabel" xml:space="preserve"><value>Recovered pages</value></data>
+  <data name="Recovery_Done_Format" xml:space="preserve"><value>{0} pages recovered</value></data>
+  <data name="Recovery_Skipped_Format" xml:space="preserve"><value>{0} files could not be read and were skipped; the files were not deleted.</value></data>
+  <data name="Recovery_Failed" xml:space="preserve"><value>The document could not be recovered</value></data>
+  <data name="Recovery_Failed_Body" xml:space="preserve"><value>The files could not be moved. Nothing was deleted; it can be tried again at the next start.</value></data>
+  <data name="Export_Err_OutOfMemory" xml:space="preserve"><value>The document is too large for this computer's memory. Save the multi-page document containing vector (text) PDF pages in two parts. No file was changed.</value></data>
+  <data name="Shortcut_Action_Scan" xml:space="preserve"><value>Scan / add pages</value></data>
+  <data name="Shortcut_Action_ImportFiles" xml:space="preserve"><value>Import files</value></data>
+  <data name="Shortcut_Action_RefreshScanners" xml:space="preserve"><value>Refresh scanners</value></data>
+  <data name="Shortcut_Action_ScanSettings" xml:space="preserve"><value>Scan settings</value></data>
+  <data name="Shortcut_Action_Shelf" xml:space="preserve"><value>Document shelf</value></data>
+  <data name="Shortcut_Action_SavePdf" xml:space="preserve"><value>Save as PDF</value></data>
+  <data name="Shortcut_Action_Home" xml:space="preserve"><value>Back to welcome screen</value></data>
+  <data name="Shortcut_Action_PreviousPage" xml:space="preserve"><value>Previous page</value></data>
+  <data name="Shortcut_Action_NextPage" xml:space="preserve"><value>Next page</value></data>
+  <data name="Shortcut_Action_Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Shortcut_Action_Redo" xml:space="preserve"><value>Redo</value></data>
+  <data name="Shortcut_Action_DeletePages" xml:space="preserve"><value>Delete selected pages</value></data>
+  <data name="Shortcut_Action_SelectAll" xml:space="preserve"><value>Select all pages</value></data>
+  <data name="Shortcut_Action_RotateRight" xml:space="preserve"><value>Rotate 90° right</value></data>
+  <data name="Shortcut_Action_RotateLeft" xml:space="preserve"><value>Rotate 90° left</value></data>
+  <data name="Settings_Shortcuts" xml:space="preserve"><value>Keyboard shortcuts</value></data>
+  <data name="Settings_ShortcutsHint" xml:space="preserve"><value>Shortcuts work only while Bilge Scan is open and focused; clashes with other programs’ system-wide shortcuts cannot be detected. Ctrl+S and Ctrl+O always work as extra shortcuts.</value></data>
+  <data name="Shortcut_Change" xml:space="preserve"><value>Change</value></data>
+  <data name="Shortcut_Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Shortcut_ResetAll" xml:space="preserve"><value>Reset all to defaults</value></data>
+  <data name="Shortcut_Press" xml:space="preserve"><value>Press the new key… (Esc: cancel)</value></data>
+  <data name="Shortcut_Conflict" xml:space="preserve"><value>This shortcut is already used for “{0}”.</value></data>
+  <data name="Shortcut_Reserved" xml:space="preserve"><value>This shortcut is reserved by the app or Windows.</value></data>
+  <data name="Shortcut_KeyNotAllowed" xml:space="preserve"><value>This key is reserved for typing and navigation; try another key.</value></data>
+  <data name="Shortcut_NeedsModifier" xml:space="preserve"><value>Letter, digit and punctuation keys need Ctrl or Alt.</value></data>
+  <data name="Shortcut_Changed" xml:space="preserve"><value>“{0}” shortcut is now {1}.</value></data>
+  <data name="Shortcut_WasReset" xml:space="preserve"><value>“{0}” is back to its default ({1}).</value></data>
+  <data name="Loss_Title" xml:space="preserve"><value>Some features of this PDF cannot be kept</value></data>
+  <data name="Loss_Body_Format" xml:space="preserve"><value>These cannot be carried into the new PDF:
+{0}
+The pages’ appearance and text are kept; your original file is not changed. Save anyway?</value></data>
+  <data name="Loss_Cancel" xml:space="preserve"><value>Cancel (do not save)</value></data>
+  <data name="Loss_Accept" xml:space="preserve"><value>Save anyway</value></data>
+  <data name="Loss_Forms" xml:space="preserve"><value>Form fields: filled-in values stay visible, but the fields can no longer be filled in</value></data>
+  <data name="Loss_Bookmarks" xml:space="preserve"><value>Bookmarks (table of contents)</value></data>
+  <data name="Loss_Links" xml:space="preserve"><value>Links inside the document (web links are kept)</value></data>
+  <data name="Loss_Signature" xml:space="preserve"><value>Digital signature: it becomes invalid because the document is rewritten</value></data>
+  <data name="Loss_Active" xml:space="preserve"><value>Embedded files, scripts or open actions</value></data>
+  <data name="Loss_Unknown" xml:space="preserve"><value>The file could not be fully inspected (very large, encrypted or unreadable): forms, bookmarks and links cannot be confirmed to survive</value></data>
+  <data name="Settings_Profiles" xml:space="preserve"><value>Scan profiles</value></data>
+  <data name="Settings_ProfilesEmpty" xml:space="preserve"><value>No saved profiles yet. You can create one from the current scan settings.</value></data>
+  <data name="Settings_Profiles_Add" xml:space="preserve"><value>New profile from current settings</value></data>
+  <data name="Settings_ProfilesHint" xml:space="preserve"><value>A profile shortcut starts a scan directly when the profile’s own scanner is connected and ready; otherwise it warns and never scans with another device. Profiles can be managed without a scanner.</value></data>
+  <data name="Profile_Favorite" xml:space="preserve"><value>Favourite</value></data>
+  <data name="Profile_Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="Profile_Autosave_Enable" xml:space="preserve"><value>Automatically save after this scan</value></data>
+  <data name="Profile_Autosave_NoFolder" xml:space="preserve"><value>No folder chosen</value></data>
+  <data name="Profile_Autosave_PickFolder" xml:space="preserve"><value>Choose folder…</value></data>
+  <data name="Profile_Autosave_NeedsFolder" xml:space="preserve"><value>Choose a folder first; autosave stays off without one.</value></data>
+  <data name="Profile_Autosave_FormatTip" xml:space="preserve"><value>Autosave format (click to change)</value></data>
+  <data name="Settings_ProfilesAutosaveHint" xml:space="preserve"><value>Autosave writes only the pages from the scan you just finished, never older or imported pages, and never overwrites an existing file. It stays off by default and only runs after a scan completes fully — not on cancel, error or zero pages.</value></data>
+  <data name="Busy_Autosaving" xml:space="preserve"><value>Saving automatically…</value></data>
+  <data name="Autosave_Done_Format" xml:space="preserve"><value>{0}: saved automatically</value></data>
+  <data name="Autosave_Failed_Format" xml:space="preserve"><value>{0}: automatic save failed</value></data>
+  <data name="Autosave_NoExporter" xml:space="preserve"><value>No export engine is available right now.</value></data>
+  <data name="Autosave_Partial_Format" xml:space="preserve"><value>{0}: only {1} of {2} files were saved automatically</value></data>
+  <data name="Autosave_Partial_Body_Format" xml:space="preserve"><value>{0} file(s) could not be saved. The pages are still in your document — save the rest manually.</value></data>
+  <data name="Autosave_Cancelled_Format" xml:space="preserve"><value>{0}: automatic save was cancelled before saving</value></data>
+  <data name="Autosave_Done_Count_Format" xml:space="preserve"><value>{0} files saved automatically to {1}</value></data>
+  <data name="Autosave_SkippedBlankReview" xml:space="preserve"><value>Automatic save was skipped while the blank-page suggestion is open; save manually once you've reviewed it.</value></data>
+  <data name="Profile_Autosave_TemplateLabel" xml:space="preserve"><value>File name template</value></data>
+  <data name="Profile_Autosave_TemplateTip" xml:space="preserve"><value>Tokens: {tarih} = date, {saat} = time, {sayac} = counter</value></data>
+  <data name="Profile_Autosave_TemplatePreview_Format" xml:space="preserve"><value>Preview: {0}</value></data>
+  <data name="Profile_Autosave_TemplateApply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Profile_Autosave_TemplateCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Profile_DeleteConfirm" xml:space="preserve"><value>Delete? Yes</value></data>
+  <data name="Profile_CopyName_Format" xml:space="preserve"><value>{0} (copy)</value></data>
+  <data name="Profile_Scan_NoService" xml:space="preserve"><value>Scanner service unavailable</value></data>
+  <data name="Profile_Scan_NoServiceBody" xml:space="preserve"><value>No scanner can be detected on this system; the scan was not started.</value></data>
+  <data name="Profile_Scan_Detecting" xml:space="preserve"><value>Searching for scanners</value></data>
+  <data name="Profile_Scan_DetectingBody" xml:space="preserve"><value>Press the shortcut again when the search finishes.</value></data>
+  <data name="Profile_Scan_NoDevice_Format" xml:space="preserve"><value>Profile “{0}” has no scanner saved</value></data>
+  <data name="Profile_Scan_NoDeviceBody" xml:space="preserve"><value>The scan was not started. Save the profile again with a scanner selected.</value></data>
+  <data name="Profile_Scan_Unavailable_Format" xml:space="preserve"><value>The scanner of profile “{0}” is not connected</value></data>
+  <data name="Profile_Scan_UnavailableBody" xml:space="preserve"><value>The scan was not started and no other device was used. Connect the scanner and refresh the list.</value></data>
+  <data name="Ws_ShelfClear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Ws_ShelfClearTip" xml:space="preserve"><value>Remove all pages from the shelf (undo with Ctrl+Z)</value></data>
+  <data name="Ws_SelectLastGroup" xml:space="preserve"><value>Select last scan</value></data>
+  <data name="Ws_SelectLastGroupTip" xml:space="preserve"><value>Select the pages of the last scanned group</value></data>
+  <data name="Ws_ShelfEdgeOpen" xml:space="preserve"><value>Open the document shelf ({kbd:Shelf})</value></data>
+  <data name="Clear_Title" xml:space="preserve"><value>Clear the shelf?</value></data>
+  <data name="Clear_Body_Saved_Format" xml:space="preserve"><value>{0} pages will be removed from the shelf. The document is saved. Files you saved are not touched; you can undo with Ctrl+Z.</value></data>
+  <data name="Clear_Body_Dirty_Format" xml:space="preserve"><value>{0} pages will be removed from the shelf. The document has unsaved changes, so you may want to save first. Saved files are not touched; you can undo with Ctrl+Z.</value></data>
+  <data name="Clear_Confirm" xml:space="preserve"><value>Clear</value></data>
+  <data name="Clear_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Welcome_DeviceSwitch_Tip" xml:space="preserve"><value>Switch scanner</value></data>
+  <data name="Welcome_ColorMode" xml:space="preserve"><value>Colour</value></data>
+  <data name="Welcome_SavedProfiles" xml:space="preserve"><value>My profiles</value></data>
+  <data name="Welcome_QuickNotSaved" xml:space="preserve"><value>Quick changes apply to this scan only; the saved profile is unchanged.</value></data>
+  <data name="Welcome_DocStudio" xml:space="preserve"><value>File Import</value></data>
+  <data name="Welcome_ScanSettings" xml:space="preserve"><value>Scan Settings</value></data>
+  <data name="Tool_PdfToolsHeading" xml:space="preserve"><value>PDF Tools</value></data>
+  <data name="Tool_Merge" xml:space="preserve"><value>Merge</value></data>
+  <data name="Tool_Merge_Tip" xml:space="preserve"><value>Merge several PDFs into one document</value></data>
+  <data name="Tool_Split" xml:space="preserve"><value>Split</value></data>
+  <data name="Tool_Split_Tip" xml:space="preserve"><value>Split a PDF into files at separators</value></data>
+  <data name="Tool_Compress" xml:space="preserve"><value>Compress</value></data>
+  <data name="Tool_Compress_Tip" xml:space="preserve"><value>Shrink a PDF; the original is untouched</value></data>
+  <data name="Tool_Images" xml:space="preserve"><value>Images to PDF</value></data>
+  <data name="Tool_Images_Tip" xml:space="preserve"><value>Collect images into one PDF</value></data>
+  <data name="Tool_Pages" xml:space="preserve"><value>Edit pages</value></data>
+  <data name="Tool_Pages_Tip" xml:space="preserve"><value>Open a file in the page editor (rotate, crop, enhance)</value></data>
+  <data name="Tool_Pages_Pick" xml:space="preserve"><value>Choose a file to edit</value></data>
+  <data name="Tool_Ocr" xml:space="preserve"><value>Text recognition</value></data>
+  <data name="Tool_Ocr_Tip" xml:space="preserve"><value>Open a file and show the searchable PDF (OCR) options</value></data>
+  <data name="Tool_Ocr_Pick" xml:space="preserve"><value>Choose a file for text recognition</value></data>
+  <data name="Tool_Merge_Pick" xml:space="preserve"><value>Choose the PDFs to merge</value></data>
+  <data name="Tool_Merge_NeedTwo" xml:space="preserve"><value>Choose at least two PDFs</value></data>
+  <data name="Tool_Merge_NeedTwoBody" xml:space="preserve"><value>Select more than one PDF file to merge.</value></data>
+  <data name="Tool_Merge_Next" xml:space="preserve"><value>PDFs added to the shelf</value></data>
+  <data name="Tool_Merge_NextBody" xml:space="preserve"><value>Arrange the order, then save as PDF; one merged file is created.</value></data>
+  <data name="Tool_Split_Pick" xml:space="preserve"><value>Choose the PDF to split</value></data>
+  <data name="Tool_Split_Next" xml:space="preserve"><value>PDF added to the shelf</value></data>
+  <data name="Tool_Split_NextBody" xml:space="preserve"><value>Add a separator after the pages to split at, then split the PDFs.</value></data>
+  <data name="Tool_Images_Pick" xml:space="preserve"><value>Choose the images to convert to PDF</value></data>
+  <data name="Tool_Images_Next" xml:space="preserve"><value>Images added to the shelf</value></data>
+  <data name="Tool_Images_NextBody" xml:space="preserve"><value>Arrange the order, then save as PDF.</value></data>
+  <data name="Editor_Title_Format" xml:space="preserve"><value>Editing page {0}</value></data>
+  <data name="Editor_Redo" xml:space="preserve"><value>Redo</value></data>
+  <data name="Editor_ZoomIn" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="Editor_ZoomOut" xml:space="preserve"><value>Zoom out</value></data>
+  <data name="Editor_Fit" xml:space="preserve"><value>Fit</value></data>
+  <data name="Editor_Compare" xml:space="preserve"><value>Original</value></data>
+  <data name="Editor_Compare_Tip" xml:space="preserve"><value>Hold to show the original page</value></data>
+  <data name="Editor_Auto" xml:space="preserve"><value>Auto enhance</value></data>
+  <data name="Editor_Auto_Tip" xml:space="preserve"><value>Straightens, trims the scanner bed and adds a little contrast</value></data>
+  <data name="Editor_DetectDocument" xml:space="preserve"><value>Detect document / perspective</value></data>
+  <data name="Editor_DocumentFound" xml:space="preserve"><value>Document boundary found. Check all four corners.</value></data>
+  <data name="Editor_DocumentManual" xml:space="preserve"><value>Boundary uncertain. Adjust the four corners manually.</value></data>
+  <data name="Ws_EditSinglePage" xml:space="preserve"><value>Edit page…</value></data>
+  <data name="Ws_EditSinglePageTip" xml:space="preserve"><value>Select a single page.</value></data>
+  <data name="Editor_DocumentConfirm" xml:space="preserve"><value>Confirm selection</value></data>
+  <data name="Editor_DocumentReedit" xml:space="preserve"><value>Adjust corners again</value></data>
+  <data name="Editor_DocumentPreviewFailed" xml:space="preserve"><value>Preview failed. Check the corners and try again.</value></data>
+  <data name="Editor_DocumentPreview" xml:space="preserve"><value>Corners / corrected preview</value></data>
+  <data name="Editor_DocumentReset" xml:space="preserve"><value>Reset perspective</value></data>
+  <data name="Editor_Geometry" xml:space="preserve"><value>Framing</value></data>
+  <data name="Editor_Crop" xml:space="preserve"><value>Crop</value></data>
+  <data name="Editor_Crop_Hint" xml:space="preserve"><value>Drag the corners or edges; drag inside to move the frame.</value></data>
+  <data name="Editor_CropReset" xml:space="preserve"><value>Remove crop</value></data>
+  <data name="Editor_AutoCrop" xml:space="preserve"><value>Trim dark edges automatically</value></data>
+  <data name="Editor_FreeAngle" xml:space="preserve"><value>Fine rotation</value></data>
+  <data name="Editor_VectorNote" xml:space="preserve"><value>Imported PDF page: it can only be rotated; its content is kept as is.</value></data>
+  <data name="Editor_Rendering" xml:space="preserve"><value>Preparing preview…</value></data>
+  <data name="Editor_Open_Tip" xml:space="preserve"><value>Edit page (double-click)</value></data>
+  <data name="Editor_Open" xml:space="preserve"><value>Edit</value></data>
+  <data name="Img_SplitTip_Format" xml:space="preserve"><value>Save as images: {0}. Change the format with the arrow.</value></data>
+  <data name="Email_Button" xml:space="preserve"><value>Send by email</value></data>
+  <data name="Email_NoClient" xml:space="preserve"><value>No compatible email app found</value></data>
+  <data name="Email_NoClientBody" xml:space="preserve"><value>Your default email app does not support attaching files this way. You can save the PDF and attach it yourself.</value></data>
+  <data name="Email_Opened" xml:space="preserve"><value>Email window ready</value></data>
+  <data name="Email_OpenedBody" xml:space="preserve"><value>The PDF is attached to a new message. You choose the recipient and finish sending in your email app; Bilge Scan sent nothing.</value></data>
+  <data name="Email_Aborted" xml:space="preserve"><value>Email not sent</value></data>
+  <data name="Email_AbortedBody" xml:space="preserve"><value>The message window was closed without sending. Your document is unchanged.</value></data>
+  <data name="Email_NotSupported" xml:space="preserve"><value>The email app did not accept the request</value></data>
+  <data name="Email_NotSupportedBody" xml:space="preserve"><value>Your default email app cannot open a message with an attachment. You can save the PDF and attach it yourself.</value></data>
+  <data name="Email_Failed" xml:space="preserve"><value>Could not open the email window</value></data>
+  <data name="Email_FailedBody" xml:space="preserve"><value>Something went wrong. You can save the PDF and attach it yourself; your document is unchanged.</value></data>
+  <data name="Busy_PreparingEmail" xml:space="preserve"><value>Preparing the PDF for email…</value></data>
+  <data name="Email_Button_Tip" xml:space="preserve"><value>Send by email: your installed mail app, or Gmail, Outlook.com, Yahoo Mail, Yandex Mail</value></data>
+  <data name="Email_Menu_Local_Format" xml:space="preserve"><value>Installed app: {0} (new message with the PDF attached)</value></data>
+  <data name="Email_Menu_None" xml:space="preserve"><value>No compatible installed mail app found</value></data>
+  <data name="Email_Menu_WebHeading" xml:space="preserve"><value>Webmail (opens in your browser)</value></data>
+  <data name="Email_Menu_WebNote" xml:space="preserve"><value>Webmail cannot receive the PDF automatically: the page opens and the PDF is shown selected in its folder; drag it into the message.</value></data>
+  <data name="Email_Web_Opened_Format" xml:space="preserve"><value>{0} opened</value></data>
+  <data name="Email_Web_OpenedBody" xml:space="preserve"><value>The PDF cannot be attached automatically. It is selected in the folder that opened: drag it onto the new message. Bilge Scan sent nothing; your document is unchanged.</value></data>
+  <data name="Email_Web_Failed" xml:space="preserve"><value>Could not open the webmail page</value></data>
+  <data name="Email_Web_FailedBody" xml:space="preserve"><value>The browser or file manager could not be started. You can save the PDF and attach it yourself; your document is unchanged.</value></data>
+  <data name="Settings_Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="Settings_AutoUpdate" xml:space="preserve"><value>Check for updates automatically</value></data>
+  <data name="Settings_BetaChannel" xml:space="preserve"><value>Receive beta versions</value></data>
+  <data name="Settings_InstallOnExit" xml:space="preserve"><value>Install a downloaded update when I close the app</value></data>
+  <data name="Settings_UpdateNow" xml:space="preserve"><value>Check now</value></data>
+  <data name="Settings_RestartUpdate" xml:space="preserve"><value>Restart and update</value></data>
+  <data name="Settings_UpdatesHint" xml:space="preserve"><value>Checking only reads a small signed description, never the update itself, and sends no identifiers or usage data; without internet the app works as usual. Nothing is downloaded until you choose Download, which always shows the size first — useful on a metered connection. Updates are verified with the PİA Teknoloji signature; the app is never closed by force.</value></data>
+  <data name="Settings_RestartBlocked" xml:space="preserve"><value>Before restarting, let the running task finish and save your document.</value></data>
+  <data name="Update_Unsupported" xml:space="preserve"><value>This copy does not update automatically (not installed with the installer or portable package).</value></data>
+  <data name="Update_NoKey" xml:space="preserve"><value>Automatic updates are not enabled in this build (release key not configured).</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Checking for updates…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Bilge Scan is up to date ({0}).</value></data>
+  <data name="Update_Current" xml:space="preserve"><value>Installed version: {0}.</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Downloading version {0}… {1}%</value></data>
+  <data name="Update_ReadyOnExit" xml:space="preserve"><value>Version {0} is ready and will be installed when you close the app.</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Version {0} is ready; restart to install it.</value></data>
+  <data name="Update_Offline" xml:space="preserve"><value>The update server could not be reached. The app is not affected; it will try again later.</value></data>
+  <data name="Update_Rejected" xml:space="preserve"><value>The update could not be verified and was rejected (signature or integrity mismatch). The installed version is unchanged.</value></data>
+  <data name="Update_NoSpace" xml:space="preserve"><value>Not enough free disk space for the update. The installed version is unchanged.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>The update could not be completed. The installed version is unchanged; it will try again later.</value></data>
+  <data name="Update_OfferChanged" xml:space="preserve"><value>The update offer changed. No package download started; check again and approve the new offer.</value></data>
+  <data name="Update_Cancelled" xml:space="preserve"><value>Download cancelled. Nothing was installed; the installed version is unchanged.</value></data>
+  <data name="Update_Available_Delta" xml:space="preserve"><value>Version {0} is available ({1} to download). Nothing is downloaded until you choose Download.</value></data>
+  <data name="Update_Available_Full" xml:space="preserve"><value>Version {0} is available (full package, {1}). Nothing is downloaded until you choose Download.</value></data>
+  <data name="Update_FullFallbackBlocked" xml:space="preserve"><value>The smaller update could not be applied; the full package ({0}) needs separate approval before any of it is downloaded.</value></data>
+  <data name="Update_FullFallbackBlockedHint" xml:space="preserve"><value>The full package has not been downloaded. Delta data may already have been downloaded. Approval may use additional data up to the shown full package size.</value></data>
+  <data name="Update_SecurityFlag" xml:space="preserve"><value>Security update</value></data>
+  <data name="Update_Indicator_Available" xml:space="preserve"><value>Update available</value></data>
+  <data name="Automation_Off" xml:space="preserve"><value>Off</value></data>
+  <data name="Automation_Pending" xml:space="preserve"><value>Pending</value></data>
+  <data name="Automation_Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="Automation_SmartSummary" xml:space="preserve"><value>Smart: {0}</value></data>
+  <data name="Automation_SaveSummary" xml:space="preserve"><value>Autosave: {0}</value></data>
+  <data name="Automation_Title" xml:space="preserve"><value>Smart scan and autosave</value></data>
+  <data name="Automation_NoProfile" xml:space="preserve"><value>Select a saved scan profile first, or save the current settings using the profile button.</value></data>
+  <data name="Automation_ApplyHint" xml:space="preserve"><value>If autosave is pending, apply this profile again. Only a successfully completed new scan is saved.</value></data>
+  <data name="Automation_Apply" xml:space="preserve"><value>Apply profile</value></data>
+  <data name="Automation_QuickAccessHint" xml:space="preserve"><value>Manage smart scan and autosave from the status button in the scan bar.</value></data>
+  <data name="Ws_ImportFiles" xml:space="preserve"><value>Add files</value></data>
+  <data name="Ws_Tools_Document" xml:space="preserve"><value>Document</value></data>
+  <data name="Ws_Tools_Image" xml:space="preserve"><value>Image</value></data>
+  <data name="Ws_Tools_Ocr" xml:space="preserve"><value>OCR</value></data>
+  <data name="Ws_Tools_Pdf" xml:space="preserve"><value>PDF</value></data>
+  <data name="Ws_CombineTip" xml:space="preserve"><value>Select two image pages to combine.</value></data>
+  <data name="Update_Review" xml:space="preserve"><value>Review update</value></data>
+  <data name="Update_Indicator_Ready" xml:space="preserve"><value>Update {0} ready</value></data>
+  <data name="Update_Indicator_FullFallbackBlocked" xml:space="preserve"><value>Update needs your approval</value></data>
+  <data name="Settings_DownloadUpdate" xml:space="preserve"><value>Download</value></data>
+  <data name="Settings_DownloadFullPackage" xml:space="preserve"><value>Approve and download the full package</value></data>
+  <data name="Settings_Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Settings_CancelDownload" xml:space="preserve"><value>Cancel download</value></data>
+  <data name="Feedback_Title" xml:space="preserve"><value>Feedback</value></data>
+  <data name="Feedback_Send" xml:space="preserve"><value>Send feedback</value></data>
+  <data name="Feedback_Hint" xml:space="preserve"><value>No account needed. The email draft only contains the app and Windows versions; please do not attach documents, scans, OCR text or personal files.</value></data>
+  <data name="Feedback_Subject" xml:space="preserve"><value>Bilge Scan {0} feedback</value></data>
+  <data name="Feedback_Body" xml:space="preserve"><value>Hello,
+
+What I was trying to do:
+
+What happened:
+
+What I expected:
+
+(Please do not attach documents, scans or personal files.)
+
+Bilge Scan version: {0}
+Windows: {1}
+</value></data>
+  <data name="ShellImport_Unavailable" xml:space="preserve"><value>File opening is not available.</value></data>
+  <data name="OpenWith_Title" xml:space="preserve"><value>Windows Open with</value></data>
+  <data name="OpenWith_Hint" xml:space="preserve"><value>Add Bilge Scan as an optional document opener. Your default applications stay unchanged.</value></data>
+  <data name="OpenWith_Register" xml:space="preserve"><value>Add Bilge Scan</value></data>
+  <data name="OpenWith_Remove" xml:space="preserve"><value>Remove registration</value></data>
+  <data name="OpenWith_Registered" xml:space="preserve"><value>Bilge Scan was added to Open with.</value></data>
+  <data name="OpenWith_Removed" xml:space="preserve"><value>Bilge Scan registration removed.</value></data>
+  <data name="OpenWith_Failed" xml:space="preserve"><value>Could not change registration. Your default apps were not changed.</value></data>
+  <data name="Duplex_Menu" xml:space="preserve"><value>Manual duplex assembly…</value></data>
+  <data name="Duplex_Title" xml:space="preserve"><value>Manual duplex assembly</value></data>
+  <data name="Duplex_Note" xml:space="preserve"><value>For a single-sided ADF: scan the fronts, then the backs, as two separate groups or selections. This interleaves them front, back, front, back… Nothing is copied, rasterised or deleted; {kbd:Undo} undoes the whole step.</value></data>
+  <data name="Duplex_FrontLabel" xml:space="preserve"><value>Fronts</value></data>
+  <data name="Duplex_BackLabel" xml:space="preserve"><value>Backs</value></data>
+  <data name="Duplex_SelectionOption_Format" xml:space="preserve"><value>Current selection ({0} pages)</value></data>
+  <data name="Duplex_ReverseBackOrder" xml:space="preserve"><value>Backs came out in reverse order (common with an ADF duplex pass)</value></data>
+  <data name="Duplex_RotateBack" xml:space="preserve"><value>Rotate backs 180°</value></data>
+  <data name="Duplex_PreviewTitle" xml:space="preserve"><value>Preview</value></data>
+  <data name="Duplex_PreviewFront_Format" xml:space="preserve"><value>{0} · front</value></data>
+  <data name="Duplex_PreviewBack_Format" xml:space="preserve"><value>{0} · back</value></data>
+  <data name="Duplex_PreviewBackRotated_Format" xml:space="preserve"><value>{0} · back · 180°</value></data>
+  <data name="Duplex_SameSource" xml:space="preserve"><value>Pick two different sources for fronts and backs.</value></data>
+  <data name="Duplex_Overlap" xml:space="preserve"><value>Fronts and backs cannot share the same pages.</value></data>
+  <data name="Duplex_Empty" xml:space="preserve"><value>Pick a source with at least one page.</value></data>
+  <data name="Duplex_MismatchCount_Format" xml:space="preserve"><value>{0} front page(s), {1} back page(s) — the counts must match. Adjust the sources or selection by hand.</value></data>
+  <data name="Duplex_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Duplex_Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Duplex_Done_Format" xml:space="preserve"><value>{0} pages assembled</value></data>
+  <data name="Editor_BackgroundCleanup" xml:space="preserve"><value>Clean light background</value></data>
+  <data name="Editor_BackgroundCleanupHint" xml:space="preserve"><value>Lightens pale gray paper shadows and marks. Check faint writing against the original before applying.</value></data>
+  <data name="IdCard_Menu" xml:space="preserve"><value>ID card: two selected images to one A4 PDF</value></data>
+  <data name="IdCard_SaveTitle_Format" xml:space="preserve"><value>ID card: page {0} above page {1} (new A4 PDF)</value></data>
+  <data name="IdCard_DefaultName" xml:space="preserve"><value>ID-card</value></data>
+  <data name="IdCard_NewFile" xml:space="preserve"><value>Choose a new file name. Existing files are not overwritten.</value></data>
+  <data name="IdCard_Saved" xml:space="preserve"><value>ID card saved as one A4 page</value></data>
+  <data name="RecognizeText_SaveWord" xml:space="preserve"><value>Word (DOCX)</value></data>
+  <data name="Save_DocxTitle" xml:space="preserve"><value>Save editable Word document</value></data>
+  <data name="RecognizeText_WordHint" xml:space="preserve"><value>Check the recognized text before export. Word preserves editable text, not the original visual layout. Edited text flows across pages.</value></data>
+  <data name="Combine_Menu" xml:space="preserve"><value>Combine images…</value></data>
+  <data name="Combine_Hint" xml:space="preserve"><value>Two selected images in document order. Uncheck for vertical placement.</value></data>
+  <data name="Combine_SideBySide" xml:space="preserve"><value>Side by side</value></data>
+  <data name="Combine_PreviewHint" xml:space="preserve"><value>Layout preview (not to scale). JPEG/PNG retain source pixel sizes; PDF fits on one A4 sheet.</value></data>
+  <data name="Combine_SaveTitle" xml:space="preserve"><value>Save combined image</value></data>
+  <data name="Combine_DefaultName" xml:space="preserve"><value>Combined</value></data>
+  <data name="Combine_Saved" xml:space="preserve"><value>Combined image saved</value></data>
+  <data name="Busy_CombiningImages" xml:space="preserve"><value>Combining images…</value></data>
+  <data name="Ws_More_Table" xml:space="preserve"><value>Table / Excel…</value></data>
+  <data name="Table_Title" xml:space="preserve"><value>Table</value></data>
+  <data name="Table_AddRow" xml:space="preserve"><value>+ Row</value></data>
+  <data name="Table_RemoveRow" xml:space="preserve"><value>- Row</value></data>
+  <data name="Table_AddColumn" xml:space="preserve"><value>+ Column</value></data>
+  <data name="Table_RemoveColumn" xml:space="preserve"><value>- Column</value></data>
+  <data name="Table_SaveXlsx" xml:space="preserve"><value>Save as Excel (XLSX)…</value></data>
+  <data name="Table_SaveCsv" xml:space="preserve"><value>Save as CSV…</value></data>
+  <data name="Table_Status_Recognized_Format" xml:space="preserve"><value>a table was found on {0} page(s)</value></data>
+  <data name="Table_Status_Limited_Format" xml:space="preserve"><value>{0} page(s) need manual editing (no reliable table layout found)</value></data>
+  <data name="Table_Limitation_NoColumns" xml:space="preserve"><value>No recurring column layout was found on this page; this looks like plain text, not a table. You can build the table by hand below.</value></data>
+  <data name="Table_Limitation_Ambiguous" xml:space="preserve"><value>The layout on this page is unclear (possibly multi-line or merged cells); an automatic table would not be reliable. You can correct it by hand below.</value></data>
+  <data name="Table_NoPages_Title" xml:space="preserve"><value>No table found</value></data>
+  <data name="Table_XlsxHint" xml:space="preserve"><value>Excel (XLSX) saves every page as a separate worksheet, named after the page.</value></data>
+  <data name="Table_CsvHint" xml:space="preserve"><value>CSV saves only the page shown above, as one table. Leading zeros (e.g. 0123) are kept in the file but Excel may still drop them unless you import the CSV and set that column's type to "Text".</value></data>
+  <data name="Save_XlsxTitle" xml:space="preserve"><value>Save Excel table</value></data>
+  <data name="Save_CsvTitle" xml:space="preserve"><value>Save CSV file</value></data>
+  <data name="Backup_Title" xml:space="preserve"><value>Settings and profile backup</value></data>
+  <data name="Backup_Hint" xml:space="preserve"><value>Local JSON backup of preferences and scan profiles, including their device identifiers and autosave folders. No documents or recent folders. Restoring keeps this computer's current scanner and update choices; imported autosave is disabled.</value></data>
+  <data name="Backup_Export" xml:space="preserve"><value>Export backup</value></data>
+  <data name="Backup_Import" xml:space="preserve"><value>Open backup</value></data>
+  <data name="Backup_Restore" xml:space="preserve"><value>Replace settings and profiles</value></data>
+  <data name="Backup_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Backup_Confirm_Format" xml:space="preserve"><value>Your {0} existing profiles and preferences will be replaced by the backup ({1} profiles). Export your current settings first if you want to keep them.</value></data>
+  <data name="Backup_Exported" xml:space="preserve"><value>Backup saved.</value></data>
+  <data name="Backup_Invalid" xml:space="preserve"><value>Invalid or unsupported backup. Nothing changed.</value></data>
+  <data name="Backup_Failed" xml:space="preserve"><value>Could not save settings or backup. Check the file location.</value></data>
+  <data name="Backup_Restored" xml:space="preserve"><value>Backup restored. Restart if needed for layout preferences. Check autosave folders before enabling them.</value></data>
+  <data name="Settings_Category_About" xml:space="preserve"><value>About</value></data>
+  <data name="Settings_About_Intro" xml:space="preserve"><value>Scan, organize and export documents in a simple, local workspace. Free and open source.</value></data>
+  <data name="Settings_About_Pia" xml:space="preserve"><value>Developed by PİA Teknoloji, a technology services and software company.</value></data>
+  <data name="Settings_About_Details" xml:space="preserve"><value>Version, licenses and third-party notices</value></data>
+  <data name="Quick_Title" xml:space="preserve"><value>Bilge Quick Actions</value></data>
+  <data name="Quick_Hint" xml:space="preserve"><value>Add and order files, then choose an action. Originals stay intact; outputs go to source folders.</value></data>
+  <data name="Quick_Horizontal" xml:space="preserve"><value>Combine images side by side</value></data>
+  <data name="Quick_Add" xml:space="preserve"><value>Add files</value></data>
+  <data name="Quick_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Quick_Up" xml:space="preserve"><value>Up</value></data>
+  <data name="Quick_Down" xml:space="preserve"><value>Down</value></data>
+  <data name="Quick_Convert" xml:space="preserve"><value>Convert</value></data>
+  <data name="Quick_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Quick_Left" xml:space="preserve"><value>Rotate left</value></data>
+  <data name="Quick_Right" xml:space="preserve"><value>Rotate right</value></data>
+  <data name="Quick_RotatePreview" xml:space="preserve"><value>Rotation preview</value></data>
+  <data name="Quick_RotateAllHint" xml:space="preserve"><value>All pages in the {0} selected files will be rotated by the same angle.</value></data>
+  <data name="Quick_RotatePage" xml:space="preserve"><value>Page {0}</value></data>
+  <data name="Quick_RotateSave" xml:space="preserve"><value>Rotate and save</value></data>
+  <data name="Quick_Compress" xml:space="preserve"><value>Compress</value></data>
+  <data name="Quick_Documents" xml:space="preserve"><value>Document actions</value></data>
+  <data name="Quick_Merge" xml:space="preserve"><value>Merge to PDF</value></data>
+  <data name="Quick_Split" xml:space="preserve"><value>Split PDF pages</value></data>
+  <data name="Quick_CombineImage" xml:space="preserve"><value>Combine images (PNG)</value></data>
+  <data name="Quick_CombinePdf" xml:space="preserve"><value>Combine images on one PDF page</value></data>
+  <data name="Quick_Ocr" xml:space="preserve"><value>Extract text (TXT)</value></data>
+  <data name="Quick_OpenEditor" xml:space="preserve"><value>Open in Bilge Scan</value></data>
+  <data name="Quick_ShowOutput" xml:space="preserve"><value>Show output</value></data>
+  <data name="Quick_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Quick_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Quick_Working" xml:space="preserve"><value>Working…</value></data>
+  <data name="Quick_Done" xml:space="preserve"><value>Files created:</value></data>
+  <data name="Quick_Cancelled" xml:space="preserve"><value>Cancelled.</value></data>
+  <data name="Quick_Failed" xml:space="preserve"><value>Action could not be completed.</value></data>
+  <data name="Quick_PdfFeatures" xml:space="preserve"><value>PDF contains special features. Open it in Bilge Scan to review potential feature loss.</value></data>
+  <data name="Quick_TwoImages" xml:space="preserve"><value>Choose two single-page images.</value></data>
+  <data name="Quick_RegistrationHint" xml:space="preserve"><value>Enabled by default for installed Windows copies. You can remove it here. On Windows 11, look under Show more options. Open one file and add others in the panel.</value></data>
+  <data name="Quick_Register" xml:space="preserve"><value>Add Quick Actions</value></data>
+  <data name="Quick_Registered" xml:space="preserve"><value>Quick Actions menu added.</value></data>
+  <data name="Quick_Removed" xml:space="preserve"><value>Quick Actions menu removed.</value></data>
+  <data name="Quick_NoReduction" xml:space="preserve"><value>No smaller output could be produced; originals kept.</value></data>
+  <data name="Quick_Compressed" xml:space="preserve"><value>Smaller outputs created (non-reduced files skipped):</value></data>
+  <data name="Privacy_Title" xml:space="preserve"><value>Privacy</value></data>
+  <data name="Privacy_Blur" xml:space="preserve"><value>Blur</value></data>
+  <data name="Privacy_Pixelate" xml:space="preserve"><value>Pixelate</value></data>
+  <data name="Privacy_Mask" xml:space="preserve"><value>Black mask</value></data>
+  <data name="Privacy_Clear" xml:space="preserve"><value>Clear privacy edits</value></data>
+  <data name="Privacy_Separate" xml:space="preserve"><value>Apply or reset the other image edits before selecting privacy regions.</value></data>
+  <data name="Privacy_MaskHint" xml:space="preserve"><value>Drag over sensitive information. Inspect the result before applying. Save a new copy; the original and undo history remain.</value></data>
+  <data name="Privacy_VisualHint" xml:space="preserve"><value>Drag over an area. Blur and pixelation are visual effects, not secure redaction.</value></data>
+</root>
