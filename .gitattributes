@@ -13,3 +13,8 @@
 
 # Lisans metinleri birebir korunur / licence texts are kept byte-for-byte
 licenses/** -text
+
+# Preserve exact audited snapshot bytes in these three files.
+THIRD-PARTY-NOTICES.md -text
+tools/windows/p036-native-cache.ps1 -text
+tools/windows/p036-native-win-x64.ps1 -text
