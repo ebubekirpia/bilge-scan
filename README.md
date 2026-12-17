@@ -59,6 +59,6 @@ replaceable LGPL components.
 
 ## Contributing
 
-See CONTRIBUTING.md and SECURITY.md. No confidential documents, credentials,
+See CONTRIBUTING.md and SECURITY.md. See also the [Code signing policy](CODE-SIGNING.md) and [Privacy](PRIVACY.md). No confidential documents, credentials,
 private logs or real customer data in reports. Public issue tracker,
 release assets and donation links are not yet available.
