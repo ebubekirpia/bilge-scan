@@ -1,0 +1,71 @@
+name: Unsigned Windows build preflight
+
+# Manual only: never run automatically on a private-repository push.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unsigned-windows-build
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install exact SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.302'
+          cache: false
+      - name: Verify inputs
+        shell: pwsh
+        run: |
+          if ((dotnet --version).Trim() -ne '10.0.302') { throw 'Unexpected SDK' }
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'Unexpected source commit' }
+          if (@(git ls-files '*packages.lock.json').Count -ne 6) { throw 'Dependency lock count' }
+      - name: Restore locked dependencies
+        shell: pwsh
+        run: |
+          dotnet restore BilgeScan.slnx --locked-mode
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build solution
+        shell: pwsh
+        run: |
+          dotnet build BilgeScan.slnx -c Release --no-restore -p:ContinuousIntegrationBuild=true -p:Version=1.0.0-ci.1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run focused offline source smoke
+        shell: pwsh
+        run: |
+          $runner = Join-Path $PWD 'tests/BilgeScan.Tests/bin/Release/net10.0/BilgeScan.Tests.exe'
+          $xml = Join-Path $env:RUNNER_TEMP 'bilgescan-smoke.xml'
+          & $runner -class '*ProductionTrustTests' -class '*ScanProfileTests' -parallel none -xml $xml
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          [xml]$test = Get-Content $xml -Raw
+          $a = @($test.assemblies.assembly)
+          if ($a.Count -ne 1 -or [int]$a[0].total -ne 19 -or [int]$a[0].failed -ne 0 -or [int]$a[0].errors -ne 0 -or [int]$a[0].skipped -ne 0) {
+            throw 'Unexpected smoke result'
+          }
+      - name: Record unsigned build evidence
+        shell: pwsh
+        run: |
+          $folder = Join-Path $PWD 'src/BilgeScan.App/bin/Release/net10.0'
+          $report = @('## Unsigned source preflight', '', ('Source: ' + $env:GITHUB_SHA), 'SDK: 10.0.302', 'Smoke tests: 19 passed', '', '| First-party file | SHA-256 |', '|---|---|')
+          foreach ($name in @('BilgeScan.exe','BilgeScan.dll','BilgeScan.Core.dll','BilgeScan.Infrastructure.dll')) {
+            $hash = (Get-FileHash -LiteralPath (Join-Path $folder $name) -Algorithm SHA256).Hash
+            $report += ('| ' + $name + ' | ' + $hash + ' |')
+          }
+          if (@(git status --porcelain).Count) { throw 'Source changed during build' }
+          $report += '', '**Not a release package.** Native release inputs, packaging, Authenticode and publication are not performed. No artifact uploaded.'
+          $report | Out-File $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
