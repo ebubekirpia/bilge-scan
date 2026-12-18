@@ -7,7 +7,7 @@ tools/windows/native-win-x64.lock.json, tools/native/ocr/README.md, and
 licenses/native-tesseract-5.5.5/ and licenses/native-pdfium-161.0.8206.0/
 for the exact pinned notices. Normal development builds still use their
 NuGet-supplied engines. This distinction is intentional.
-Public artwork permissions are documented in BRANDING.md. Public native input hosting remains pending. The application NuGet metadata inventory and copied package-provided notices are preserved under licenses/NuGet-application-inventory.json and licenses/nuget/. No blanket claim of license or vulnerability audit
+Public artwork permissions are documented in BRANDING.md. Exact public native build inputs and the retained NAPS2 corresponding-source archive: https://github.com/ebubekirpia/bilge-scan/tree/ab320e029605b99bd9da53c9639c36df31ac0cad . All six public input downloads were SHA-256 verified during P053. The application NuGet metadata inventory and copied package-provided notices are preserved under licenses/NuGet-application-inventory.json and licenses/nuget/. No blanket claim of license or vulnerability audit
 completion is made.
 
 ---
@@ -194,5 +194,5 @@ in licenses/p047r1/ in the candidate binary distribution, and
 tools/native/ocr/p047r1/ in the source. PDFium remains 161.0.8206.0.
 The self-contained candidate runtime is .NET 10.0.16; runtime notices are copied
 from the exact runtime pack. These are version-specific notices, not a claim that
-all dependencies are vulnerability-free. Public availability of the patched
+all dependencies are vulnerability-free. At candidate preparation, public availability of the patched
 native archive and complete build inputs remains a release gate.

@@ -30,4 +30,4 @@ Public source release, native dependency advisory coverage, Windows compatibilit
 and code signing are separate release gates. Do not represent the manifest
 signature as an Authenticode signature.
 ## P047R1 / 1.0.0 candidate
-The lock now pins the security-backported archive. See p047r1/ for patch, exact build metadata and portfiles. Original P036 recipe is historical. Public native archive hosting is pending; use only the pinned archive and do not silently substitute a different build.
+The lock now pins the security-backported archive. See p047r1/ for patch, exact build metadata and portfiles. Original P036 recipe is historical. Public native input archive and SHA-256 inventory: https://github.com/ebubekirpia/bilge-scan/tree/ab320e029605b99bd9da53c9639c36df31ac0cad . The six exact public input downloads were verified in P053; use only the pinned archive and do not silently substitute a different build.

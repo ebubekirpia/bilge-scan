@@ -41,3 +41,7 @@ physical TWAIN and fresh Windows compatibility, and Authenticode remain
 separate release gates.
 ## P048 1.0.0 candidate
 P047R1 native security backport and updated lock; self-contained .NET 10.0.16. The earlier CI rehearsal is historical, not the final package. Use locked RID restore and the exact native inputs. Keep test TEMP/TMP paths short on Windows; long-path GDI+ failures were observed. Clean installation, signed update manifest, Authenticode and public native input availability remain distinct approval gates.
+
+
+### Public native build inputs (P053)
+Pinned archives, OCR data and license, corresponding NAPS2 source archive, and SHA-256 inventory: https://github.com/ebubekirpia/bilge-scan/tree/ab320e029605b99bd9da53c9639c36df31ac0cad . Download the exact files and verify the recorded hashes before packaging. Hosting these inputs does not publish the stable application or certify a reproducible build.
