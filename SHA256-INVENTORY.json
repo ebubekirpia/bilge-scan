@@ -1,0 +1,32 @@
+﻿[
+    {
+        "path":  "native-inputs\\native\\pdfium-win-x64.tgz",
+        "sha256":  "6B24B1D1247E2471EF90042546EC8500BFFC3D6948B03C367BC148E87DD45489",
+        "bytes":  4136978
+    },
+    {
+        "path":  "native-inputs\\native\\tesseract-5.5.5-leptonica-p047r1-win-x64.zip",
+        "sha256":  "2075F458924CC153038FF79885B06C98EA8DC2F3BB41A138875CEE1D694B12A2",
+        "bytes":  2705496
+    },
+    {
+        "path":  "native-inputs\\ocr\\eng.traineddata",
+        "sha256":  "7D4322BD2A7749724879683FC3912CB542F19906C83BCC1A52132556427170B2",
+        "bytes":  4113088
+    },
+    {
+        "path":  "native-inputs\\ocr\\LICENSE-tessdata_fast.txt",
+        "sha256":  "CFC7749B96F63BD31C3C42B5C471BF756814053E847C10F3EB003417BC523D30",
+        "bytes":  11358
+    },
+    {
+        "path":  "native-inputs\\ocr\\tur.traineddata",
+        "sha256":  "7393381111E1152420FC4092CB44EEF4237580D21B92BF30D7D221AAD192C6B7",
+        "bytes":  4550554
+    },
+    {
+        "path":  "corresponding-source\\NAPS2-Sdk-1.6.1-kaynak-c6c7622.tar.gz",
+        "sha256":  "8F61D949DE51C780C3EA9170A9C56D41EEE025E486FA3AAB476DABABE0671524",
+        "bytes":  44288074
+    }
+]
