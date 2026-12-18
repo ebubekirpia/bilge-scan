@@ -356,7 +356,7 @@
       "bilgescan.infrastructure": {
         "type": "Project",
         "dependencies": {
-          "BilgeScan.Core": "[1.0.0-ci.2, )",
+          "BilgeScan.Core": "[1.0.0, )",
           "NAPS2.Images.Gdi": "[1.6.1, )",
           "NAPS2.Pdfium.Binaries": "[1.3.0, )",
           "NAPS2.Sdk": "[1.6.1, )",

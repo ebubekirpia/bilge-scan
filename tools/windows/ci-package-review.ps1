@@ -37,14 +37,14 @@ try {
  New-Item -ItemType Directory -Path $root,$stage,$output|Out-Null
  $env:DOTNET_CLI_TELEMETRY_OPTOUT='1';$env:DOTNET_NOLOGO='1'
  $project='src/BilgeScan.App/BilgeScan.App.csproj'
- $options=@('-r','win-x64','-p:SelfContained=true','-p:RuntimeFrameworkVersion=10.0.10','-p:NuGetLockFilePath=packages.win-x64.lock.json','-p:Version=1.0.0-ci.2','-p:ContinuousIntegrationBuild=true')
+ $options=@('-r','win-x64','-p:SelfContained=true','-p:RuntimeFrameworkVersion=10.0.16','-p:NuGetLockFilePath=packages.win-x64.lock.json','-p:Version=1.0.0-ci.3','-p:ContinuousIntegrationBuild=true')
  $restore=@()
  if($OfflineNugetSource){$restore=@('--source',$OfflineNugetSource,'-p:NuGetAudit=false')}
  & dotnet restore $project @options --locked-mode @restore;Check-Exit 'RESTORE'
  & dotnet publish $project -c Release @options --no-restore -o $stage;Check-Exit 'PUBLISH'
  $rt=Get-Content (Join-Path $stage 'BilgeScan.runtimeconfig.json') -Raw|ConvertFrom-Json
  $version=(Get-Item (Join-Path $stage 'BilgeScan.exe')).VersionInfo.ProductVersion
- if($version -ne "1.0.0-ci.2+$commit" -or $rt.runtimeOptions.includedFrameworks[0].version -ne '10.0.10' -or !(Test-Path (Join-Path $stage 'coreclr.dll'))){throw 'RUNTIME_VERSION'}
+ if($version -ne "1.0.0-ci.3+$commit" -or $rt.runtimeOptions.includedFrameworks[0].version -ne '10.0.16' -or !(Test-Path (Join-Path $stage 'coreclr.dll'))){throw 'RUNTIME_VERSION'}
  if(!(Test-Path (Join-Path $repo 'artifacts/native-win-x64'))){& (Join-Path $PSScriptRoot 'p036-native-cache.ps1') -TesseractZip $TesseractZip -PdfiumTgz $PdfiumTgz}
  & (Join-Path $PSScriptRoot 'p036-native-win-x64.ps1') -Stage $stage -Mode Apply
  foreach($e in $ocr){$dest=Join-Path $stage $e.dest;New-Item -ItemType Directory -Force (Split-Path $dest)|Out-Null;Copy-Item -LiteralPath (Join-Path $OcrInputDirectory $e.src) -Destination $dest;Assert-FileHash $dest $e.hash}
@@ -62,10 +62,11 @@ try {
  foreach($bad in @('BilgeScanUpdateTestPublicKey','BilgeScanUpdateTestPackId','BILGESCAN_UPDATE_URL','BILGESCAN_TEST_DATA_DIR','--guncelleme-testi','--surum-yaz','P008ATest','http://127.0.0.1')){if(Has ($views+$core) $bad){throw "TEST_HOOK $bad"}}
  foreach($required in @('licenses/dotnet-runtime-LICENSE.txt','licenses/dotnet-runtime-THIRD-PARTY-NOTICES.txt','LICENSE.txt','THIRD-PARTY-NOTICES.md')){if(!(Test-Path (Join-Path $stage $required))){throw "NOTICE_MISSING $required"}}
  if(Test-Path (Join-Path $stage 'portable.txt')){throw 'PORTABLE_MARKER'}
+ Copy-Item (Join-Path $repo 'tools/native/ocr/p047r1') (Join-Path $stage 'licenses/p047r1') -Recurse
  $inventory=@(Get-ChildItem $stage -Recurse -Force -File|ForEach-Object{@{path=$_.FullName.Substring($stage.Length+1).Replace('\','/');bytes=$_.Length;sha256=(Get-FileHash $_.FullName).Hash}})
  $id='PiaTeknoloji.BilgeScan.CIReview';$channel='win-x64-ci-review'
  $notes=Join-Path $root 'notes.md';[IO.File]::WriteAllText($notes,'Internal unsigned rehearsal. Do not install or distribute.',$u)
- & $vpk pack --packId $id --packVersion '1.0.0-ci.2' --packDir $stage --mainExe BilgeScan.exe --packTitle 'BILGE Scan CI Review - NOT FOR DISTRIBUTION' --packAuthors 'PIA Teknoloji' --channel $channel --runtime win-x64 --icon (Join-Path $repo 'src/BilgeScan.App/Assets/BilgeScan.ico') --releaseNotes $notes --shortcuts 'Desktop,StartMenuRoot' -o $output
+ & $vpk pack --packId $id --packVersion '1.0.0-ci.3' --packDir $stage --mainExe BilgeScan.exe --packTitle 'BILGE Scan CI Review - NOT FOR DISTRIBUTION' --packAuthors 'PIA Teknoloji' --channel $channel --runtime win-x64 --icon (Join-Path $repo 'src/BilgeScan.App/Assets/BilgeScan.ico') --releaseNotes $notes --shortcuts 'Desktop,StartMenuRoot' -o $output
  Check-Exit 'VELOPACK'
  $pkg=@(Get-ChildItem $output -File|ForEach-Object{@{file=$_.Name;bytes=$_.Length;sha256=(Get-FileHash $_.FullName).Hash}})
  foreach($suffix in @('-Setup.exe','-Portable.zip','-full.nupkg')){if(@($pkg|Where-Object {$_.file.EndsWith($suffix)}).Count -ne 1){throw "PACKAGE_MISSING $suffix"}}
@@ -89,11 +90,11 @@ try {
  }
  $full=@($pkg|Where-Object {$_.file.EndsWith('-full.nupkg')})[0]
  $feed=Get-Content (Join-Path $output 'releases.win-x64-ci-review.json') -Raw|ConvertFrom-Json
- if(@($feed.Assets).Count -ne 1 -or $feed.Assets[0].PackageId -ne $id -or $feed.Assets[0].Version -ne '1.0.0-ci.2' -or $feed.Assets[0].SHA256 -ne $full.sha256 -or $feed.Assets[0].Size -ne $full.bytes){throw 'FEED_HASH'}
+ if(@($feed.Assets).Count -ne 1 -or $feed.Assets[0].PackageId -ne $id -or $feed.Assets[0].Version -ne '1.0.0-ci.3' -or $feed.Assets[0].SHA256 -ne $full.sha256 -or $feed.Assets[0].Size -ne $full.bytes){throw 'FEED_HASH'}
  $setup=@($pkg|Where-Object {$_.file.EndsWith('-Setup.exe')})[0]
  if((Get-AuthenticodeSignature (Join-Path $output $setup.file)).Status.ToString() -ne 'NotSigned'){throw 'UNEXPECTED_SIGNATURE'}
  if(@(git status --porcelain).Count){throw 'SOURCE_CHANGED'}
- $report=@{state='UNSIGNED_REHEARSAL_PASS';source=$commit;version=$version;runtime='10.0.10';native_files=31;ocr_assets=3;stage_files=$inventory.Count;archives=$results;packages=$pkg;installation='NOT_TESTED';signed=$false;published=$false;offline_restore=[bool]$OfflineNugetSource}
+ $report=@{state='UNSIGNED_REHEARSAL_PASS';source=$commit;version=$version;runtime='10.0.16';native_files=31;ocr_assets=3;stage_files=$inventory.Count;archives=$results;packages=$pkg;installation='NOT_TESTED';signed=$false;published=$false;offline_restore=[bool]$OfflineNugetSource}
  [IO.File]::WriteAllText((Join-Path $root 'stage-inventory.json'),($inventory|ConvertTo-Json -Depth 6),$u)
  [IO.File]::WriteAllText((Join-Path $root 'report.json'),($report|ConvertTo-Json -Depth 9),$u)
  Write-Output "PACKAGE_REHEARSAL_PASS $root"

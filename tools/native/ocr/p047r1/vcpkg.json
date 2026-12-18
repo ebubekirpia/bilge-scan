@@ -1,0 +1,17 @@
+{
+  "dependencies": [
+    {
+      "default-features": false,
+      "name": "tesseract"
+    }
+  ],
+  "version-string": "5.5.5",
+  "name": "bilgescan-native-ocr-build",
+  "overrides": [
+    {
+      "version": "5.5.5",
+      "name": "tesseract"
+    }
+  ],
+  "builtin-baseline": "0e76439d21ed46792307e94b5b1b4c9890f5dae0"
+}

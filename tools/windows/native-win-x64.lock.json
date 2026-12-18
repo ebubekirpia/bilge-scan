@@ -2,11 +2,18 @@
     "schema":  "bilgescan-native-win-x64/1",
     "architecture":  "win-x64",
     "tesseract":  {
-                      "build_recipe_commit":  "68ba5333d6fc31f26fdbab776b7639bcfd40a96a",
-                      "archive_sha256":  "EE9AB5C12F9E2E2627E0C56E608BD9A297AF161BCB65E2DD5348A145DE79A650",
+                      "build_recipe_commit":  "1e1c76c99adff5c3df265698bdaedbb0af61b348",
+                      "archive_sha256":  "2075F458924CC153038FF79885B06C98EA8DC2F3BB41A138875CEE1D694B12A2",
                       "version":  "5.5.5",
                       "source":  "https://github.com/tesseract-ocr/tesseract/tree/5.5.5",
-                      "vcpkg_commit":  "0e76439d21ed46792307e94b5b1b4c9890f5dae0"
+                      "vcpkg_commit":  "0e76439d21ed46792307e94b5b1b4c9890f5dae0",
+                      "security_backport":  {
+                                                "cve":  "CVE-2026-137063",
+                                                "leptonica":  "1.87.0",
+                                                "upstream_commit":  "c493a776e6bc6cfb1d8d15152a0b74f3d15b33fd",
+                                                "patch_sha256":  "3C7B28E8019ADEB4377BA5D4E1D9106A25CCD39270BCA2210E28BA8021069BF5",
+                                                "run_id":  "50003794500"
+                                            }
                   },
     "pdfium":  {
                    "source":  "https://github.com/bblanchon/pdfium-binaries/releases/tag/chromium%2F8206",
@@ -16,7 +23,7 @@
     "files":  [
                   {
                       "path":  "_win64/tesseract.exe",
-                      "sha256":  "A888A0AA0B1E711E826AE86186EF9B126DD016C545E25F43925815B0D913AF70",
+                      "sha256":  "FAA67BF9FCC1C197E20A681217E2AB5AA8A9944619625208F4815A8F81C39C50",
                       "bytes":  5719040
                   },
                   {

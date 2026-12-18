@@ -1,0 +1,67 @@
+[
+  {
+    "sha256": "FA2B40C5CAEA96D1BB93A97486262AED8731B69CE25A84A6BF5D25323E33F631",
+    "bytes": 13719323,
+    "name": "DanBloomberg-leptonica-1.87.0.tar.gz"
+  },
+  {
+    "sha256": "B65B66B99F0424B93525F987386F22FC5EFB9DA2BFC92AD4A532249AAFFBAB0E",
+    "bytes": 470579,
+    "name": "giflib-6.1.3.tar.gz"
+  },
+  {
+    "sha256": "6F5819C51649BCE2571A23B1B0CD41EAE2F57FC3F8908C7EC9E7047EFB65CA13",
+    "bytes": 2549854,
+    "name": "libjpeg-turbo-libjpeg-turbo-3.2.1.tar.gz"
+  },
+  {
+    "sha256": "62B15F44C10106065211EFA22A2DC77937BD97EE1F6E3AFD2C9659010DE112EB",
+    "bytes": 2616788,
+    "name": "libtiff-libtiff-v4.7.2.tar.gz"
+  },
+  {
+    "sha256": "4331355048E286908260FDBEAA0B8CF75CEAF2907C75855A093A6487C7032AAA",
+    "bytes": 1569065,
+    "name": "madler-zlib-v1.4.tar.gz"
+  },
+  {
+    "sha256": "37B97F372409FA7CF54D709BAB892F34E9C62D2658230A09F783A89A55AE590E",
+    "bytes": 149644,
+    "name": "msys2-mingw-w64-x86_64-pkgconf-1~3.0.7-1-any.pkg.tar.zst"
+  },
+  {
+    "sha256": "B13C14C3CBCD34CBCD6AAA0597444779B6102C709120BDA2615A2229A482EAE2",
+    "bytes": 2064348,
+    "name": "msys2-msys2-runtime-3.6.10-4-x86_64.pkg.tar.zst"
+  },
+  {
+    "sha256": "E0BA5157007ABC7B1A65118A96657A961DDF55F7E3F632EE035366DFCE039CA4",
+    "bytes": 594502,
+    "name": "nasm-3.01-win64.zip"
+  },
+  {
+    "sha256": "2540302A1844AD2B2B501977ABECFA850F265F97B78F065A712AB4074A89F5B5",
+    "bytes": 1600400,
+    "name": "pnggroup-libpng-v1.6.59.tar.gz"
+  },
+  {
+    "sha256": "B02CF6F37CFC95BE5BF7E4B2D39E51997B1AC41F7BEB4E2BD16777BB67561C79",
+    "bytes": 2092678,
+    "name": "tesseract-ocr-tesseract-5.5.5.tar.gz"
+  },
+  {
+    "sha256": "BB8CD43164DF8CC54ED3359A66A78E8805A1FED0D40C7BAC04BA89FAC837C4F1",
+    "bytes": 1859135,
+    "name": "tukaani-project-xz-v5.8.5.tar.gz"
+  },
+  {
+    "sha256": "A695FBE19C0165F295A8531B1E4E855CD94D0875D2F88EC4B61080677E27188A",
+    "bytes": 2157028,
+    "name": "uclouvain-openjpeg-v2.5.4.tar.gz"
+  },
+  {
+    "sha256": "93A852C2B3EFAFEE3723EFD4636DE855B46F9FE1EFDDD607E1F42F60FC8F2136",
+    "bytes": 3833512,
+    "name": "webmproject-libwebp-v1.6.0.tar.gz"
+  }
+]

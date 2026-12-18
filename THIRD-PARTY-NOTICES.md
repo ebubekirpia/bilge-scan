@@ -1,14 +1,13 @@
-# RC2 source candidate notice supplement
+# 1.0.0 source candidate notice supplement
 
 The inventory below retains the historical NuGet component attributions.
-The RC2 Windows x64 isolated package replaces the native Tesseract executable
+The 1.0.0 Windows x64 isolated package replaces the native Tesseract executable
 with 5.5.5 and PDFium DLL with 161.0.8206.0; see
 tools/windows/native-win-x64.lock.json, tools/native/ocr/README.md, and
 licenses/native-tesseract-5.5.5/ and licenses/native-pdfium-161.0.8206.0/
 for the exact pinned notices. Normal development builds still use their
 NuGet-supplied engines. This distinction is intentional.
-The public source offer/release channel and public artwork permissions are pending
-review; see BRANDING.md. The application NuGet metadata inventory and copied package-provided notices are preserved under licenses/NuGet-application-inventory.json and licenses/nuget/. No blanket claim of license or vulnerability audit
+Public artwork permissions are documented in BRANDING.md. Public native input hosting remains pending. The application NuGet metadata inventory and copied package-provided notices are preserved under licenses/NuGet-application-inventory.json and licenses/nuget/. No blanket claim of license or vulnerability audit
 completion is made.
 
 ---
@@ -184,3 +183,16 @@ These packages are used to build or test Bilge Scan and are **not** part of the 
 The win-x64 publish pipeline replaces the original NuGet native OCR and PDFium binaries with Tesseract 5.5.5 (built from the pinned vcpkg recipe; static dependencies) and bblanchon PDFium 161.0.8206.0 (standalone, no V8 or XFA). The managed NAPS2 wrapper assemblies remain unmodified and replaceable. The older native-version rows above describe the NuGet input packages, not the final Windows x64 native payload. Other-architecture native PDFium/Tesseract copies are excluded from this x64 publish; the Win32 TWAIN worker remains.
 
 The exact binary and license file hashes, source links and archive hashes are recorded in the shipped licenses/native-win-x64.lock.json. The release staging procedure copies the upstream license notices verbatim into licenses/native-tesseract-5.5.5/ (10 files) and licenses/native-pdfium-161.0.8206.0/ (19 files including the upstream distribution LICENSE). Existing notices are retained. The Tesseract source is https://github.com/tesseract-ocr/tesseract/tree/5.5.5 and the PDFium distribution is https://github.com/bblanchon/pdfium-binaries/releases/tag/chromium%2F8206. These notices are a candidate inventory pending final release review.
+
+## 1.0.0 candidate: P047R1 native security backport
+
+The Windows x64 candidate uses Tesseract 5.5.5 with Leptonica 1.87.0 and the
+upstream CVE-2026-137063 security backport (c493a776e6bc6cfb1d8d15152a0b74f3d15b33fd).
+The exact patched archive, executable and 10 OCR dependency notices are pinned
+in licenses/native-win-x64.lock.json. The patch and recipe evidence are provided
+in licenses/p047r1/ in the candidate binary distribution, and
+tools/native/ocr/p047r1/ in the source. PDFium remains 161.0.8206.0.
+The self-contained candidate runtime is .NET 10.0.16; runtime notices are copied
+from the exact runtime pack. These are version-specific notices, not a claim that
+all dependencies are vulnerability-free. Public availability of the patched
+native archive and complete build inputs remains a release gate.

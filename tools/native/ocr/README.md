@@ -29,3 +29,5 @@ package, not replaced in the global NuGet cache.
 Public source release, native dependency advisory coverage, Windows compatibility
 and code signing are separate release gates. Do not represent the manifest
 signature as an Authenticode signature.
+## P047R1 / 1.0.0 candidate
+The lock now pins the security-backported archive. See p047r1/ for patch, exact build metadata and portfiles. Original P036 recipe is historical. Public native archive hosting is pending; use only the pinned archive and do not silently substitute a different build.

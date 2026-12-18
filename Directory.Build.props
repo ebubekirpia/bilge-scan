@@ -19,7 +19,7 @@
     <NeutralLanguage>en</NeutralLanguage>
 
     <!-- Sürüm tek yerden yönetilir / Single source of truth for the version -->
-    <VersionPrefix>0.1.0</VersionPrefix>
-    <VersionSuffix>p008a</VersionSuffix>
+    <VersionPrefix>1.0.0</VersionPrefix>
+    <VersionSuffix></VersionSuffix>
   </PropertyGroup>
 </Project>

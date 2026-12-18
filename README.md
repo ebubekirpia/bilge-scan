@@ -7,9 +7,7 @@ BİLGE Scan is a Windows document workstation developed by PİA Teknoloji.
 Free, ad-free, no required account. Documents are processed locally;
 updates and optional OCR language pack downloads use the network.
 
-> Source review candidate based on RC2 (1.0.0-rc.2). The currently published
-> beta is RC1; RC2 and the stable 1.0.0 release have not been published.
-> This folder is not an official installer or a published GitHub repository.
+> Unpublished 1.0.0 release candidate. The stable release is not yet approved. Public source: https://github.com/ebubekirpia/bilge-scan. Official product site: https://bilgescan.com.
 
 ## Yetenekler / Features
 
@@ -36,8 +34,8 @@ Windows x64 is the supported distribution target. Install .NET 10 SDK
 
 A normal development build uses the native engines supplied by the pinned
 NuGet dependencies. It is NOT equivalent to the hardened RC2 package.
-For the exact RC2 Windows x64 native inputs, see docs/BUILD.md and
-tools/native/ocr/README.md. Do not distribute a normal build as RC2.
+For the exact 1.0.0 candidate Windows x64 native inputs, see docs/BUILD.md and
+tools/native/ocr/README.md. Do not distribute a normal development build as an official release.
 Do not test on confidential documents. Prefer an isolated Windows test
 account or VM; a source build is not an official signed installer.
 
@@ -60,5 +58,4 @@ replaceable LGPL components.
 ## Contributing
 
 See CONTRIBUTING.md and SECURITY.md. See also the [Code signing policy](CODE-SIGNING.md) and [Privacy](PRIVACY.md). No confidential documents, credentials,
-private logs or real customer data in reports. Public issue tracker,
-release assets and donation links are not yet available.
+private logs or real customer data in reports. Public source and issue tracker: https://github.com/ebubekirpia/bilge-scan. Stable release assets remain pending approval.

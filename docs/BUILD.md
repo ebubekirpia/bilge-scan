@@ -39,3 +39,5 @@ Public build and binary redistribution readiness are separate from source
 build success. Native archive availability, license/notice completeness,
 physical TWAIN and fresh Windows compatibility, and Authenticode remain
 separate release gates.
+## P048 1.0.0 candidate
+P047R1 native security backport and updated lock; self-contained .NET 10.0.16. The earlier CI rehearsal is historical, not the final package. Use locked RID restore and the exact native inputs. Keep test TEMP/TMP paths short on Windows; long-path GDI+ failures were observed. Clean installation, signed update manifest, Authenticode and public native input availability remain distinct approval gates.

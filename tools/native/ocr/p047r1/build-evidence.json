@@ -1,0 +1,15 @@
+{
+  "runner_image": "20261213.340.1",
+  "release_approved": false,
+  "vcpkg_commit": "0e76439d21ed46792307e94b5b1b4c9890f5dae0",
+  "sha256": "FAA67BF9FCC1C197E20A681217E2AB5AA8A9944619625208F4815A8F81C39C50",
+  "workflow_commit": "1e1c76c99adff5c3df265698bdaedbb0af61b348",
+  "utc": "2026-12-17T07:59:17.0386353Z",
+  "license_count": 10,
+  "schema": "bilgescan-native-ocr-evaluation/1",
+  "triplet": "x64-windows-static",
+  "run_id": "50003794500",
+  "run_attempt": "1",
+  "version": "5.5.5",
+  "bytes": 5719040
+}
